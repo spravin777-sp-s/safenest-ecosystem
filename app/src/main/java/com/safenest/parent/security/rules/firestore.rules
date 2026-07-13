@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isVerifiedParent(childId) {
+      return request.auth != null 
+             && request.auth.token.email_verified == true
+             && request.auth.uid == get(/databases/$(database)/documents/children/$(childId)).data.parentId;
+    }
+
+    function isChildDevice(childId) {
+      // In a real app, you might verify a custom claim or a specific auth pattern for child devices
+      return request.auth != null && request.auth.uid == childId;
+    }
+
+    function isNotExpired(expiresAt) {
+      return request.time.toMillis() < expiresAt;
+    }
+
+    match /parents/{parentId} {
+      allow read: if request.auth.uid == parentId;
+      allow create: if request.auth.uid == parentId && request.auth.token.email_verified == true;
+      allow update: if request.auth.uid == parentId && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['authId', 'createdAt']);
+      allow delete: if false;
+    }
+
+    match /children/{childId} {
+      allow read: if isVerifiedParent(childId) || isChildDevice(childId);
+      allow create: if request.auth != null && request.auth.token.email_verified == true;
+      allow update: if isVerifiedParent(childId) || isChildDevice(childId);
+      allow delete: if false;
+
+      match /schedules/{scheduleType} {
+        allow read: if isChildDevice(childId) || isVerifiedParent(childId);
+        allow write: if isVerifiedParent(childId);
+      }
+      
+      match /records/{recordId} {
+        allow read: if isVerifiedParent(childId);
+        allow write: if isChildDevice(childId);
+        allow update: if isChildDevice(childId) && 
+          request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'fileUrl', 'errorMessage', 'endedAt', 'durationMs', 'fileSize', 'updatedAt']);
+      }
+
+      match /messages/{msgId} {
+        allow read: if isVerifiedParent(childId);
+        allow create: if isChildDevice(childId);
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      match /commands/{cmdId} {
+        allow read: if isVerifiedParent(childId) || isChildDevice(childId);
+        allow create: if isVerifiedParent(childId);
+        allow update: if isChildDevice(childId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'result', 'receivedAt', 'completedAt']);
+        allow delete: if false;
+      }
+
+      match /rules/{ruleDoc} {
+        allow read: if isChildDevice(childId);
+        allow write: if isVerifiedParent(childId);
+      }
+
+      match /sos/{sosId} {
+        allow read: if isVerifiedParent(childId);
+        allow create: if isChildDevice(childId);
+        allow update: if isVerifiedParent(childId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resolvedAt', 'resolvedBy']);
+        allow delete: if false;
+      }
+    }
+
+    match /liveSessions/{sessionId} {
+      allow read: if isVerifiedParent(resource.data.childId) && isNotExpired(resource.data.expiresAt);
+      allow create: if isVerifiedParent(request.resource.data.childId) && request.resource.data.expiresAt == request.time.toMillis() + 3600000;
+      allow update: if isVerifiedParent(resource.data.childId);
+      allow delete: if false;
+    }
+  }
+}

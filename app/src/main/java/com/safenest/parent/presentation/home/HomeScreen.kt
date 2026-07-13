@@ -1,0 +1,309 @@
+package com.safenest.parent.presentation.home
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.safenest.parent.ui.components.*
+import com.safenest.parent.ui.theme.*
+import androidx.compose.ui.graphics.Color
+import com.safenest.parent.utils.FormatUtils
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.background
+
+import com.safenest.parent.data.remote.MasterLogEntry
+import java.text.SimpleDateFormat
+import java.util.Locale
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeScreen(
+  viewModel: HomeViewModel = hiltViewModel(),
+  onNavigateToLocation: () -> Unit,
+  onNavigateToActivity: () -> Unit,
+  onNavigateToAlerts: () -> Unit,
+  onNavigateToMessages: () -> Unit
+) {
+  val liveStatus by viewModel.liveStatus.collectAsState()
+  val childProfile by viewModel.childProfile.collectAsState()
+  val todayStats by viewModel.todayStats.collectAsState()
+  val masterLogs by viewModel.masterLogs.collectAsState()
+  val currentAddress by viewModel.currentAddress.collectAsState()
+  val unreadAlerts by viewModel.unreadAlertCount.collectAsState()
+  val pairingCode by viewModel.pairingCode.collectAsState()
+
+  fun formatTimestamp(timestamp: Long): String {
+    if (timestamp == 0L) return ""
+    val now = System.currentTimeMillis()
+    val diff = now - timestamp
+  
+    return when {
+      diff < 60_000 -> "Just now"
+      diff < 3600_000 -> "${diff / 60_000}m ago"
+      diff < 86400_000 -> "${diff / 3600_000}h ago"
+      else -> {
+        val format = SimpleDateFormat("MMM d, h:mm a", Locale.getDefault())
+        format.format(java.util.Date(timestamp))
+      }
+    }
+  }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+      LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(top = 24.dp, start = 16.dp, end = 16.dp, bottom = 120.dp), // Ergonomic bottom padding for reachability
+        verticalArrangement = Arrangement.spacedBy(20.dp) // Increased spacing for ergonomics
+      ) {
+        
+        item {
+          Text(
+            text = "Family Dashboard",
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.padding(bottom = 8.dp, start = 8.dp)
+          )
+        }
+
+        // Hero status card with glassmorphism
+        item {
+          GlassStatusCard(
+            childName = childProfile.name.ifEmpty { "Your Child" },
+            isOnline = liveStatus.online,
+            lastSeen = liveStatus.lastSeen,
+            address = currentAddress,
+            batteryLevel = liveStatus.batteryLevel,
+            batteryCharging = liveStatus.batteryCharging,
+            networkType = liveStatus.networkType,
+            currentApp = liveStatus.currentApp,
+            onTap = onNavigateToLocation
+          )
+        }
+
+        item {
+          GlassCard(
+            padding = 20.dp,
+            onClick = { /* Expand summary */ }
+          ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+              Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                  modifier = Modifier
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(com.safenest.parent.ui.theme.PurpleSecondary.copy(alpha = 0.15f)),
+                  contentAlignment = Alignment.Center
+                ) {
+                  Text("✨", fontSize = 18.sp)
+                }
+                Spacer(Modifier.width(12.dp))
+                Text(
+                  text = "AI Daily Summary",
+                  style = MaterialTheme.typography.titleMedium,
+                  fontWeight = FontWeight.Bold,
+                  color = MaterialTheme.colorScheme.onBackground
+                )
+              }
+              Spacer(Modifier.height(12.dp))
+              Text(
+                text = "Everything looks normal today. Screen time is 15% lower than yesterday's average. SafeNest blocked 2 potentially distracting sites during study hours.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                lineHeight = 22.sp
+              )
+            }
+          }
+        }
+
+        if (pairingCode.isNotEmpty()) {
+          item {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            GlassCard(
+              padding = 24.dp, // Ergonomic larger padding
+              onClick = {
+                val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                val clip = android.content.ClipData.newPlainText("Pairing Code", pairingCode)
+                clipboard.setPrimaryClip(clip)
+                android.widget.Toast.makeText(context, "Pairing code copied!", android.widget.Toast.LENGTH_SHORT).show()
+              }
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                Box(
+                  modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(BluePrimary.copy(alpha = 0.15f)),
+                  contentAlignment = Alignment.Center
+                ) {
+                  Icon(
+                    imageVector = Icons.Default.VpnKey,
+                    contentDescription = "Pairing Code",
+                    tint = BluePrimary,
+                    modifier = Modifier.size(24.dp)
+                  )
+                }
+                Spacer(modifier = Modifier.width(16.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                  Text(
+                    text = "Device Pairing Code",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
+                  )
+                  Spacer(modifier = Modifier.height(4.dp))
+                  Text(
+                    text = "Tap to copy. Enter on child's device.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                  )
+                }
+                Spacer(modifier = Modifier.width(16.dp))
+                Text(
+                  text = if (pairingCode.length == 8) "${pairingCode.substring(0, 4)}\n${pairingCode.substring(4)}" else pairingCode,
+                  style = MaterialTheme.typography.titleLarge.copy(
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 2.sp
+                  ),
+                  color = BluePrimary
+                )
+              }
+            }
+          }
+        }
+
+        // Quick stats row with glassmorphism
+        item {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+          ) {
+            GlassStatCard(
+              modifier = Modifier.weight(1f),
+              icon = Icons.Default.PhoneAndroid,
+              value = FormatUtils.formatDuration(todayStats.screenTimeSeconds),
+              label = "Screen Time",
+              color = BluePrimary,
+              onClick = onNavigateToActivity
+            )
+            GlassStatCard(
+              modifier = Modifier.weight(1f),
+              icon = Icons.Default.Apps,
+              value = "${todayStats.appsUsedCount}",
+              label = "Apps Used",
+              color = PurpleAI,
+              onClick = onNavigateToActivity
+            )
+          }
+        }
+
+        item {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+          ) {
+            GlassStatCard(
+              modifier = Modifier.weight(1f),
+              icon = Icons.Default.Message,
+              value = "${todayStats.messagesCount}",
+              label = "Messages",
+              color = GreenSuccess,
+              onClick = onNavigateToMessages
+            )
+            GlassStatCard(
+              modifier = Modifier.weight(1f),
+              icon = Icons.Default.Warning,
+              value = "${unreadAlerts}",
+              label = "Alerts",
+              color = if (unreadAlerts > 0) RedDanger else GreenSuccess,
+              onClick = onNavigateToAlerts
+            )
+          }
+        }
+
+        // Top apps today
+        if (todayStats.topApps.isNotEmpty()) {
+          item {
+            GlassCard(padding = 24.dp) {
+              Text(
+                "Top Apps Today",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground
+              )
+              Spacer(modifier = Modifier.height(16.dp))
+              todayStats.topApps.forEach { usage ->
+                Row(
+                  modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                  horizontalArrangement = Arrangement.SpaceBetween,
+                  verticalAlignment = Alignment.CenterVertically
+                ) {
+                  Text(
+                    usage.appName.ifEmpty { usage.packageName },
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                  )
+                  Text(
+                    FormatUtils.formatDuration(usage.totalSeconds),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = BluePrimary
+                  )
+                }
+              }
+            }
+          }
+        }
+
+        // Master Logs
+        item {
+          Spacer(modifier = Modifier.height(8.dp))
+          Text(
+            "Recent Activity Feed",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.padding(start = 8.dp)
+          )
+        }
+
+        if (masterLogs.isEmpty()) {
+          item {
+            EmptyState(
+              icon = Icons.Default.Timeline,
+              title = "No activity yet",
+              subtitle = "Master logs will appear here as your child uses their phone"
+            )
+          }
+        } else {
+          items(masterLogs.take(15), key = { it.id }) { entry ->
+            AnimateFadeInUp(index = 0) {
+              GlassLogEntry(
+                category = entry.category,
+                title = entry.title,
+                description = entry.description,
+                severity = entry.severity,
+                timestamp = formatTimestamp(entry.timestamp),
+                sourceApp = entry.sourceApp
+              )
+            }
+          }
+        }
+      }
+    }
+}

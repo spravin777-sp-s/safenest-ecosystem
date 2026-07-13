@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.safenest.child.schedule.MonitoringScheduleTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-06-24T07:10:53" hostname="LAPTOP-C7ONROEC" time="0.039">
+  <properties/>
+  <testcase name="testSpansMidnight_18to07_returnsTrue" classname="com.safenest.child.schedule.MonitoringScheduleTest" time="0.022"/>
+  <testcase name="testIntervalMinutes_presetOption_returnsPresetMinutes" classname="com.safenest.child.schedule.MonitoringScheduleTest" time="0.001"/>
+  <testcase name="testScheduleDisplay_formatsCorrectly" classname="com.safenest.child.schedule.MonitoringScheduleTest" time="0.001"/>
+  <testcase name="testIntervalMinutes_customOption_returnsCustomIntervalMinutes" classname="com.safenest.child.schedule.MonitoringScheduleTest" time="0.0"/>
+  <testcase name="testIsActiveDay_everyDay_allDaysReturn_true" classname="com.safenest.child.schedule.MonitoringScheduleTest" time="0.001"/>
+  <testcase name="testSpansMidnight_08to18_returnsFalse" classname="com.safenest.child.schedule.MonitoringScheduleTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

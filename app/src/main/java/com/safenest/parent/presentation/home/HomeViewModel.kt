@@ -1,0 +1,224 @@
+package com.safenest.parent.presentation.home
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.safenest.parent.data.local.ParentDataStore
+import com.safenest.parent.data.models.Child
+import com.safenest.parent.data.models.ChildStatus
+import com.safenest.parent.data.models.LocationPoint
+import com.safenest.parent.data.models.getStartOfDay
+import com.safenest.parent.data.models.AppSession
+import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.NominatimGeocoder
+import com.safenest.parent.presentation.models.TimelineItem
+import com.safenest.parent.presentation.models.TodayStats
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import javax.inject.Inject
+
+@HiltViewModel
+class HomeViewModel @Inject constructor(
+  private val firestoreDataSource: FirestoreDataSource,
+  private val logRepository: com.safenest.parent.data.remote.LogRepository,
+  private val dataStore: ParentDataStore,
+  private val geocoder: NominatimGeocoder
+) : ViewModel() {
+
+  private val _childId = MutableStateFlow("")
+  private val childId: String get() = _childId.value
+
+  // Live status from Realtime DB
+  private val _liveStatus = MutableStateFlow(ChildStatus())
+  val liveStatus: StateFlow<ChildStatus> = _liveStatus.asStateFlow()
+
+  // Unread alert count
+  private val _unreadAlertCount = MutableStateFlow(0)
+  val unreadAlertCount: StateFlow<Int> = _unreadAlertCount.asStateFlow()
+
+  // Alias for sidebar/nav graph
+  val unreadAlerts: StateFlow<Int> get() = _unreadAlertCount
+
+  // Loading state
+  private val _isLoading = MutableStateFlow(true)
+  val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
+
+  // Today's quick stats
+  private val _todayStats = MutableStateFlow(TodayStats())
+  val todayStats: StateFlow<TodayStats> = _todayStats.asStateFlow()
+
+  // Today's timeline
+  private val _timeline = MutableStateFlow<List<TimelineItem>>(emptyList())
+  val timeline: StateFlow<List<TimelineItem>> = _timeline.asStateFlow()
+
+  // Location + address
+  private val _currentAddress = MutableStateFlow("")
+  val currentAddress: StateFlow<String> = _currentAddress.asStateFlow()
+
+  // Master Logs feed
+  private val _masterLogs = MutableStateFlow<List<com.safenest.parent.data.remote.MasterLogEntry>>(emptyList())
+  val masterLogs: StateFlow<List<com.safenest.parent.data.remote.MasterLogEntry>> = _masterLogs.asStateFlow()
+
+  // Child profile
+  private val _childProfile = MutableStateFlow(Child())
+  val childProfile: StateFlow<Child> = _childProfile.asStateFlow()
+
+  // Active pairing code
+  val pairingCode: StateFlow<String> = dataStore.pairingCodeFlow
+    .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
+
+  init {
+    viewModelScope.launch {
+      val id = dataStore.getActiveChildId()
+      _childId.value = id
+      loadTodayStats(id)
+      loadTodayTimeline(id)
+
+      firestoreDataSource.observeLiveStatus(id)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ChildStatus())
+        .collect { status ->
+          _liveStatus.value = status
+          if (status.latitude != 0.0 && status.longitude != 0.0) {
+            val address = geocoder.reverseGeocode(status.latitude, status.longitude)
+            _currentAddress.value = address
+          }
+        }
+    }
+
+    viewModelScope.launch {
+      val id = dataStore.getActiveChildId()
+      firestoreDataSource.observeAlerts(id)
+        .map { alerts -> alerts.count { !it.isRead && it.severity != "info" } }
+        .collect { _unreadAlertCount.value = it }
+    }
+
+    viewModelScope.launch {
+      val id = dataStore.getActiveChildId()
+      firestoreDataSource.observeChildProfile(id)
+        .collect { _childProfile.value = it }
+    }
+
+    viewModelScope.launch {
+      val id = dataStore.getActiveChildId()
+      logRepository.observeAllLogs(id)
+        .collect { _masterLogs.value = it }
+    }
+  }
+
+  private suspend fun loadTodayStats(childId: String) {
+    try {
+      val today = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+      val usage = firestoreDataSource.getDailyUsage(childId, today)
+      val totalScreenSeconds = usage.values.sumOf { it.totalSeconds }
+      val appsUsed = usage.size
+
+      // Count today's messages
+      val (messages, _) = firestoreDataSource.getMessages(
+        childId = childId,
+        startDate = getStartOfDay(),
+        endDate = System.currentTimeMillis(),
+        limit = 500
+      )
+
+      // Count today's calls
+      val (calls, _) = firestoreDataSource.getCalls(
+        childId = childId,
+        limit = 500
+      )
+
+      _todayStats.value = TodayStats(
+        screenTimeSeconds = totalScreenSeconds,
+        appsUsedCount = appsUsed,
+        messagesCount = messages.size,
+        callsCount = calls.size,
+        topApps = usage.values.sortedByDescending { it.totalSeconds }.take(3)
+      )
+    } catch (e: Exception) {
+      FirebaseCrashlytics.getInstance().recordException(e)
+    } finally {
+      _isLoading.value = false
+    }
+  }
+
+  fun refresh() {
+    _isLoading.value = true
+    viewModelScope.launch {
+      loadTodayStats(childId)
+      loadTodayTimeline(childId)
+    }
+  }
+
+  private suspend fun loadTodayTimeline(childId: String) {
+    try {
+      val startOfDay = getStartOfDay()
+      val now = System.currentTimeMillis()
+
+      // Get all events for today from Firebase in parallel
+      val sessions = firestoreDataSource.getAppSessionsForDate(childId, startOfDay, startOfDay + 86400000L)
+      val locations = firestoreDataSource.getLocationHistory(childId, startOfDay, now)
+      val (messages, _) = firestoreDataSource.getMessages(
+        childId = childId, startDate = startOfDay, endDate = now, limit = 200
+      )
+
+      val sessionItems = sessions.map { session ->
+        TimelineItem(
+          type = "app",
+          timestamp = session.startTime,
+          title = "Opened ${session.appName}",
+          subtitle = "${session.durationSeconds / 60} min session",
+          icon = "app",
+          packageName = session.packageName
+        )
+      }
+
+      val locationItems = buildLocationItems(locations)
+
+      val messageItems = messages.groupBy {
+        (it.timestamp / (30 * 60 * 1000)) // Group by 30-min windows
+      }.map { (_, msgs) ->
+        val first = msgs.first()
+        TimelineItem(
+          type = "message",
+          timestamp = first.timestamp,
+          title = "${msgs.size} messages in ${first.platform.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }}",
+          subtitle = msgs.map { it.contactName }.distinct().take(3).joinToString(", "),
+          icon = "message",
+          platform = first.platform
+        )
+      }
+
+      val allItems = (sessionItems + locationItems + messageItems)
+        .sortedBy { it.timestamp }
+
+      _timeline.value = allItems
+    } catch (e: Exception) {
+      FirebaseCrashlytics.getInstance().recordException(e)
+    }
+  }
+
+  private fun buildLocationItems(locations: List<LocationPoint>): List<TimelineItem> {
+    if (locations.isEmpty()) return emptyList()
+    val items = mutableListOf<TimelineItem>()
+    var currentPlace = locations.first().address
+    var arriveTime = locations.first().timestamp
+
+    locations.forEachIndexed { index, point ->
+      if (point.address != currentPlace && point.address.isNotEmpty()) {
+        items.add(TimelineItem(
+          type = "location",
+          timestamp = arriveTime,
+          title = "Arrived at ${point.address.take(40)}",
+          subtitle = "Left ${currentPlace.take(30)}",
+          icon = "location"
+        ))
+        currentPlace = point.address
+        arriveTime = point.timestamp
+      }
+    }
+    return items
+  }
+}

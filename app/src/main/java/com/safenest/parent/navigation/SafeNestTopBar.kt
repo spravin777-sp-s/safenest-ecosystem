@@ -1,0 +1,123 @@
+package com.safenest.parent.navigation
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.safenest.parent.ui.theme.DangerRed
+import com.safenest.parent.ui.theme.OfflineGrey
+import com.safenest.parent.ui.theme.OnlineGreen
+import com.safenest.parent.ui.theme.Surface
+import com.safenest.parent.ui.theme.TextPrimary
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SafeNestTopBar(
+    currentRoute: String,
+    childName: String,
+    isOnline: Boolean,
+    unreadAlerts: Int,
+    showMenuButton: Boolean = true,
+    onMenuClick: () -> Unit,
+    onAlertsClick: () -> Unit
+) {
+    TopAppBar(
+        title = {
+            Text(
+                text = getScreenTitle(currentRoute),
+                color = TextPrimary,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+        },
+        navigationIcon = {
+            if (showMenuButton) {
+                IconButton(onClick = onMenuClick) {
+                    Icon(
+                        imageVector = Icons.Default.Menu,
+                        contentDescription = "Menu",
+                        tint = TextPrimary
+                    )
+                }
+            }
+        },
+        actions = {
+            // Online/Offline status pill
+            Row(
+                modifier = Modifier
+                    .padding(end = 8.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (isOnline) OnlineGreen.copy(alpha = 0.15f) else OfflineGrey.copy(alpha = 0.15f))
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(6.dp)
+                        .clip(CircleShape)
+                        .background(if (isOnline) OnlineGreen else OfflineGrey)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = if (isOnline) "Online" else "Offline",
+                    color = if (isOnline) OnlineGreen else OfflineGrey,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+
+            // Alert bell with badge
+            IconButton(onClick = onAlertsClick) {
+                BadgedBox(
+                    badge = {
+                        if (unreadAlerts > 0) {
+                            Badge(
+                                containerColor = DangerRed,
+                                contentColor = Color.White
+                            ) {
+                                Text(
+                                    text = if (unreadAlerts > 99) "99+" else unreadAlerts.toString(),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Notifications,
+                        contentDescription = "Alerts",
+                        tint = TextPrimary
+                    )
+                }
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = Color.Transparent
+        )
+    )
+}

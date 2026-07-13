@@ -1,0 +1,3 @@
+-keep class org.osmdroid.** { *; }
+-keep class com.google.firebase.** { *; }
+-keep class com.github.mikephil.charting.** { *; }

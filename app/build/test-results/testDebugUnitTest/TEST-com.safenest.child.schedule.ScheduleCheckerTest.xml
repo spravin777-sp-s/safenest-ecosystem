@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.safenest.child.schedule.ScheduleCheckerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-06-24T07:10:53" hostname="LAPTOP-C7ONROEC" time="0.031">
+  <properties/>
+  <testcase name="testShouldRunNow_customDays_dayNotInSet_returnsFalse" classname="com.safenest.child.schedule.ScheduleCheckerTest" time="0.021"/>
+  <testcase name="testShouldRunNow_disabledSchedule_returnsFalse" classname="com.safenest.child.schedule.ScheduleCheckerTest" time="0.0"/>
+  <testcase name="testShouldRunNow_enabledScheduleInWindow_returnsTrue" classname="com.safenest.child.schedule.ScheduleCheckerTest" time="0.0"/>
+  <testcase name="testShouldRunNow_weekdaysOnly_onMonday_returnsTrue" classname="com.safenest.child.schedule.ScheduleCheckerTest" time="0.0"/>
+  <testcase name="testShouldRunNow_midnightSpanningWindow_outsideWindow_returnsFalse" classname="com.safenest.child.schedule.ScheduleCheckerTest" time="0.001"/>
+  <testcase name="testShouldRunNow_midnightSpanningWindow_insideWindow_returnsTrue" classname="com.safenest.child.schedule.ScheduleCheckerTest" time="0.0"/>
+  <testcase name="testShouldRunNow_outsideTimeWindow_returnsFalse" classname="com.safenest.child.schedule.ScheduleCheckerTest" time="0.001"/>
+  <testcase name="testShouldRunNow_weekdaysOnly_onSaturday_returnsFalse" classname="com.safenest.child.schedule.ScheduleCheckerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
