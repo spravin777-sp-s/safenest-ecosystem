@@ -887,7 +887,7 @@ fun GlassLogEntry(
 fun StackedGlassCard(
     modifier: Modifier = Modifier,
     padding: Dp = 32.dp,
-    content: @Composable () -> Unit
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
     Box(
         modifier = modifier,
