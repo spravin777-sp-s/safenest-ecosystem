@@ -41,68 +41,102 @@ fun LoginScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        com.safenest.parent.ui.components.GlassCard(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-            padding = 32.dp
+        Box(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            contentAlignment = Alignment.Center
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = "Welcome to SafeNest",
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                    color = com.safenest.parent.ui.theme.PrimaryText,
-                    modifier = Modifier.padding(bottom = 32.dp)
-                )
+            // Back Card
+            com.safenest.parent.ui.components.GlassCard(
+                modifier = Modifier
+                    .fillMaxWidth(0.85f)
+                    .offset(y = (-40).dp)
+                    .androidx.compose.ui.graphics.graphicsLayer {
+                        rotationZ = 4f
+                        alpha = 0.5f
+                    },
+                padding = 16.dp
+            ) {
+                Spacer(modifier = Modifier.height(350.dp))
+            }
 
-        OutlinedTextField(
-            value = email,
-            onValueChange = { email = it },
-            label = { Text("Email") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-            modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
-        )
+            // Middle Card
+            com.safenest.parent.ui.components.GlassCard(
+                modifier = Modifier
+                    .fillMaxWidth(0.92f)
+                    .offset(y = (-20).dp)
+                    .androidx.compose.ui.graphics.graphicsLayer {
+                        rotationZ = -2f
+                        alpha = 0.8f
+                    },
+                padding = 16.dp
+            ) {
+                Spacer(modifier = Modifier.height(380.dp))
+            }
 
-        OutlinedTextField(
-            value = password,
-            onValueChange = { password = it },
-            label = { Text("Password") },
-            visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            trailingIcon = {
-                val image = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
-                IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                    Icon(imageVector = image, contentDescription = if (passwordVisible) "Hide password" else "Show password")
-                }
-            },
-            modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
-        )
+            // Front Card
+            com.safenest.parent.ui.components.GlassCard(
+                modifier = Modifier.fillMaxWidth(),
+                padding = 32.dp
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        text = "Welcome to SafeNest",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                        color = com.safenest.parent.ui.theme.PrimaryText,
+                        modifier = Modifier.padding(bottom = 32.dp)
+                    )
 
-        if (authState is AuthState.Error) {
-            Text(
-                text = (authState as AuthState.Error).message,
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.padding(bottom = 16.dp)
-            )
-        }
+                    OutlinedTextField(
+                        value = email,
+                        onValueChange = { email = it },
+                        label = { Text("Email") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)
+                    )
 
-                Button(
-                    onClick = { viewModel.login(email, password) },
-                    modifier = Modifier.fillMaxWidth().height(54.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = com.safenest.parent.ui.theme.BluePrimary),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
-                    enabled = authState !is AuthState.Loading && email.isNotBlank() && password.isNotBlank()
-                ) {
-                    if (authState is AuthState.Loading) {
-                        CircularProgressIndicator(color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(24.dp))
-                    } else {
-                        Text("Login", fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                    OutlinedTextField(
+                        value = password,
+                        onValueChange = { password = it },
+                        label = { Text("Password") },
+                        visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        trailingIcon = {
+                            val image = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
+                            IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                                Icon(imageVector = image, contentDescription = if (passwordVisible) "Hide password" else "Show password")
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
+                    )
+
+                    if (authState is AuthState.Error) {
+                        Text(
+                            text = (authState as AuthState.Error).message,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.padding(bottom = 16.dp)
+                        )
                     }
-                }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                    Button(
+                        onClick = { viewModel.login(email, password) },
+                        modifier = Modifier.fillMaxWidth().height(54.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = com.safenest.parent.ui.theme.BluePrimary),
+                        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+                        enabled = authState !is AuthState.Loading && email.isNotBlank() && password.isNotBlank()
+                    ) {
+                        if (authState is AuthState.Loading) {
+                            CircularProgressIndicator(color = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(24.dp))
+                        } else {
+                            Text("Login", fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                        }
+                    }
 
-                TextButton(onClick = onNavigateToSignup) {
-                    Text("Don't have an account? Sign up", color = com.safenest.parent.ui.theme.BluePrimary)
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    TextButton(onClick = onNavigateToSignup) {
+                        Text("Don't have an account? Sign up", color = com.safenest.parent.ui.theme.BluePrimary)
+                    }
                 }
             }
         }
