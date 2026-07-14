@@ -882,3 +882,50 @@ fun GlassLogEntry(
     }
   }
 }
+
+@Composable
+fun StackedGlassCard(
+    modifier: Modifier = Modifier,
+    padding: Dp = 32.dp,
+    content: @Composable () -> Unit
+) {
+    Box(
+        modifier = modifier,
+        contentAlignment = Alignment.Center
+    ) {
+        // Back Card
+        GlassCard(
+            modifier = Modifier
+                .matchParentSize()
+                .offset(y = (-40).dp)
+                .graphicsLayer {
+                    scaleX = 0.85f
+                    scaleY = 0.85f
+                    rotationZ = 4f
+                    alpha = 0.5f
+                },
+            padding = 0.dp
+        ) { }
+
+        // Middle Card
+        GlassCard(
+            modifier = Modifier
+                .matchParentSize()
+                .offset(y = (-20).dp)
+                .graphicsLayer {
+                    scaleX = 0.92f
+                    scaleY = 0.92f
+                    rotationZ = -2f
+                    alpha = 0.8f
+                },
+            padding = 0.dp
+        ) { }
+
+        // Front Card
+        GlassCard(
+            modifier = Modifier.fillMaxWidth(),
+            padding = padding,
+            content = content
+        )
+    }
+}
