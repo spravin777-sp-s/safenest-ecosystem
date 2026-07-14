@@ -30,7 +30,9 @@ class GlobalSosViewModel @Inject constructor(
         viewModelScope.launch {
             val id = dataStore.getActiveChildId()
             _childId.value = id
-            firestoreDataSource.observeSosEvents(id).collect { _activeSosEvents.value = it }
+            if (id.isNotEmpty()) {
+                firestoreDataSource.observeSosEvents(id).collect { _activeSosEvents.value = it }
+            }
         }
     }
 

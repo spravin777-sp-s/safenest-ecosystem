@@ -49,7 +49,7 @@ object ScheduleManager {
             .setRequiresBatteryNotLow(false)
             .build()
 
-        val request = PeriodicWorkRequestBuilder<ListenableWorker>(safeInterval, TimeUnit.MINUTES)
+        val request = androidx.work.PeriodicWorkRequest.Builder(workerClass, safeInterval, TimeUnit.MINUTES)
             .setInputData(data)
             .setConstraints(constraints)
             .setBackoffCriteria(BackoffPolicy.LINEAR, 5, TimeUnit.MINUTES)

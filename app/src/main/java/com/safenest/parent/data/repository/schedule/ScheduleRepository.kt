@@ -60,6 +60,11 @@ class ScheduleRepository @Inject constructor(
     }
 
     fun observeSchedules(childId: String): Flow<List<MonitoringSchedule>> = callbackFlow {
+        if (childId.isBlank()) {
+            trySend(emptyList())
+            close()
+            return@callbackFlow
+        }
         val listener = db.collection("children").document(childId)
             .collection("schedules")
             .addSnapshotListener { snapshot, error ->
@@ -78,6 +83,11 @@ class ScheduleRepository @Inject constructor(
     }
 
     fun observeSchedule(childId: String, type: MonitoringType): Flow<MonitoringSchedule?> = callbackFlow {
+        if (childId.isBlank()) {
+            trySend(null)
+            close()
+            return@callbackFlow
+        }
         val listener = db.collection("children").document(childId)
             .collection("schedules").document(type.firestoreKey)
             .addSnapshotListener { snapshot, error ->
@@ -120,6 +130,11 @@ class ScheduleRepository @Inject constructor(
     }
 
     fun observeRecords(childId: String, type: MonitoringType, limit: Int = 50): Flow<List<MonitoringRecord>> = callbackFlow {
+        if (childId.isBlank()) {
+            trySend(emptyList())
+            close()
+            return@callbackFlow
+        }
         val listener = db.collection("children").document(childId)
             .collection("records")
             .whereEqualTo("type", type.name)

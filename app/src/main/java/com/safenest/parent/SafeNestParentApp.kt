@@ -25,7 +25,7 @@ class SafeNestParentApp : Application() {
 
   override fun onCreate() {
     super.onCreate()
-        ScheduleChangeListener.start(this, "default_child_id", repo) // In a real app we would get the active child id
+        // ScheduleChangeListener.start(this, "default_child_id", repo) // Should only run on child device
 
     // Initialize OSMDroid (free maps)
     Configuration.getInstance().apply {
