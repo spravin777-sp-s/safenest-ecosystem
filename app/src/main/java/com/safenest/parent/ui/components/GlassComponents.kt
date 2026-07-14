@@ -257,6 +257,8 @@ fun GlassCard(
     label = "scale"
   )
 
+  val isDark = isSystemInDarkTheme()
+
   Card(
     modifier = modifier
       .fillMaxWidth()
@@ -278,88 +280,75 @@ fun GlassCard(
             onClick = onClick
           )
         } else Modifier
-      ),
-    shape = GlassCardShape,
-    colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-  ) {
-    Box(
-      modifier = Modifier
-        .fillMaxWidth()
-        .clip(GlassCardShape)
-    ) {
-      // 1. Base Glass Surface (Background and Border)
-      Box(
-        modifier = Modifier
-          .matchParentSize()
-          .background(
-            brush = Brush.linearGradient(
-              colors = if (isSystemInDarkTheme()) {
-                listOf(Color(0x4DFFFFFF), Color(0x1AFFFFFF), Color(0x05FFFFFF))
-              } else {
-                listOf(Color(0xFFFFFFFF), Color(0xB3FFFFFF), Color(0x66FFFFFF))
-              },
-              start = Offset(0f, 0f),
-              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
-            )
-          )
-          .border(
-            width = 1.5.dp,
-            brush = Brush.linearGradient(
-              colors = listOf(
-                Color.White.copy(alpha = 0.9f),
-                Color.White.copy(alpha = 0.1f),
-                Color.White.copy(alpha = 0.5f)
-              ),
-              start = Offset(0f, 0f),
-              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
-            ),
-            shape = GlassCardShape
-          )
       )
-
-      // 2. Internal Reflection (Radial Glow from top-left)
-      Box(
-        modifier = Modifier
-          .matchParentSize()
-          .background(
-            brush = Brush.radialGradient(
-              colors = listOf(
-                Color.White.copy(alpha = 0.45f),
-                Color.Transparent
-              ),
-              center = Offset(150f, 150f),
-              radius = 500f
-            )
-          )
-      )
-
-      // 3. Specular Glass Reflection (Diagonal sweep characteristic of iOS 26/27 liquid glass)
-      Box(
-        modifier = Modifier
-          .matchParentSize()
-          .background(
-            brush = Brush.linearGradient(
-              colors = listOf(
+      .androidx.compose.ui.draw.drawWithCache {
+        val baseColors = if (isDark) {
+            listOf(Color(0x4DFFFFFF), Color(0x1AFFFFFF), Color(0x05FFFFFF))
+        } else {
+            listOf(Color(0xFFFFFFFF), Color(0xB3FFFFFF), Color(0x66FFFFFF))
+        }
+        val baseGradient = Brush.linearGradient(
+            colors = baseColors,
+            start = Offset(0f, 0f),
+            end = Offset(size.width, size.height)
+        )
+        
+        val radialGlow = Brush.radialGradient(
+            colors = listOf(Color.White.copy(alpha = 0.45f), Color.Transparent),
+            center = Offset(size.width * 0.15f, size.height * 0.15f),
+            radius = size.width.coerceAtLeast(size.height) * 0.8f
+        )
+        
+        val specularReflection = Brush.linearGradient(
+            colors = listOf(
                 Color.White.copy(alpha = 0.3f),
                 Color.Transparent,
                 Color.Transparent,
                 Color.White.copy(alpha = 0.1f)
-              ),
-              start = Offset(0f, 0f),
-              end = Offset(1200f, 1200f)
-            )
-          )
-      )
+            ),
+            start = Offset(0f, 0f),
+            end = Offset(size.width * 1.5f, size.height * 1.5f)
+        )
+        
+        val borderGradient = Brush.linearGradient(
+            colors = listOf(
+                Color.White.copy(alpha = 0.9f),
+                Color.White.copy(alpha = 0.1f),
+                Color.White.copy(alpha = 0.5f)
+            ),
+            start = Offset(0f, 0f),
+            end = Offset(size.width, size.height)
+        )
+        
+        val cornerRadius = androidx.compose.ui.geometry.CornerRadius(24.dp.toPx(), 24.dp.toPx())
 
-      // 4. Content on TOP of reflections
-      Column(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(padding),
-        content = content
-      )
-    }
+        onDrawBehind {
+            // Draw background and internal reflection
+            drawRect(baseGradient)
+            drawRect(radialGlow)
+            
+            // Specular Reflection
+            drawRect(specularReflection)
+            
+            // Border
+            drawRoundRect(
+                brush = borderGradient,
+                size = size,
+                cornerRadius = cornerRadius,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx())
+            )
+        }
+      },
+    shape = GlassCardShape,
+    colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+  ) {
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(padding),
+      content = content
+    )
   }
 }
 
@@ -883,49 +872,3 @@ fun GlassLogEntry(
   }
 }
 
-@Composable
-fun StackedGlassCard(
-    modifier: Modifier = Modifier,
-    padding: Dp = 32.dp,
-    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
-) {
-    Box(
-        modifier = modifier,
-        contentAlignment = Alignment.Center
-    ) {
-        // Back Card
-        GlassCard(
-            modifier = Modifier
-                .matchParentSize()
-                .offset(y = (-40).dp)
-                .graphicsLayer {
-                    scaleX = 0.85f
-                    scaleY = 0.85f
-                    rotationZ = 4f
-                    alpha = 0.5f
-                },
-            padding = 0.dp
-        ) { }
-
-        // Middle Card
-        GlassCard(
-            modifier = Modifier
-                .matchParentSize()
-                .offset(y = (-20).dp)
-                .graphicsLayer {
-                    scaleX = 0.92f
-                    scaleY = 0.92f
-                    rotationZ = -2f
-                    alpha = 0.8f
-                },
-            padding = 0.dp
-        ) { }
-
-        // Front Card
-        GlassCard(
-            modifier = Modifier.fillMaxWidth(),
-            padding = padding,
-            content = content
-        )
-    }
-}

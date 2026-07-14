@@ -42,7 +42,7 @@ fun SignupScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        com.safenest.parent.ui.components.StackedGlassCard(
+        com.safenest.parent.ui.components.GlassCard(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
             padding = 32.dp
         ) {
