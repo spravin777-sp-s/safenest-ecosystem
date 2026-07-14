@@ -10,6 +10,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -281,7 +282,7 @@ fun GlassCard(
           )
         } else Modifier
       )
-      .androidx.compose.ui.draw.drawWithCache {
+      .drawWithCache {
         val baseColors = if (isDark) {
             listOf(Color(0x4DFFFFFF), Color(0x1AFFFFFF), Color(0x05FFFFFF))
         } else {
