@@ -288,10 +288,10 @@ fun GlassCard(
         .fillMaxWidth()
         .clip(GlassCardShape)
     ) {
-      // 3D Glass Surface
-      Column(
+      // 1. Base Glass Surface (Background and Border)
+      Box(
         modifier = Modifier
-          .fillMaxWidth()
+          .matchParentSize()
           .background(
             brush = Brush.linearGradient(
               colors = if (isSystemInDarkTheme()) {
@@ -316,24 +316,48 @@ fun GlassCard(
             ),
             shape = GlassCardShape
           )
-          .padding(padding),
-        content = content
       )
 
-      // Inner Gloss Highlight (simulating 3D bevel/glare)
+      // 2. Internal Reflection (Radial Glow from top-left)
       Box(
         modifier = Modifier
           .matchParentSize()
           .background(
             brush = Brush.radialGradient(
               colors = listOf(
-                Color.White.copy(alpha = 0.4f),
+                Color.White.copy(alpha = 0.45f),
                 Color.Transparent
               ),
               center = Offset(150f, 150f),
-              radius = 400f
+              radius = 500f
             )
           )
+      )
+
+      // 3. Specular Glass Reflection (Diagonal sweep characteristic of iOS 26/27 liquid glass)
+      Box(
+        modifier = Modifier
+          .matchParentSize()
+          .background(
+            brush = Brush.linearGradient(
+              colors = listOf(
+                Color.White.copy(alpha = 0.3f),
+                Color.Transparent,
+                Color.Transparent,
+                Color.White.copy(alpha = 0.1f)
+              ),
+              start = Offset(0f, 0f),
+              end = Offset(1200f, 1200f)
+            )
+          )
+      )
+
+      // 4. Content on TOP of reflections
+      Column(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(padding),
+        content = content
       )
     }
   }
