@@ -1,24 +1,13 @@
 package com.safenest.parent.security.livestream
 
 import android.util.Log
-import io.agora.rtc2.RtcEngine
-import io.agora.rtc2.internal.EncryptionConfig
 import java.security.SecureRandom
 import java.util.UUID
 
 object LiveStreamSecurity {
-    fun secureStream(agoraEngine: RtcEngine, encryptionKey: String) {
-        val salt = ByteArray(32)
-        SecureRandom().nextBytes(salt)
-
-        val config = EncryptionConfig().apply {
-            encryptionMode = EncryptionConfig.EncryptionMode.AES_128_GCM2
-            this.encryptionKey = encryptionKey
-            encryptionKdfSalt = salt
-        }
-
-        agoraEngine.enableEncryption(true, config)
-        Log.d("LiveStreamSecurity", "Stream encryption enabled")
+    fun secureStream(engine: Any, encryptionKey: String) {
+        // Agora specific encryption removed. LiveKit handles E2EE.
+        Log.d("LiveStreamSecurity", "Stream encryption stub called")
     }
 
     fun generateChannelId(parentId: String, childId: String): String {
