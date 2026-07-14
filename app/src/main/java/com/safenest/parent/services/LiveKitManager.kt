@@ -11,6 +11,10 @@ class LiveKitManager @Inject constructor(
     @ApplicationContext private val context: Context,
     private val supabaseManager: SupabaseManager
 ) {
+    val liveKitUrl = "wss://safenest-y8gf7mhd.livekit.cloud"
+    val liveKitApiKey = "APIAk6RXutt3er4"
+    val liveKitApiSecret = "AjaRlhGRJncfj4K6Qfa9yChE4JyevfWrefXuCZM2abyE"
+
     suspend fun getLiveKitToken(channelId: String, identity: String): String {
         return "token_stub"
     }
