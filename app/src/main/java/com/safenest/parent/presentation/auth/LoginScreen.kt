@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -50,7 +51,7 @@ fun LoginScreen(
                 modifier = Modifier
                     .fillMaxWidth(0.85f)
                     .offset(y = (-40).dp)
-                    .androidx.compose.ui.graphics.graphicsLayer {
+                    .graphicsLayer {
                         rotationZ = 4f
                         alpha = 0.5f
                     },
@@ -64,7 +65,7 @@ fun LoginScreen(
                 modifier = Modifier
                     .fillMaxWidth(0.92f)
                     .offset(y = (-20).dp)
-                    .androidx.compose.ui.graphics.graphicsLayer {
+                    .graphicsLayer {
                         rotationZ = -2f
                         alpha = 0.8f
                     },
