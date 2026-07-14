@@ -347,13 +347,13 @@ fun Modifier.liquidGlass(
 
             onDrawWithContent {
                 // Background material tint (subsurface scatter simulation)
-                drawRect(baseGradient)
-                drawRect(config.tint.copy(alpha = config.tintOpacity))
+                drawRoundRect(brush = baseGradient, cornerRadius = cr)
+                drawRoundRect(color = config.tint.copy(alpha = config.tintOpacity), cornerRadius = cr)
                 
                 drawContent()
                 
                 // Shimmer on top
-                drawRect(shimmerGradient)
+                drawRoundRect(brush = shimmerGradient, cornerRadius = cr)
                 
                 // Specular Stroke
                 drawRoundRect(
