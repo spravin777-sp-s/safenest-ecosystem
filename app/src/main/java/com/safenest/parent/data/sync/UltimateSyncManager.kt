@@ -1,8 +1,8 @@
 package com.safenest.parent.data.sync
 
 import com.safenest.parent.data.remote.SupabaseManager
-import com.safenest.parent.data.repository.FcmRepository
-import com.safenest.parent.data.local.ParentLocalDatabase
+import com.safenest.parent.data.remote.FcmDataSource
+import com.safenest.parent.data.local.SafeNestDatabase
 import com.safenest.parent.data.local.ParentDataStore
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,8 +19,8 @@ data class UltimateSyncProgress(
 
 class UltimateSyncManager @Inject constructor(
   private val supabaseManager: SupabaseManager,
-  private val fcmRepository: FcmRepository,
-  private val localDb: ParentLocalDatabase,
+  private val fcmDataSource: FcmDataSource,
+  private val localDb: SafeNestDatabase,
   private val dataStore: ParentDataStore
 ) {
   private val _progress = MutableStateFlow(UltimateSyncProgress())
@@ -29,7 +29,7 @@ class UltimateSyncManager @Inject constructor(
   suspend fun ultimateSync(childId: String, childFcmToken: String) {
     _progress.value = UltimateSyncProgress(isRunning = true, step = "Starting...")
 
-    fcmRepository.sendCommandToChild(
+    fcmDataSource.sendCommandToChild(
       childFcmToken = childFcmToken,
       commandId = UUID.randomUUID().toString(),
       commandType = "ultimateSync",

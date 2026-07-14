@@ -23,6 +23,9 @@ class ParentDataStore @Inject constructor(@ApplicationContext private val contex
         val PARENT_PIN = stringPreferencesKey("parent_pin")
         val BIOMETRIC_ENABLED = booleanPreferencesKey("biometric_enabled")
         val PAIRING_CODE = stringPreferencesKey("pairing_code")
+        val LAST_SYNC_TS = androidx.datastore.preferences.core.longPreferencesKey("last_sync_ts")
+        val LAST_FORCE_SYNC_TS = androidx.datastore.preferences.core.longPreferencesKey("last_force_sync_ts")
+        val LAST_ULTIMATE_SYNC_TS = androidx.datastore.preferences.core.longPreferencesKey("last_ultimate_sync_ts")
     }
 
     suspend fun savePairingCode(code: String) {
@@ -67,6 +70,20 @@ class ParentDataStore @Inject constructor(@ApplicationContext private val contex
 
     suspend fun isBiometricEnabled(): Boolean {
         return dataStore.data.map { prefs -> prefs[BIOMETRIC_ENABLED] ?: false }.first()
+    }
+
+    
+    suspend fun setLastSyncTimestamp(childId: String, ts: Long) {
+        dataStore.edit { prefs -> prefs[LAST_SYNC_TS] = ts }
+    }
+    suspend fun getLastSyncTimestamp(childId: String): Long {
+        return dataStore.data.map { prefs -> prefs[LAST_SYNC_TS] ?: 0L }.first()
+    }
+    suspend fun setLastForceSyncTimestamp(childId: String, ts: Long) {
+        dataStore.edit { prefs -> prefs[LAST_FORCE_SYNC_TS] = ts }
+    }
+    suspend fun setLastUltimateSyncTimestamp(childId: String, ts: Long) {
+        dataStore.edit { prefs -> prefs[LAST_ULTIMATE_SYNC_TS] = ts }
     }
 
     suspend fun clearAll() {

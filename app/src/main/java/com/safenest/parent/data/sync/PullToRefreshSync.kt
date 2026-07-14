@@ -1,14 +1,14 @@
 package com.safenest.parent.data.sync
 
 import com.safenest.parent.data.remote.SupabaseManager
-import com.safenest.parent.data.local.ParentLocalDatabase
+import com.safenest.parent.data.local.SafeNestDatabase
 import com.safenest.parent.data.local.ParentDataStore
 import javax.inject.Inject
 import kotlinx.coroutines.delay
 
 class PullToRefreshSync @Inject constructor(
   private val supabaseManager: SupabaseManager,
-  private val localDb: ParentLocalDatabase,
+  private val localDb: SafeNestDatabase,
   private val dataStore: ParentDataStore
 ) {
   suspend fun syncRemaining(childId: String) {
