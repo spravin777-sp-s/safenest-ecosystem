@@ -229,7 +229,7 @@ fun GlassCard(
   val interactionSource = remember { MutableInteractionSource() }
   val isPressed by interactionSource.collectIsPressedAsState()
   val scale by animateFloatAsState(
-    targetValue = if (isPressed) 0.96f else 1f,
+    targetValue = if (isPressed) 0.95f else 1f,
     animationSpec = spring(
       dampingRatio = Spring.DampingRatioMediumBouncy,
       stiffness = Spring.StiffnessLow
@@ -241,6 +241,15 @@ fun GlassCard(
     modifier = modifier
       .fillMaxWidth()
       .scale(scale)
+      .graphicsLayer {
+        shadowElevation = if (isPressed) 8.dp.toPx() else 32.dp.toPx()
+        shape = GlassCardShape
+        ambientShadowColor = BluePrimary.copy(alpha = 0.2f)
+        spotShadowColor = PurpleAI.copy(alpha = 0.4f)
+        // 3D tilt effect on press
+        rotationX = if (isPressed) 3f else 0f
+        rotationY = if (isPressed) -3f else 0f
+      }
       .then(
         if (onClick != null) {
           Modifier.clickable(
@@ -254,24 +263,59 @@ fun GlassCard(
     colors = CardDefaults.cardColors(containerColor = Color.Transparent),
     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
   ) {
-    Column(
+    Box(
       modifier = Modifier
         .fillMaxWidth()
         .clip(GlassCardShape)
-        .background(
-          brush = Brush.verticalGradient(
-            colors = if (isSystemInDarkTheme()) {
-              listOf(Color(0x33FFFFFF), Color(0x1AFFFFFF))
-            } else {
-              listOf(Color(0xCCFFFFFF), Color(0x80FFFFFF))
-            }
-          ),
-          shape = GlassCardShape
-        )
-        .border(1.dp, if (isSystemInDarkTheme()) Color(0x33FFFFFF) else Color(0x4DFFFFFF), GlassCardShape)
-        .padding(padding),
-      content = content
-    )
+    ) {
+      // 3D Glass Surface
+      Column(
+        modifier = Modifier
+          .fillMaxWidth()
+          .background(
+            brush = Brush.linearGradient(
+              colors = if (isSystemInDarkTheme()) {
+                listOf(Color(0x4DFFFFFF), Color(0x1AFFFFFF), Color(0x05FFFFFF))
+              } else {
+                listOf(Color(0xFFFFFFFF), Color(0xB3FFFFFF), Color(0x66FFFFFF))
+              },
+              start = Offset(0f, 0f),
+              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+            )
+          )
+          .border(
+            width = 1.5.dp,
+            brush = Brush.linearGradient(
+              colors = listOf(
+                Color.White.copy(alpha = 0.9f),
+                Color.White.copy(alpha = 0.1f),
+                Color.White.copy(alpha = 0.5f)
+              ),
+              start = Offset(0f, 0f),
+              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+            ),
+            shape = GlassCardShape
+          )
+          .padding(padding),
+        content = content
+      )
+
+      // Inner Gloss Highlight (simulating 3D bevel/glare)
+      Box(
+        modifier = Modifier
+          .matchParentSize()
+          .background(
+            brush = Brush.radialGradient(
+              colors = listOf(
+                Color.White.copy(alpha = 0.4f),
+                Color.Transparent
+              ),
+              center = Offset(150f, 150f),
+              radius = 400f
+            )
+          )
+      )
+    }
   }
 }
 
@@ -297,7 +341,22 @@ fun GlassStatCard(
         modifier = Modifier
           .size(48.dp)
           .clip(RoundedCornerShape(16.dp))
-          .background(color.copy(alpha = 0.15f)),
+          .background(
+            brush = Brush.linearGradient(
+              colors = listOf(color.copy(alpha = 0.4f), color.copy(alpha = 0.1f)),
+              start = Offset(0f, 0f),
+              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+            )
+          )
+          .border(
+            width = 1.dp,
+            brush = Brush.linearGradient(
+              colors = listOf(Color.White.copy(alpha = 0.6f), Color.Transparent),
+              start = Offset(0f, 0f),
+              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+            ),
+            shape = RoundedCornerShape(16.dp)
+          ),
         contentAlignment = Alignment.Center
       ) {
         Icon(
@@ -444,7 +503,28 @@ fun GlassBottomNavItem(
     modifier = Modifier
       .clip(RoundedCornerShape(16.dp))
       .background(
-        if (selected) BluePrimary.copy(alpha = 0.1f) else Color.Transparent
+        brush = if (selected) {
+          Brush.linearGradient(
+            colors = listOf(BluePrimary.copy(alpha = 0.3f), BluePrimary.copy(alpha = 0.05f)),
+            start = Offset(0f, 0f),
+            end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+          )
+        } else {
+          Brush.linearGradient(listOf(Color.Transparent, Color.Transparent))
+        }
+      )
+      .then(
+        if (selected) {
+          Modifier.border(
+            width = 1.dp,
+            brush = Brush.linearGradient(
+              colors = listOf(Color.White.copy(alpha = 0.5f), Color.Transparent),
+              start = Offset(0f, 0f),
+              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+            ),
+            shape = RoundedCornerShape(16.dp)
+          )
+        } else Modifier
       )
       .clickable { onClick() }
       .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -508,7 +588,22 @@ fun GlassCommandCard(
         modifier = Modifier
           .size(56.dp)
           .clip(RoundedCornerShape(20.dp))
-          .background(color.copy(alpha = 0.15f)),
+          .background(
+            brush = Brush.linearGradient(
+              colors = listOf(color.copy(alpha = 0.4f), color.copy(alpha = 0.1f)),
+              start = Offset(0f, 0f),
+              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+            )
+          )
+          .border(
+            width = 1.dp,
+            brush = Brush.linearGradient(
+              colors = listOf(Color.White.copy(alpha = 0.6f), Color.Transparent),
+              start = Offset(0f, 0f),
+              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+            ),
+            shape = RoundedCornerShape(20.dp)
+          ),
         contentAlignment = Alignment.Center
       ) {
         if (isLoading) {
@@ -656,7 +751,22 @@ fun GlassLogEntry(
         modifier = Modifier
           .size(40.dp)
           .clip(RoundedCornerShape(12.dp))
-          .background(categoryColor.copy(alpha = 0.15f)),
+          .background(
+            brush = Brush.linearGradient(
+              colors = listOf(categoryColor.copy(alpha = 0.4f), categoryColor.copy(alpha = 0.1f)),
+              start = Offset(0f, 0f),
+              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+            )
+          )
+          .border(
+            width = 1.dp,
+            brush = Brush.linearGradient(
+              colors = listOf(Color.White.copy(alpha = 0.6f), Color.Transparent),
+              start = Offset(0f, 0f),
+              end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+            ),
+            shape = RoundedCornerShape(12.dp)
+          ),
         contentAlignment = Alignment.Center
       ) {
         Text(categoryIcon, fontSize = 18.sp)
