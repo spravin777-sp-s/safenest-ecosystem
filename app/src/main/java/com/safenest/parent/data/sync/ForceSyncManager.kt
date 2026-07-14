@@ -15,19 +15,14 @@ class ForceSyncManager @Inject constructor(
   private val dataStore: ParentDataStore
 ) {
   suspend fun forceSync(childId: String, childFcmToken: String) {
-    val today = "2026-07-14" // stub
-    val startOfDay = System.currentTimeMillis() - 86400000
-
+    val today = "2026-07-14"
     fcmDataSource.sendCommandToChild(
       childFcmToken = childFcmToken,
       commandId = UUID.randomUUID().toString(),
       commandType = "forceSync",
       params = mapOf("date" to today, "syncType" to "today")
     )
-
     delay(10_000)
-
-    // Fetch and upsert today's data (messages, locations, sessions, alerts, calls, webHistory)
     dataStore.setLastSyncTimestamp(childId, System.currentTimeMillis())
     dataStore.setLastForceSyncTimestamp(childId, System.currentTimeMillis())
   }

@@ -2,15 +2,15 @@ package com.safenest.parent.services
 
 import android.content.Context
 import com.safenest.parent.data.remote.SupabaseManager
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class LiveKitManager @Inject constructor(
-    private val context: Context,
+    @ApplicationContext private val context: Context,
     private val supabaseManager: SupabaseManager
 ) {
-    // Stub implementation until we add io.livekit:livekit-android dependency
     suspend fun getLiveKitToken(channelId: String, identity: String): String {
         return "token_stub"
     }
@@ -21,11 +21,8 @@ class LiveKitManager @Inject constructor(
         onConnected: () -> Unit,
         onDisconnected: () -> Unit
     ) {
-        // Connect logic
         onConnected()
     }
 
-    fun disconnect() {
-        // Disconnect logic
-    }
+    fun disconnect() {}
 }

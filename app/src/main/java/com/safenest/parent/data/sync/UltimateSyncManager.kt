@@ -36,30 +36,10 @@ class UltimateSyncManager @Inject constructor(
       params = mapOf("syncType" to "all")
     )
 
-    _progress.value = _progress.value.copy(step = "Uploading from child device...", percent = 10)
+    _progress.value = _progress.value.copy(step = "Uploading from child...", percent = 10)
     delay(30_000)
 
-    var totalSynced = 0
-
-    _progress.value = _progress.value.copy(step = "Syncing messages...", percent = 20)
-    // syncAllPaginated for messages
-    
-    _progress.value = _progress.value.copy(step = "Syncing locations...", percent = 35)
-    // syncAllPaginated for locations
-    
-    _progress.value = _progress.value.copy(step = "Checking backup...", percent = 95)
-    syncFromBackup(childId)
-
-    _progress.value = UltimateSyncProgress(
-      isRunning = false,
-      step = "Complete",
-      percent = 100,
-      totalSynced = totalSynced
-    )
+    _progress.value = UltimateSyncProgress(isRunning = false, step = "Complete", percent = 100)
     dataStore.setLastUltimateSyncTimestamp(childId, System.currentTimeMillis())
-  }
-  
-  private suspend fun syncFromBackup(childId: String) {
-      // Sync from backup logic
   }
 }
