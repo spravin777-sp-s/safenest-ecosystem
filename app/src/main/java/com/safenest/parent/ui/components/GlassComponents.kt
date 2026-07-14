@@ -264,108 +264,6 @@ data class LiquidGlassConfig(
     }
 }
 
-fun Modifier.liquidGlass(
-    config: LiquidGlassConfig = LiquidGlassConfig.card,
-    isPressed: Boolean = false,
-    pressLocation: Offset? = null
-): Modifier = composed {
-    val infiniteTransition = rememberInfiniteTransition(label = "ambient_shimmer")
-    val time by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 100f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(100000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "time"
-    )
-
-    val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.97f else 1.0f,
-        animationSpec = spring(
-            stiffness = Spring.StiffnessLow,
-            dampingRatio = 0.72f
-        ),
-        label = "scale"
-    )
-
-    val isDark = androidx.compose.foundation.isSystemInDarkTheme()
-    val shape = RoundedCornerShape(config.cornerRadius)
-
-    this
-        .graphicsLayer {
-            scaleX = scale
-            scaleY = scale
-            shadowElevation = 20.dp.toPx()
-            ambientShadowColor = Color.Black.copy(alpha = 0.25f)
-            spotShadowColor = Color.Black.copy(alpha = 0.25f)
-            this.shape = shape
-            clip = true
-        }
-        .drawWithCache {
-            val t = time
-            val driftCenter = Offset(
-                x = size.width * (0.5f + 0.28f * cos(t * 0.35f)),
-                y = size.height * (0.18f + 0.10f * sin(t * 0.5f))
-            )
-            val shimmerCenter = if (isPressed && pressLocation != null) pressLocation else driftCenter
-            val shimmerRadius = if (isPressed) size.maxDimension * 0.4f else size.maxDimension * 0.7f
-
-            val shimmerColor = Color.White.copy(alpha = if (isPressed) 0.38f else 0.22f)
-
-            val shimmerGradient = Brush.radialGradient(
-                colors = listOf(shimmerColor, Color.Transparent),
-                center = shimmerCenter,
-                radius = shimmerRadius.coerceAtLeast(1f)
-            )
-
-            val specularGradient = Brush.linearGradient(
-                colorStops = arrayOf(
-                    0.0f to Color.White.copy(alpha = 0.9f),
-                    0.15f to Color.White.copy(alpha = 0.35f),
-                    0.45f to Color.Transparent,
-                    0.8f to Color.Transparent,
-                    1.0f to Color.White.copy(alpha = 0.4f)
-                ),
-                start = Offset(0f, 0f),
-                end = Offset(size.width, size.height)
-            )
-
-            val baseColors = if (isDark) {
-                listOf(Color(0x4DFFFFFF), Color(0x1AFFFFFF), Color(0x05FFFFFF))
-            } else {
-                listOf(Color(0xFFFFFFFF), Color(0xB3FFFFFF), Color(0x66FFFFFF))
-            }
-            val baseGradient = Brush.linearGradient(
-                colors = baseColors,
-                start = Offset(0f, 0f),
-                end = Offset(size.width, size.height)
-            )
-            
-            val cornerRadiusPx = config.cornerRadius.toPx()
-            val cr = androidx.compose.ui.geometry.CornerRadius(cornerRadiusPx, cornerRadiusPx)
-
-            onDrawWithContent {
-                // Background material tint (subsurface scatter simulation)
-                drawRoundRect(brush = baseGradient, cornerRadius = cr)
-                drawRoundRect(color = config.tint.copy(alpha = config.tintOpacity), cornerRadius = cr)
-                
-                drawContent()
-                
-                // Shimmer on top
-                drawRoundRect(brush = shimmerGradient, cornerRadius = cr)
-                
-                // Specular Stroke
-                drawRoundRect(
-                    brush = specularGradient,
-                    size = size,
-                    cornerRadius = cr,
-                    style = Stroke(width = 1.1.dp.toPx())
-                )
-            }
-        }
-}
-
 @Composable
 fun GlassCard(
   modifier: Modifier = Modifier,
@@ -374,28 +272,54 @@ fun GlassCard(
   config: LiquidGlassConfig = LiquidGlassConfig.card,
   content: @Composable ColumnScope.() -> Unit
 ) {
-  val interactionSource = remember { MutableInteractionSource() }
-  val isPressed by interactionSource.collectIsPressedAsState()
+  val isDark = androidx.compose.foundation.isSystemInDarkTheme()
+  
+  // Base glass colors
+  val baseColors = if (isDark) {
+      listOf(Color(0x4DFFFFFF), Color(0x1AFFFFFF), Color(0x05FFFFFF))
+  } else {
+      listOf(Color(0xFFFFFFFF), Color(0xB3FFFFFF), Color(0x66FFFFFF))
+  }
+  
+  val baseGradient = Brush.linearGradient(
+      colors = baseColors,
+      start = Offset(0f, 0f),
+      end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+  )
 
-  Box(
-    modifier = modifier
-      .liquidGlass(config = config, isPressed = isPressed)
-      .then(
-        if (onClick != null) {
-          Modifier.clickable(
-            interactionSource = interactionSource,
-            indication = null,
-            onClick = onClick
-          )
-        } else Modifier
+  // Specular stroke
+  val specularGradient = Brush.linearGradient(
+      colors = listOf(
+          Color.White.copy(alpha = 0.9f),
+          Color.White.copy(alpha = 0.35f),
+          Color.Transparent,
+          Color.Transparent,
+          Color.White.copy(alpha = 0.4f)
+      ),
+      start = Offset(0f, 0f),
+      end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+  )
+
+  val shape = RoundedCornerShape(config.cornerRadius)
+
+  val cardModifier = modifier
+      .clip(shape)
+      .background(baseGradient)
+      .background(config.tint.copy(alpha = config.tintOpacity))
+      .border(1.dp, specularGradient, shape)
+      .let {
+          if (onClick != null) {
+              it.clickable(onClick = onClick)
+          } else it
+      }
+
+  Box(modifier = cardModifier) {
+      Column(
+          modifier = Modifier
+              .fillMaxWidth()
+              .padding(padding),
+          content = content
       )
-  ) {
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .padding(padding),
-      content = content
-    )
   }
 }
 
