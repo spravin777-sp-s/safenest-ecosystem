@@ -283,7 +283,7 @@ fun Modifier.liquidGlass(
     val scale by animateFloatAsState(
         targetValue = if (isPressed) 0.97f else 1.0f,
         animationSpec = spring(
-            response = 0.32f,
+            stiffness = Spring.StiffnessLow,
             dampingRatio = 0.72f
         ),
         label = "scale"
@@ -320,7 +320,7 @@ fun Modifier.liquidGlass(
             )
 
             val specularGradient = Brush.linearGradient(
-                stops = arrayOf(
+                colorStops = arrayOf(
                     0.0f to Color.White.copy(alpha = 0.9f),
                     0.15f to Color.White.copy(alpha = 0.35f),
                     0.45f to Color.Transparent,
