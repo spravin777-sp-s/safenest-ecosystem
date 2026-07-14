@@ -100,8 +100,14 @@ dependencies {
   debugImplementation(libs.compose.ui.tooling)
   debugImplementation(libs.compose.ui.tooling.preview)
   
-  // Agora
-  implementation("io.agora.rtc:full-sdk:4.2.6")
+  // LiveKit
+  implementation("io.livekit:livekit-android:2.5.0")
+  
+  // Supabase
+  implementation("io.github.jan-tennert.supabase:postgrest-kt:2.4.3")
+  implementation("io.github.jan-tennert.supabase:gotrue-kt:2.4.3")
+  implementation("io.github.jan-tennert.supabase:functions-kt:2.4.3")
+  implementation("io.ktor:ktor-client-okhttp:2.3.11")
 
   // Security
   implementation("androidx.biometric:biometric:1.2.0-alpha05")
