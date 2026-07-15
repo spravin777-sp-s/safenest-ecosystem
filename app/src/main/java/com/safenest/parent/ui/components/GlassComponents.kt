@@ -56,66 +56,142 @@ val GlassBackground = Color(0x0A000000)
 val GlassBorder = Color(0x1F000000)
 val GlassCardShape = RoundedCornerShape(32.dp)
 
-val LocalGlassBackdrop = staticCompositionLocalOf<Brush> {
-    Brush.linearGradient(listOf(Color.Transparent, Color.Transparent))
-}
-
 @Composable
 fun LiquidGlassWrapper(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val isDark = isSystemInDarkTheme()
     val bgColor = MaterialTheme.colorScheme.background
-    val infiniteTransition = rememberInfiniteTransition(label = "liquid_glass_bg")
+    val infiniteTransition = rememberInfiniteTransition(label = "liquid_glass")
     
-    val phase by infiniteTransition.animateFloat(
+    val anim1 by infiniteTransition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
             animation = tween(20000, easing = LinearEasing),
             repeatMode = RepeatMode.Reverse
         ),
-        label = "bg_phase"
+        label = "blob1"
     )
-    
-    val bgBrush = remember(phase, isDark) {
-        val colors = if (isDark) {
-            listOf(
-                Color(0xFF1E1B4B), // Deep Indigo
-                Color(0xFF3B0764), // Deep Purple
-                Color(0xFF4C1D95), // Violet
-                Color(0xFF0F172A)  // Slate
+    val anim2 by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(15000, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "blob2"
+    )
+    val anim3 by infiniteTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(25000, easing = LinearEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "blob3"
+    )
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(bgColor)
+    ) {
+        androidx.compose.foundation.Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .blur(80.dp, edgeTreatment = androidx.compose.ui.draw.BlurredEdgeTreatment.Unbounded)
+        ) {
+            val width = size.width
+            val height = size.height
+            if (width == 0f || height == 0f) return@Canvas
+
+            // iOS 27 Neon Blob 1: Deep Indigo / Violet
+            val x1 = width * (0.2f + 0.6f * anim1)
+            val y1 = height * (0.2f + 0.6f * anim2)
+            val r1 = width * (0.6f + 0.2f * anim3)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    0.0f to Color(0xFF5E5CE6).copy(alpha = 0.6f),
+                    0.5f to Color(0xFF5E5CE6).copy(alpha = 0.2f),
+                    1.0f to Color.Transparent,
+                    center = Offset(x1, y1),
+                    radius = r1
+                ),
+                center = Offset(x1, y1),
+                radius = r1
             )
-        } else {
-            listOf(
-                Color(0xFFE0E7FF), // Light Indigo
-                Color(0xFFF3E8FF), // Light Purple
-                Color(0xFFDBEAFE), // Light Blue
-                Color(0xFFF1F5F9)  // Light Slate
+
+            // iOS 27 Neon Blob 2: Vibrant Cyan / Mint
+            val x2 = width * (0.8f - 0.6f * anim2)
+            val y2 = height * (0.3f + 0.5f * anim3)
+            val r2 = width * (0.55f + 0.15f * anim1)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    0.0f to Color(0xFF64D2FF).copy(alpha = 0.5f),
+                    0.6f to Color(0xFF64D2FF).copy(alpha = 0.15f),
+                    1.0f to Color.Transparent,
+                    center = Offset(x2, y2),
+                    radius = r2
+                ),
+                center = Offset(x2, y2),
+                radius = r2
+            )
+
+            // iOS 27 Neon Blob 3: Hot Pink / Magenta
+            val x3 = width * (0.5f + 0.4f * Math.sin(anim3.toDouble() * 2 * Math.PI).toFloat())
+            val y3 = height * (0.8f - 0.6f * anim1)
+            val r3 = width * (0.65f - 0.1f * anim2)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    0.0f to Color(0xFFFF375F).copy(alpha = 0.45f),
+                    0.5f to Color(0xFFFF375F).copy(alpha = 0.2f),
+                    1.0f to Color.Transparent,
+                    center = Offset(x3, y3),
+                    radius = r3
+                ),
+                center = Offset(x3, y3),
+                radius = r3
+            )
+            
+            // iOS 27 Neon Blob 4: Bright Orange / Yellow for contrast
+            val x4 = width * (0.3f + 0.5f * anim3)
+            val y4 = height * (0.6f + 0.3f * anim2)
+            val r4 = width * (0.45f + 0.1f * anim1)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    0.0f to Color(0xFFFF9F0A).copy(alpha = 0.35f),
+                    0.6f to Color(0xFFFF9F0A).copy(alpha = 0.1f),
+                    1.0f to Color.Transparent,
+                    center = Offset(x4, y4),
+                    radius = r4
+                ),
+                center = Offset(x4, y4),
+                radius = r4
             )
         }
-        Brush.linearGradient(
-            colors = colors,
-            start = Offset(0f, phase * 2000f),
-            end = Offset(2000f, (1f - phase) * 2000f)
+
+        // iOS 27 Frosted glass tint/overlay sheet (Darker in dark mode for OLED)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    brush = Brush.verticalGradient(
+                        colors = if (isSystemInDarkTheme()) {
+                            listOf(Color.Black.copy(alpha = 0.5f), Color.Black.copy(alpha = 0.3f))
+                        } else {
+                            listOf(Color.White.copy(alpha = 0.7f), Color.White.copy(alpha = 0.4f))
+                        }
+                    )
+                )
+        )
+
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            content = content
         )
     }
-
-    CompositionLocalProvider(LocalGlassBackdrop provides bgBrush) {
-        Box(
-            modifier = modifier
-                .fillMaxSize()
-                .background(bgBrush)
-        ) {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                content = content
-            )
-        }
-    }
 }
-
 
 @Composable
 fun IosLoadingSpinner(
@@ -196,18 +272,52 @@ fun GlassCard(
   config: LiquidGlassConfig = LiquidGlassConfig.card,
   content: @Composable ColumnScope.() -> Unit
 ) {
-  val backdrop = LocalGlassBackdrop.current
-  LiquidGlassCard(
-      backdrop = backdrop,
-      modifier = modifier,
-      cornerRadius = config.cornerRadius,
-      tint = config.tint,
-      tintAlpha = config.tintOpacity,
-      interactive = onClick != null,
-      onClick = onClick
-  ) {
+  val isDark = androidx.compose.foundation.isSystemInDarkTheme()
+  
+  // Base glass colors
+  val baseColors = if (isDark) {
+      listOf(Color(0x4DFFFFFF), Color(0x1AFFFFFF), Color(0x05FFFFFF))
+  } else {
+      listOf(Color(0xFFFFFFFF), Color(0xB3FFFFFF), Color(0x66FFFFFF))
+  }
+  
+  val baseGradient = Brush.linearGradient(
+      colors = baseColors,
+      start = Offset(0f, 0f),
+      end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+  )
+
+  // Specular stroke
+  val specularGradient = Brush.linearGradient(
+      colors = listOf(
+          Color.White.copy(alpha = 0.9f),
+          Color.White.copy(alpha = 0.35f),
+          Color.Transparent,
+          Color.Transparent,
+          Color.White.copy(alpha = 0.4f)
+      ),
+      start = Offset(0f, 0f),
+      end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+  )
+
+  val shape = RoundedCornerShape(config.cornerRadius)
+
+  val cardModifier = modifier
+      .clip(shape)
+      .background(baseGradient)
+      .background(config.tint.copy(alpha = config.tintOpacity))
+      .border(1.dp, specularGradient, shape)
+      .let {
+          if (onClick != null) {
+              it.clickable(onClick = onClick)
+          } else it
+      }
+
+  Box(modifier = cardModifier) {
       Column(
-          modifier = Modifier.fillMaxWidth().padding(padding),
+          modifier = Modifier
+              .fillMaxWidth()
+              .padding(padding),
           content = content
       )
   }
