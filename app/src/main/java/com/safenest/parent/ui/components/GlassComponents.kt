@@ -112,8 +112,8 @@ fun LiquidGlassWrapper(
             val r1 = width * (0.6f + 0.2f * anim3)
             drawCircle(
                 brush = Brush.radialGradient(
-                    0.0f to Color(0xFF5E5CE6).copy(alpha = 0.6f),
-                    0.5f to Color(0xFF5E5CE6).copy(alpha = 0.2f),
+                    0.0f to Color(0xFF5E5CE6).copy(alpha = 0.7f),
+                    0.5f to Color(0xFF5E5CE6).copy(alpha = 0.3f),
                     1.0f to Color.Transparent,
                     center = Offset(x1, y1),
                     radius = r1
@@ -128,8 +128,8 @@ fun LiquidGlassWrapper(
             val r2 = width * (0.55f + 0.15f * anim1)
             drawCircle(
                 brush = Brush.radialGradient(
-                    0.0f to Color(0xFF64D2FF).copy(alpha = 0.5f),
-                    0.6f to Color(0xFF64D2FF).copy(alpha = 0.15f),
+                    0.0f to Color(0xFF00C7BE).copy(alpha = 0.6f),
+                    0.6f to Color(0xFF00C7BE).copy(alpha = 0.2f),
                     1.0f to Color.Transparent,
                     center = Offset(x2, y2),
                     radius = r2
@@ -144,8 +144,8 @@ fun LiquidGlassWrapper(
             val r3 = width * (0.65f - 0.1f * anim2)
             drawCircle(
                 brush = Brush.radialGradient(
-                    0.0f to Color(0xFFFF375F).copy(alpha = 0.45f),
-                    0.5f to Color(0xFFFF375F).copy(alpha = 0.2f),
+                    0.0f to Color(0xFFFF375F).copy(alpha = 0.55f),
+                    0.5f to Color(0xFFFF375F).copy(alpha = 0.25f),
                     1.0f to Color.Transparent,
                     center = Offset(x3, y3),
                     radius = r3
@@ -160,14 +160,46 @@ fun LiquidGlassWrapper(
             val r4 = width * (0.45f + 0.1f * anim1)
             drawCircle(
                 brush = Brush.radialGradient(
-                    0.0f to Color(0xFFFF9F0A).copy(alpha = 0.35f),
-                    0.6f to Color(0xFFFF9F0A).copy(alpha = 0.1f),
+                    0.0f to Color(0xFFFF9F0A).copy(alpha = 0.45f),
+                    0.6f to Color(0xFFFF9F0A).copy(alpha = 0.15f),
                     1.0f to Color.Transparent,
                     center = Offset(x4, y4),
                     radius = r4
                 ),
                 center = Offset(x4, y4),
                 radius = r4
+            )
+
+            // Blob 5: Electric Purple
+            val x5 = width * (0.7f - 0.4f * anim1)
+            val y5 = height * (0.7f + 0.3f * Math.cos(anim2.toDouble() * 2 * Math.PI).toFloat())
+            val r5 = width * (0.5f + 0.2f * anim3)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    0.0f to Color(0xFFBF5AF2).copy(alpha = 0.5f),
+                    0.6f to Color(0xFFBF5AF2).copy(alpha = 0.2f),
+                    1.0f to Color.Transparent,
+                    center = Offset(x5, y5),
+                    radius = r5
+                ),
+                center = Offset(x5, y5),
+                radius = r5
+            )
+
+            // Blob 6: Bright Lime
+            val x6 = width * (0.2f + 0.3f * anim2)
+            val y6 = height * (0.5f - 0.4f * Math.sin(anim1.toDouble() * Math.PI).toFloat())
+            val r6 = width * (0.4f + 0.15f * anim2)
+            drawCircle(
+                brush = Brush.radialGradient(
+                    0.0f to Color(0xFF34C759).copy(alpha = 0.4f),
+                    0.6f to Color(0xFF34C759).copy(alpha = 0.15f),
+                    1.0f to Color.Transparent,
+                    center = Offset(x6, y6),
+                    radius = r6
+                ),
+                center = Offset(x6, y6),
+                radius = r6
             )
         }
 
@@ -264,6 +296,71 @@ data class LiquidGlassConfig(
     }
 }
 
+fun Modifier.liquidGlass(
+    config: LiquidGlassConfig,
+    isDark: Boolean
+): Modifier = composed {
+    val shape = RoundedCornerShape(config.cornerRadius)
+    val baseColors = if (isDark) {
+        listOf(Color(0x33FFFFFF), Color(0x11FFFFFF), Color(0x05FFFFFF))
+    } else {
+        listOf(Color(0xEEFFFFFF), Color(0x88FFFFFF), Color(0x44FFFFFF))
+    }
+
+    val baseGradient = Brush.linearGradient(
+        colors = baseColors,
+        start = Offset(0f, 0f),
+        end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+    )
+
+    val innerReflection = Brush.radialGradient(
+        colors = listOf(
+            Color.White.copy(alpha = if (isDark) 0.15f else 0.4f),
+            Color.Transparent
+        ),
+        center = Offset(0f, 0f),
+        radius = 1000f
+    )
+
+    val glare = Brush.linearGradient(
+        colors = listOf(
+            Color.White.copy(alpha = if (isDark) 0.1f else 0.25f),
+            Color.Transparent,
+            Color.Transparent
+        ),
+        start = Offset(0f, 0f),
+        end = Offset(500f, 500f)
+    )
+
+    val specularGradient = Brush.linearGradient(
+        colors = listOf(
+            Color.White.copy(alpha = 0.9f),
+            Color.White.copy(alpha = 0.35f),
+            Color.Transparent,
+            Color.Transparent,
+            Color.White.copy(alpha = 0.2f),
+            Color.White.copy(alpha = 0.6f)
+        ),
+        start = Offset(0f, 0f),
+        end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+    )
+
+    this.graphicsLayer {
+        shadowElevation = 24.dp.toPx()
+        this.shape = shape
+        clip = true
+        ambientShadowColor = Color.Black
+        spotShadowColor = Color.Black
+    }.drawWithCache {
+        onDrawBehind {
+            drawRect(baseGradient)
+            drawRect(innerReflection)
+            drawRect(config.tint.copy(alpha = config.tintOpacity))
+            drawRect(glare)
+        }
+    }.border(1.5.dp, specularGradient, shape)
+}
+
 @Composable
 fun GlassCard(
   modifier: Modifier = Modifier,
@@ -274,39 +371,8 @@ fun GlassCard(
 ) {
   val isDark = androidx.compose.foundation.isSystemInDarkTheme()
   
-  // Base glass colors
-  val baseColors = if (isDark) {
-      listOf(Color(0x4DFFFFFF), Color(0x1AFFFFFF), Color(0x05FFFFFF))
-  } else {
-      listOf(Color(0xFFFFFFFF), Color(0xB3FFFFFF), Color(0x66FFFFFF))
-  }
-  
-  val baseGradient = Brush.linearGradient(
-      colors = baseColors,
-      start = Offset(0f, 0f),
-      end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
-  )
-
-  // Specular stroke
-  val specularGradient = Brush.linearGradient(
-      colors = listOf(
-          Color.White.copy(alpha = 0.9f),
-          Color.White.copy(alpha = 0.35f),
-          Color.Transparent,
-          Color.Transparent,
-          Color.White.copy(alpha = 0.4f)
-      ),
-      start = Offset(0f, 0f),
-      end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
-  )
-
-  val shape = RoundedCornerShape(config.cornerRadius)
-
   val cardModifier = modifier
-      .clip(shape)
-      .background(baseGradient)
-      .background(config.tint.copy(alpha = config.tintOpacity))
-      .border(1.dp, specularGradient, shape)
+      .liquidGlass(config = config, isDark = isDark)
       .let {
           if (onClick != null) {
               it.clickable(onClick = onClick)
