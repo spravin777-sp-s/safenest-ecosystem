@@ -344,25 +344,32 @@ fun GlassCard(
 
   val shape = RoundedCornerShape(config.cornerRadius)
 
-  val cardModifier = modifier
-      .let {
-          if (hazeState != null) {
-              it.hazeChild(state = hazeState, shape = shape)
-          } else {
-              it
-          }
-      }
-      .clip(shape)
-      .background(baseGradient)
-      .background(config.tint.copy(alpha = config.tintOpacity))
-      .border(1.dp, specularGradient, shape)
-      .let {
-          if (onClick != null) {
-              it.clickable(onClick = onClick)
-          } else it
+  val outerModifier = modifier.let {
+      if (onClick != null) {
+          it.clip(shape).clickable(onClick = onClick)
+      } else it
+  }
+
+  Box(modifier = outerModifier) {
+      // Separate blur layer prevents stretch effect from splitting the layer
+      if (hazeState != null) {
+          Box(
+              modifier = Modifier
+                  .matchParentSize()
+                  .hazeChild(state = hazeState, shape = shape)
+          )
       }
 
-  Box(modifier = cardModifier) {
+      // Tint and border layer
+      Box(
+          modifier = Modifier
+              .matchParentSize()
+              .clip(shape)
+              .background(baseGradient)
+              .background(config.tint.copy(alpha = config.tintOpacity))
+              .border(1.dp, specularGradient, shape)
+      )
+
       Column(
           modifier = Modifier
               .fillMaxWidth()
