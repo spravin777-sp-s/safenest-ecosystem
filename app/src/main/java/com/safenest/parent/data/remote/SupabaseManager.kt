@@ -5,7 +5,6 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.createSupabaseClient
-import io.github.jan.supabase.gotrue.GoTrue
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.postgrest
 import kotlinx.serialization.json.JsonElement
@@ -25,7 +24,6 @@ class SupabaseManager @Inject constructor() {
         supabaseKey = primaryAnonKey
     ) {
         install(Postgrest)
-        install(GoTrue)
     }
 
     val backupClient: SupabaseClient = createSupabaseClient(
@@ -33,7 +31,6 @@ class SupabaseManager @Inject constructor() {
         supabaseKey = backupAnonKey
     ) {
         install(Postgrest)
-        install(GoTrue)
     }
 
     suspend inline fun <reified T : Any> syncPrimary(table: String, data: T) {
