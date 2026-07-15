@@ -104,132 +104,130 @@ fun LiquidGlassWrapper(
             .fillMaxSize()
             .background(bgColor)
     ) {
-        androidx.compose.foundation.Canvas(
-            modifier = Modifier
-                .fillMaxSize()
-                .blur(80.dp, edgeTreatment = androidx.compose.ui.draw.BlurredEdgeTreatment.Unbounded)
-        ) {
-            val width = size.width
-            val height = size.height
-            if (width == 0f || height == 0f) return@Canvas
+        // Group the background elements and apply haze to them
+        Box(modifier = Modifier.matchParentSize().haze(hazeState)) {
+            androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+                val width = size.width
+                val height = size.height
+                if (width == 0f || height == 0f) return@Canvas
 
-            // iOS 27 Neon Blob 1: Deep Indigo / Violet
-            val x1 = width * (0.2f + 0.6f * anim1)
-            val y1 = height * (0.2f + 0.6f * anim2)
-            val r1 = width * (0.6f + 0.2f * anim3)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    0.0f to Color(0xFF5E5CE6).copy(alpha = 0.7f),
-                    0.5f to Color(0xFF5E5CE6).copy(alpha = 0.3f),
-                    1.0f to Color.Transparent,
+                // iOS 27 Neon Blob 1: Deep Indigo / Violet
+                val x1 = width * (0.2f + 0.6f * anim1)
+                val y1 = height * (0.2f + 0.6f * anim2)
+                val r1 = width * (0.6f + 0.2f * anim3)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        0.0f to Color(0xFF5E5CE6).copy(alpha = 0.7f),
+                        0.5f to Color(0xFF5E5CE6).copy(alpha = 0.3f),
+                        1.0f to Color.Transparent,
+                        center = Offset(x1, y1),
+                        radius = r1
+                    ),
                     center = Offset(x1, y1),
                     radius = r1
-                ),
-                center = Offset(x1, y1),
-                radius = r1
-            )
+                )
 
-            // iOS 27 Neon Blob 2: Vibrant Cyan / Mint
-            val x2 = width * (0.8f - 0.6f * anim2)
-            val y2 = height * (0.3f + 0.5f * anim3)
-            val r2 = width * (0.55f + 0.15f * anim1)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    0.0f to Color(0xFF00C7BE).copy(alpha = 0.6f),
-                    0.6f to Color(0xFF00C7BE).copy(alpha = 0.2f),
-                    1.0f to Color.Transparent,
+                // iOS 27 Neon Blob 2: Vibrant Cyan / Mint
+                val x2 = width * (0.8f - 0.6f * anim2)
+                val y2 = height * (0.3f + 0.5f * anim3)
+                val r2 = width * (0.55f + 0.15f * anim1)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        0.0f to Color(0xFF00C7BE).copy(alpha = 0.6f),
+                        0.6f to Color(0xFF00C7BE).copy(alpha = 0.2f),
+                        1.0f to Color.Transparent,
+                        center = Offset(x2, y2),
+                        radius = r2
+                    ),
                     center = Offset(x2, y2),
                     radius = r2
-                ),
-                center = Offset(x2, y2),
-                radius = r2
-            )
+                )
 
-            // iOS 27 Neon Blob 3: Hot Pink / Magenta
-            val x3 = width * (0.5f + 0.4f * Math.sin(anim3.toDouble() * 2 * Math.PI).toFloat())
-            val y3 = height * (0.8f - 0.6f * anim1)
-            val r3 = width * (0.65f - 0.1f * anim2)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    0.0f to Color(0xFFFF375F).copy(alpha = 0.55f),
-                    0.5f to Color(0xFFFF375F).copy(alpha = 0.25f),
-                    1.0f to Color.Transparent,
+                // iOS 27 Neon Blob 3: Hot Pink / Magenta
+                val x3 = width * (0.5f + 0.4f * Math.sin(anim3.toDouble() * 2 * Math.PI).toFloat())
+                val y3 = height * (0.8f - 0.6f * anim1)
+                val r3 = width * (0.65f - 0.1f * anim2)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        0.0f to Color(0xFFFF375F).copy(alpha = 0.55f),
+                        0.5f to Color(0xFFFF375F).copy(alpha = 0.25f),
+                        1.0f to Color.Transparent,
+                        center = Offset(x3, y3),
+                        radius = r3
+                    ),
                     center = Offset(x3, y3),
                     radius = r3
-                ),
-                center = Offset(x3, y3),
-                radius = r3
-            )
-            
-            // iOS 27 Neon Blob 4: Bright Orange / Yellow for contrast
-            val x4 = width * (0.3f + 0.5f * anim3)
-            val y4 = height * (0.6f + 0.3f * anim2)
-            val r4 = width * (0.45f + 0.1f * anim1)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    0.0f to Color(0xFFFF9F0A).copy(alpha = 0.45f),
-                    0.6f to Color(0xFFFF9F0A).copy(alpha = 0.15f),
-                    1.0f to Color.Transparent,
+                )
+                
+                // iOS 27 Neon Blob 4: Bright Orange / Yellow for contrast
+                val x4 = width * (0.3f + 0.5f * anim3)
+                val y4 = height * (0.6f + 0.3f * anim2)
+                val r4 = width * (0.45f + 0.1f * anim1)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        0.0f to Color(0xFFFF9F0A).copy(alpha = 0.45f),
+                        0.6f to Color(0xFFFF9F0A).copy(alpha = 0.15f),
+                        1.0f to Color.Transparent,
+                        center = Offset(x4, y4),
+                        radius = r4
+                    ),
                     center = Offset(x4, y4),
                     radius = r4
-                ),
-                center = Offset(x4, y4),
-                radius = r4
-            )
+                )
 
-            // Blob 5: Electric Purple
-            val x5 = width * (0.7f - 0.4f * anim1)
-            val y5 = height * (0.7f + 0.3f * Math.cos(anim2.toDouble() * 2 * Math.PI).toFloat())
-            val r5 = width * (0.5f + 0.2f * anim3)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    0.0f to Color(0xFFBF5AF2).copy(alpha = 0.5f),
-                    0.6f to Color(0xFFBF5AF2).copy(alpha = 0.2f),
-                    1.0f to Color.Transparent,
+                // Blob 5: Electric Purple
+                val x5 = width * (0.7f - 0.4f * anim1)
+                val y5 = height * (0.7f + 0.3f * Math.cos(anim2.toDouble() * 2 * Math.PI).toFloat())
+                val r5 = width * (0.5f + 0.2f * anim3)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        0.0f to Color(0xFFBF5AF2).copy(alpha = 0.5f),
+                        0.6f to Color(0xFFBF5AF2).copy(alpha = 0.2f),
+                        1.0f to Color.Transparent,
+                        center = Offset(x5, y5),
+                        radius = r5
+                    ),
                     center = Offset(x5, y5),
                     radius = r5
-                ),
-                center = Offset(x5, y5),
-                radius = r5
-            )
+                )
 
-            // Blob 6: Bright Lime
-            val x6 = width * (0.2f + 0.3f * anim2)
-            val y6 = height * (0.5f - 0.4f * Math.sin(anim1.toDouble() * Math.PI).toFloat())
-            val r6 = width * (0.4f + 0.15f * anim2)
-            drawCircle(
-                brush = Brush.radialGradient(
-                    0.0f to Color(0xFF34C759).copy(alpha = 0.4f),
-                    0.6f to Color(0xFF34C759).copy(alpha = 0.15f),
-                    1.0f to Color.Transparent,
+                // Blob 6: Bright Lime
+                val x6 = width * (0.2f + 0.3f * anim2)
+                val y6 = height * (0.5f - 0.4f * Math.sin(anim1.toDouble() * Math.PI).toFloat())
+                val r6 = width * (0.4f + 0.15f * anim2)
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        0.0f to Color(0xFF34C759).copy(alpha = 0.4f),
+                        0.6f to Color(0xFF34C759).copy(alpha = 0.15f),
+                        1.0f to Color.Transparent,
+                        center = Offset(x6, y6),
+                        radius = r6
+                    ),
                     center = Offset(x6, y6),
                     radius = r6
-                ),
-                center = Offset(x6, y6),
-                radius = r6
-            )
-        }
-
-        // iOS 27 Frosted glass tint/overlay sheet (Darker in dark mode for OLED)
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    brush = Brush.verticalGradient(
-                        colors = if (isSystemInDarkTheme()) {
-                            listOf(Color.Black.copy(alpha = 0.5f), Color.Black.copy(alpha = 0.3f))
-                        } else {
-                            listOf(Color.White.copy(alpha = 0.7f), Color.White.copy(alpha = 0.4f))
-                        }
-                    )
                 )
-        )
+            }
 
-        CompositionLocalProvider(LocalHazeState provides hazeState) {
+            // iOS 27 Frosted glass tint/overlay sheet (Darker in dark mode for OLED)
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .haze(hazeState),
+                    .background(
+                        brush = Brush.verticalGradient(
+                            colors = if (isSystemInDarkTheme()) {
+                                listOf(Color.Black.copy(alpha = 0.5f), Color.Black.copy(alpha = 0.3f))
+                            } else {
+                                listOf(Color.White.copy(alpha = 0.7f), Color.White.copy(alpha = 0.4f))
+                            }
+                        )
+                    )
+            )
+        }
+
+        // Foreground content (cards that will blur the background)
+        CompositionLocalProvider(LocalHazeState provides hazeState) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
                 content = content
             )
         }
