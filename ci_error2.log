@@ -1,0 +1,332 @@
+build	Build Debug APK	﻿2026-07-15T04:10:45.4952892Z ##[group]Run ./gradlew assembleDebug --stacktrace
+build	Build Debug APK	2026-07-15T04:10:45.4953294Z ^[[36;1m./gradlew assembleDebug --stacktrace^[[0m
+build	Build Debug APK	2026-07-15T04:10:45.4972517Z shell: /usr/bin/bash -e {0}
+build	Build Debug APK	2026-07-15T04:10:45.4972780Z env:
+build	Build Debug APK	2026-07-15T04:10:45.4973087Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Build Debug APK	2026-07-15T04:10:45.4973559Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.19-10/x64
+build	Build Debug APK	2026-07-15T04:10:45.4973918Z ##[endgroup]
+build	Build Debug APK	2026-07-15T04:10:47.9339105Z 
+build	Build Debug APK	2026-07-15T04:10:47.9353973Z Welcome to Gradle 8.4!
+build	Build Debug APK	2026-07-15T04:10:47.9354569Z 
+build	Build Debug APK	2026-07-15T04:10:47.9354920Z Here are the highlights of this release:
+build	Build Debug APK	2026-07-15T04:10:47.9355605Z  - Compiling and testing with Java 21
+build	Build Debug APK	2026-07-15T04:10:47.9356307Z  - Faster Java compilation on Windows
+build	Build Debug APK	2026-07-15T04:10:47.9356999Z  - Role focused dependency configurations creation
+build	Build Debug APK	2026-07-15T04:10:47.9357539Z 
+build	Build Debug APK	2026-07-15T04:10:47.9357988Z For more details see https://docs.gradle.org/8.4/release-notes.html
+build	Build Debug APK	2026-07-15T04:10:47.9359434Z 
+build	Build Debug APK	2026-07-15T04:10:48.3279719Z Starting a Gradle Daemon (subsequent builds will be faster)
+build	Build Debug APK	2026-07-15T04:11:04.6316332Z > Task :app:preBuild UP-TO-DATE
+build	Build Debug APK	2026-07-15T04:11:04.6336018Z > Task :app:preDebugBuild UP-TO-DATE
+build	Build Debug APK	2026-07-15T04:11:04.6337079Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+build	Build Debug APK	2026-07-15T04:11:04.6366043Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+build	Build Debug APK	2026-07-15T04:11:04.7269577Z > Task :app:generateDebugBuildConfig
+build	Build Debug APK	2026-07-15T04:11:06.4289647Z > Task :app:generateDebugResValues
+build	Build Debug APK	2026-07-15T04:11:06.5279694Z > Task :app:checkDebugAarMetadata
+build	Build Debug APK	2026-07-15T04:11:06.6294784Z > Task :app:injectCrashlyticsMappingFileIdDebug
+build	Build Debug APK	2026-07-15T04:11:06.6331531Z > Task :app:processDebugGoogleServices
+build	Build Debug APK	2026-07-15T04:11:06.9269700Z > Task :app:mapDebugSourceSetPaths
+build	Build Debug APK	2026-07-15T04:11:06.9294659Z > Task :app:generateDebugResources
+build	Build Debug APK	2026-07-15T04:11:09.7266130Z > Task :app:packageDebugResources
+build	Build Debug APK	2026-07-15T04:11:11.7265830Z > Task :app:parseDebugLocalResources
+build	Build Debug APK	2026-07-15T04:11:11.8312958Z > Task :app:createDebugCompatibleScreenManifests
+build	Build Debug APK	2026-07-15T04:11:11.8353725Z > Task :app:extractDeepLinksDebug
+build	Build Debug APK	2026-07-15T04:11:11.9309390Z > Task :app:mergeDebugResources
+build	Build Debug APK	2026-07-15T04:11:13.0312000Z > Task :app:processDebugMainManifest
+build	Build Debug APK	2026-07-15T04:11:13.1267976Z > Task :app:processDebugManifest
+build	Build Debug APK	2026-07-15T04:11:13.2265908Z > Task :app:processDebugManifestForPackage
+build	Build Debug APK	2026-07-15T04:11:13.2290267Z > Task :app:javaPreCompileDebug
+build	Build Debug APK	2026-07-15T04:11:14.0268789Z > Task :app:mergeDebugShaders
+build	Build Debug APK	2026-07-15T04:11:14.0294656Z > Task :app:compileDebugShaders NO-SOURCE
+build	Build Debug APK	2026-07-15T04:11:14.0310380Z > Task :app:generateDebugAssets UP-TO-DATE
+build	Build Debug APK	2026-07-15T04:11:14.4282196Z > Task :app:mergeDebugAssets
+build	Build Debug APK	2026-07-15T04:11:14.4289394Z > Task :app:compressDebugAssets
+build	Build Debug APK	2026-07-15T04:11:14.4309212Z > Task :app:desugarDebugFileDependencies
+build	Build Debug APK	2026-07-15T04:11:15.5286302Z > Task :app:processDebugResources
+build	Build Debug APK	2026-07-15T04:11:15.7269507Z > Task :app:checkDebugDuplicateClasses
+build	Build Debug APK	2026-07-15T04:11:45.5271031Z > Task :app:kspDebugKotlin
+build	Build Debug APK	2026-07-15T04:11:48.0279494Z > Task :app:mergeExtDexDebug
+build	Build Debug APK	2026-07-15T04:12:05.0266713Z > Task :app:mergeLibDexDebug
+build	Build Debug APK	2026-07-15T04:12:05.1291871Z > Task :app:mergeDebugJniLibFolders
+build	Build Debug APK	2026-07-15T04:12:06.0279346Z > Task :app:mergeDebugNativeLibs
+build	Build Debug APK	2026-07-15T04:12:06.3302643Z 
+build	Build Debug APK	2026-07-15T04:12:06.3339690Z > Task :app:stripDebugDebugSymbols
+build	Build Debug APK	2026-07-15T04:12:06.3379846Z Unable to strip the following libraries, packaging them as they are: libimage_processing_util_jni.so, liblkjingle_peerconnection_so.so.
+build	Build Debug APK	2026-07-15T04:12:08.2278940Z 
+build	Build Debug APK	2026-07-15T04:12:08.2319414Z > Task :app:validateSigningDebug
+build	Build Debug APK	2026-07-15T04:12:08.2329576Z > Task :app:writeDebugAppMetadata
+build	Build Debug APK	2026-07-15T04:12:08.3289772Z > Task :app:writeDebugSigningConfigVersions
+build	Build Debug APK	2026-07-15T04:12:27.4265806Z > Task :app:compileDebugKotlin
+build	Build Debug APK	2026-07-15T04:12:30.9298891Z 
+build	Build Debug APK	2026-07-15T04:12:30.9300627Z e: file:///home/runner/work/safenestparent/safenestparent/app/src/main/java/com/safenest/parent/ui/components/GlassComponents.kt:352:11 'val' cannot be reassigned.
+build	Build Debug APK	2026-07-15T04:12:30.9359158Z > Task :app:compileDebugKotlin FAILED
+build	Build Debug APK	2026-07-15T04:12:31.0270352Z 
+build	Build Debug APK	2026-07-15T04:12:31.0279610Z FAILURE: Build failed with an exception.
+build	Build Debug APK	2026-07-15T04:12:31.0296316Z 
+build	Build Debug APK	2026-07-15T04:12:31.0319523Z * What went wrong:
+build	Build Debug APK	2026-07-15T04:12:31.0326374Z Execution failed for task ':app:compileDebugKotlin'.
+build	Build Debug APK	2026-07-15T04:12:31.0340064Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+build	Build Debug APK	2026-07-15T04:12:31.0359248Z    > Compilation error. See log for more details
+build	Build Debug APK	2026-07-15T04:12:31.0378158Z 
+build	Build Debug APK	2026-07-15T04:12:31.0389291Z * Try:
+build	Build Debug APK	2026-07-15T04:12:31.0419312Z > Run with --info or --debug option to get more log output.
+build	Build Debug APK	2026-07-15T04:12:31.0420796Z > Run with --scan to get full insights.
+build	Build Debug APK	2026-07-15T04:12:31.0448360Z > Get more help at https://help.gradle.org.
+build	Build Debug APK	2026-07-15T04:12:31.0468824Z 
+build	Build Debug APK	2026-07-15T04:12:31.0479742Z * Exception is:
+build	Build Debug APK	2026-07-15T04:12:31.0489613Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin'.
+build	Build Debug APK	2026-07-15T04:12:31.0509795Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:148)
+build	Build Debug APK	2026-07-15T04:12:31.0521588Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:282)
+build	Build Debug APK	2026-07-15T04:12:31.0535975Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:146)
+build	Build Debug APK	2026-07-15T04:12:31.0537767Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:134)
+build	Build Debug APK	2026-07-15T04:12:31.0539797Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+build	Build Debug APK	2026-07-15T04:12:31.0541643Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+build	Build Debug APK	2026-07-15T04:12:31.0543514Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+build	Build Debug APK	2026-07-15T04:12:31.0545257Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+build	Build Debug APK	2026-07-15T04:12:31.0546814Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+build	Build Debug APK	2026-07-15T04:12:31.0548454Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+build	Build Debug APK	2026-07-15T04:12:31.0550239Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+build	Build Debug APK	2026-07-15T04:12:31.0551720Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-15T04:12:31.0553390Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-15T04:12:31.0555477Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-15T04:12:31.0557328Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.0559086Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.0560775Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-15T04:12:31.0562435Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.0564493Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-15T04:12:31.0566084Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:78)
+build	Build Debug APK	2026-07-15T04:12:31.0567750Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-15T04:12:31.0569362Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+build	Build Debug APK	2026-07-15T04:12:31.0571006Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+build	Build Debug APK	2026-07-15T04:12:31.0572777Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+build	Build Debug APK	2026-07-15T04:12:31.0574725Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-15T04:12:31.0576547Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+build	Build Debug APK	2026-07-15T04:12:31.0578256Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-15T04:12:31.0580267Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+build	Build Debug APK	2026-07-15T04:12:31.0582008Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
+build	Build Debug APK	2026-07-15T04:12:31.0583358Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
+build	Build Debug APK	2026-07-15T04:12:31.0584622Z 	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:116)
+build	Build Debug APK	2026-07-15T04:12:31.0593238Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
+build	Build Debug APK	2026-07-15T04:12:31.0609634Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
+build	Build Debug APK	2026-07-15T04:12:31.0629509Z 	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+build	Build Debug APK	2026-07-15T04:12:31.0649444Z 	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
+build	Build Debug APK	2026-07-15T04:12:31.0669750Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+build	Build Debug APK	2026-07-15T04:12:31.0671758Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+build	Build Debug APK	2026-07-15T04:12:31.0689817Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-15T04:12:31.0709859Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-15T04:12:31.0723621Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.0749525Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.0751218Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-15T04:12:31.0766193Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.0768053Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-15T04:12:31.0770163Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:78)
+build	Build Debug APK	2026-07-15T04:12:31.0776800Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+build	Build Debug APK	2026-07-15T04:12:31.0779234Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+build	Build Debug APK	2026-07-15T04:12:31.0780983Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+build	Build Debug APK	2026-07-15T04:12:31.0782537Z 	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
+build	Build Debug APK	2026-07-15T04:12:31.0783987Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
+build	Build Debug APK	2026-07-15T04:12:31.0785660Z 	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
+build	Build Debug APK	2026-07-15T04:12:31.0787452Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+build	Build Debug APK	2026-07-15T04:12:31.0789605Z 	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+build	Build Debug APK	2026-07-15T04:12:31.0791448Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
+build	Build Debug APK	2026-07-15T04:12:31.0792918Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+build	Build Debug APK	2026-07-15T04:12:31.0794338Z 	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+build	Build Debug APK	2026-07-15T04:12:31.0795862Z 	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+build	Build Debug APK	2026-07-15T04:12:31.0797461Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+build	Build Debug APK	2026-07-15T04:12:31.0799172Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+build	Build Debug APK	2026-07-15T04:12:31.0813787Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+build	Build Debug APK	2026-07-15T04:12:31.0823425Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+build	Build Debug APK	2026-07-15T04:12:31.0825607Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+build	Build Debug APK	2026-07-15T04:12:31.0828176Z Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+build	Build Debug APK	2026-07-15T04:12:31.0830931Z 	at org.gradle.workers.internal.DefaultWorkerExecutor$WorkItemExecution.waitForCompletion(DefaultWorkerExecutor.java:283)
+build	Build Debug APK	2026-07-15T04:12:31.0832782Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.lambda$waitForItemsAndGatherFailures$2(DefaultAsyncWorkTracker.java:130)
+build	Build Debug APK	2026-07-15T04:12:31.0834086Z 	at org.gradle.internal.Factories$1.create(Factories.java:31)
+build	Build Debug APK	2026-07-15T04:12:31.0835223Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:336)
+build	Build Debug APK	2026-07-15T04:12:31.0836905Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLocks(DefaultWorkerLeaseService.java:319)
+build	Build Debug APK	2026-07-15T04:12:31.0842884Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withoutLock(DefaultWorkerLeaseService.java:324)
+build	Build Debug APK	2026-07-15T04:12:31.0844606Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:126)
+build	Build Debug APK	2026-07-15T04:12:31.0846329Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForItemsAndGatherFailures(DefaultAsyncWorkTracker.java:92)
+build	Build Debug APK	2026-07-15T04:12:31.0847872Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForAll(DefaultAsyncWorkTracker.java:78)
+build	Build Debug APK	2026-07-15T04:12:31.0849577Z 	at org.gradle.internal.work.DefaultAsyncWorkTracker.waitForCompletion(DefaultAsyncWorkTracker.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.0850974Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:256)
+build	Build Debug APK	2026-07-15T04:12:31.0852417Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+build	Build Debug APK	2026-07-15T04:12:31.0854010Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+build	Build Debug APK	2026-07-15T04:12:31.0855738Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.0862859Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.0864491Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-15T04:12:31.0866339Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.0867893Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+build	Build Debug APK	2026-07-15T04:12:31.0869572Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.run(DefaultBuildOperationExecutor.java:73)
+build	Build Debug APK	2026-07-15T04:12:31.0870798Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:233)
+build	Build Debug APK	2026-07-15T04:12:31.0871986Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:216)
+build	Build Debug APK	2026-07-15T04:12:31.0873892Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:199)
+build	Build Debug APK	2026-07-15T04:12:31.0875393Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:166)
+build	Build Debug APK	2026-07-15T04:12:31.0876702Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+build	Build Debug APK	2026-07-15T04:12:31.0878006Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+build	Build Debug APK	2026-07-15T04:12:31.0879319Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.0880466Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+build	Build Debug APK	2026-07-15T04:12:31.0882043Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-15T04:12:31.0884078Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-15T04:12:31.0885872Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.0887963Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.0889844Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-15T04:12:31.0891361Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.0892864Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-15T04:12:31.0894375Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:78)
+build	Build Debug APK	2026-07-15T04:12:31.0895658Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+build	Build Debug APK	2026-07-15T04:12:31.0896808Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+build	Build Debug APK	2026-07-15T04:12:31.0898142Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:67)
+build	Build Debug APK	2026-07-15T04:12:31.0899921Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:37)
+build	Build Debug APK	2026-07-15T04:12:31.0901326Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:41)
+build	Build Debug APK	2026-07-15T04:12:31.0902680Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:74)
+build	Build Debug APK	2026-07-15T04:12:31.0903979Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+build	Build Debug APK	2026-07-15T04:12:31.0905216Z 	at org.gradle.internal.execution.steps.CreateOutputsStep.execute(CreateOutputsStep.java:50)
+build	Build Debug APK	2026-07-15T04:12:31.0906552Z 	at org.gradle.internal.execution.steps.CreateOutputsStep.execute(CreateOutputsStep.java:28)
+build	Build Debug APK	2026-07-15T04:12:31.0908737Z 	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.executeDelegateBroadcastingChanges(CaptureStateAfterExecutionStep.java:100)
+build	Build Debug APK	2026-07-15T04:12:31.0910735Z 	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.execute(CaptureStateAfterExecutionStep.java:72)
+build	Build Debug APK	2026-07-15T04:12:31.0912533Z 	at org.gradle.internal.execution.steps.CaptureStateAfterExecutionStep.execute(CaptureStateAfterExecutionStep.java:50)
+build	Build Debug APK	2026-07-15T04:12:31.0914535Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:40)
+build	Build Debug APK	2026-07-15T04:12:31.0916082Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
+build	Build Debug APK	2026-07-15T04:12:31.0917579Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:179)
+build	Build Debug APK	2026-07-15T04:12:31.0919154Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:70)
+build	Build Debug APK	2026-07-15T04:12:31.0920272Z 	at org.gradle.internal.Either$Right.fold(Either.java:175)
+build	Build Debug APK	2026-07-15T04:12:31.0921264Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.0922639Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:68)
+build	Build Debug APK	2026-07-15T04:12:31.0923937Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:46)
+build	Build Debug APK	2026-07-15T04:12:31.0925494Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:36)
+build	Build Debug APK	2026-07-15T04:12:31.0927255Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:25)
+build	Build Debug APK	2026-07-15T04:12:31.0928788Z 	at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:36)
+build	Build Debug APK	2026-07-15T04:12:31.0944403Z 	at org.gradle.internal.execution.steps.RecordOutputsStep.execute(RecordOutputsStep.java:22)
+build	Build Debug APK	2026-07-15T04:12:31.0946000Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:91)
+build	Build Debug APK	2026-07-15T04:12:31.0969521Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:55)
+build	Build Debug APK	2026-07-15T04:12:31.0971158Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:55)
+build	Build Debug APK	2026-07-15T04:12:31.0989787Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:37)
+build	Build Debug APK	2026-07-15T04:12:31.1009678Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
+build	Build Debug APK	2026-07-15T04:12:31.1029624Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
+build	Build Debug APK	2026-07-15T04:12:31.1045217Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+build	Build Debug APK	2026-07-15T04:12:31.1066369Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+build	Build Debug APK	2026-07-15T04:12:31.1070210Z 	at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:77)
+build	Build Debug APK	2026-07-15T04:12:31.1071834Z 	at org.gradle.internal.execution.steps.ResolveCachingStateStep.execute(ResolveCachingStateStep.java:38)
+build	Build Debug APK	2026-07-15T04:12:31.1073224Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:108)
+build	Build Debug APK	2026-07-15T04:12:31.1074465Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:55)
+build	Build Debug APK	2026-07-15T04:12:31.1075926Z 	at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:71)
+build	Build Debug APK	2026-07-15T04:12:31.1077882Z 	at org.gradle.internal.execution.steps.CaptureStateBeforeExecutionStep.execute(CaptureStateBeforeExecutionStep.java:45)
+build	Build Debug APK	2026-07-15T04:12:31.1079795Z 	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.executeWithNonEmptySources(SkipEmptyWorkStep.java:177)
+build	Build Debug APK	2026-07-15T04:12:31.1081322Z 	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:86)
+build	Build Debug APK	2026-07-15T04:12:31.1083025Z 	at org.gradle.internal.execution.steps.SkipEmptyWorkStep.execute(SkipEmptyWorkStep.java:53)
+build	Build Debug APK	2026-07-15T04:12:31.1084624Z 	at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:32)
+build	Build Debug APK	2026-07-15T04:12:31.1086462Z 	at org.gradle.internal.execution.steps.RemoveUntrackedExecutionStateStep.execute(RemoveUntrackedExecutionStateStep.java:21)
+build	Build Debug APK	2026-07-15T04:12:31.1088424Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+build	Build Debug APK	2026-07-15T04:12:31.1090435Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+build	Build Debug APK	2026-07-15T04:12:31.1109714Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+build	Build Debug APK	2026-07-15T04:12:31.1129720Z 	at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:75)
+build	Build Debug APK	2026-07-15T04:12:31.1149682Z 	at org.gradle.internal.execution.steps.CleanupStaleOutputsStep.execute(CleanupStaleOutputsStep.java:41)
+build	Build Debug APK	2026-07-15T04:12:31.1169806Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.1171948Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.1182343Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:38)
+build	Build Debug APK	2026-07-15T04:12:31.1199741Z 	at org.gradle.internal.execution.steps.AssignWorkspaceStep.lambda$execute$0(AssignWorkspaceStep.java:32)
+build	Build Debug APK	2026-07-15T04:12:31.1219523Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:293)
+build	Build Debug APK	2026-07-15T04:12:31.1224501Z 	at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:30)
+build	Build Debug APK	2026-07-15T04:12:31.1249508Z 	at org.gradle.internal.execution.steps.AssignWorkspaceStep.execute(AssignWorkspaceStep.java:21)
+build	Build Debug APK	2026-07-15T04:12:31.1250950Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:37)
+build	Build Debug APK	2026-07-15T04:12:31.1269682Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:27)
+build	Build Debug APK	2026-07-15T04:12:31.1289364Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:47)
+build	Build Debug APK	2026-07-15T04:12:31.1296073Z 31 actionable tasks: 31 executed
+build	Build Debug APK	2026-07-15T04:12:31.1329531Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:34)
+build	Build Debug APK	2026-07-15T04:12:31.1331169Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
+build	Build Debug APK	2026-07-15T04:12:31.1346343Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:145)
+build	Build Debug APK	2026-07-15T04:12:31.1348788Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:134)
+build	Build Debug APK	2026-07-15T04:12:31.1350782Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+build	Build Debug APK	2026-07-15T04:12:31.1352825Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+build	Build Debug APK	2026-07-15T04:12:31.1354845Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+build	Build Debug APK	2026-07-15T04:12:31.1356621Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+build	Build Debug APK	2026-07-15T04:12:31.1358279Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+build	Build Debug APK	2026-07-15T04:12:31.1359810Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+build	Build Debug APK	2026-07-15T04:12:31.1361815Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+build	Build Debug APK	2026-07-15T04:12:31.1363765Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-15T04:12:31.1365516Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-15T04:12:31.1367448Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-15T04:12:31.1369667Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.1371311Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.1373044Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-15T04:12:31.1374719Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.1376338Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-15T04:12:31.1377877Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:78)
+build	Build Debug APK	2026-07-15T04:12:31.1379536Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+build	Build Debug APK	2026-07-15T04:12:31.1381502Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+build	Build Debug APK	2026-07-15T04:12:31.1382980Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+build	Build Debug APK	2026-07-15T04:12:31.1384988Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+build	Build Debug APK	2026-07-15T04:12:31.1393798Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-15T04:12:31.1395866Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+build	Build Debug APK	2026-07-15T04:12:31.1397665Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+build	Build Debug APK	2026-07-15T04:12:31.1399757Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+build	Build Debug APK	2026-07-15T04:12:31.1401525Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:463)
+build	Build Debug APK	2026-07-15T04:12:31.1403052Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:380)
+build	Build Debug APK	2026-07-15T04:12:31.1404448Z 	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:116)
+build	Build Debug APK	2026-07-15T04:12:31.1405938Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
+build	Build Debug APK	2026-07-15T04:12:31.1407581Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
+build	Build Debug APK	2026-07-15T04:12:31.1409073Z 	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+build	Build Debug APK	2026-07-15T04:12:31.1410249Z 	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
+build	Build Debug APK	2026-07-15T04:12:31.1411650Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+build	Build Debug APK	2026-07-15T04:12:31.1413368Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+build	Build Debug APK	2026-07-15T04:12:31.1415243Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-15T04:12:31.1417210Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-15T04:12:31.1419460Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.1429291Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.1431128Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-15T04:12:31.1432893Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.1434847Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-15T04:12:31.1436526Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:78)
+build	Build Debug APK	2026-07-15T04:12:31.1438484Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+build	Build Debug APK	2026-07-15T04:12:31.1440959Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+build	Build Debug APK	2026-07-15T04:12:31.1442940Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+build	Build Debug APK	2026-07-15T04:12:31.1444740Z 	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
+build	Build Debug APK	2026-07-15T04:12:31.1446747Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
+build	Build Debug APK	2026-07-15T04:12:31.1448363Z 	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
+build	Build Debug APK	2026-07-15T04:12:31.1450361Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+build	Build Debug APK	2026-07-15T04:12:31.1452477Z 	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+build	Build Debug APK	2026-07-15T04:12:31.1454155Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
+build	Build Debug APK	2026-07-15T04:12:31.1455550Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+build	Build Debug APK	2026-07-15T04:12:31.1457001Z 	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+build	Build Debug APK	2026-07-15T04:12:31.1458458Z 	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+build	Build Debug APK	2026-07-15T04:12:31.1460208Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+build	Build Debug APK	2026-07-15T04:12:31.1461791Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:80)
+build	Build Debug APK	2026-07-15T04:12:31.1463353Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+build	Build Debug APK	2026-07-15T04:12:31.1464928Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+build	Build Debug APK	2026-07-15T04:12:31.1466414Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+build	Build Debug APK	2026-07-15T04:12:31.1468027Z Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+build	Build Debug APK	2026-07-15T04:12:31.1469706Z 	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+build	Build Debug APK	2026-07-15T04:12:31.1489718Z 	at org.jetbrains.kotlin.compilerRunner.GradleKotlinCompilerWork.run(GradleKotlinCompilerWork.kt:119)
+build	Build Debug APK	2026-07-15T04:12:31.1510011Z 	at org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction.execute(GradleCompilerRunnerWithWorkers.kt:76)
+build	Build Debug APK	2026-07-15T04:12:31.1530346Z 	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:63)
+build	Build Debug APK	2026-07-15T04:12:31.1544318Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.1568138Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:62)
+build	Build Debug APK	2026-07-15T04:12:31.1570769Z 	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:100)
+build	Build Debug APK	2026-07-15T04:12:31.1574499Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:62)
+build	Build Debug APK	2026-07-15T04:12:31.1575853Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+build	Build Debug APK	2026-07-15T04:12:31.1576887Z 	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+build	Build Debug APK	2026-07-15T04:12:31.1578835Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+build	Build Debug APK	2026-07-15T04:12:31.1599153Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:199)
+build	Build Debug APK	2026-07-15T04:12:31.1600954Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+build	Build Debug APK	2026-07-15T04:12:31.1603277Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.1605476Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:157)
+build	Build Debug APK	2026-07-15T04:12:31.1607098Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.1608977Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+build	Build Debug APK	2026-07-15T04:12:31.1610559Z 	at org.gradle.internal.operations.DefaultBuildOperationExecutor.call(DefaultBuildOperationExecutor.java:78)
+build	Build Debug APK	2026-07-15T04:12:31.1612087Z 	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+build	Build Debug APK	2026-07-15T04:12:31.1613519Z 	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:59)
+build	Build Debug APK	2026-07-15T04:12:31.1614921Z 	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:170)
+build	Build Debug APK	2026-07-15T04:12:31.1616565Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:187)
+build	Build Debug APK	2026-07-15T04:12:31.1618366Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$700(DefaultConditionalExecutionQueue.java:120)
+build	Build Debug APK	2026-07-15T04:12:31.1620386Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:162)
+build	Build Debug APK	2026-07-15T04:12:31.1621730Z 	at org.gradle.internal.Factories$1.create(Factories.java:31)
+build	Build Debug APK	2026-07-15T04:12:31.1622859Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:264)
+build	Build Debug APK	2026-07-15T04:12:31.1624399Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:128)
+build	Build Debug APK	2026-07-15T04:12:31.1626111Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:133)
+build	Build Debug APK	2026-07-15T04:12:31.1627798Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:157)
+build	Build Debug APK	2026-07-15T04:12:31.1630118Z 	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:126)
+build	Build Debug APK	2026-07-15T04:12:31.1631306Z 	... 2 more
+build	Build Debug APK	2026-07-15T04:12:31.1631618Z 
+build	Build Debug APK	2026-07-15T04:12:31.1631745Z 
+build	Build Debug APK	2026-07-15T04:12:31.1632010Z BUILD FAILED in 1m 44s
+build	Build Debug APK	2026-07-15T04:12:31.6342832Z ##[error]Process completed with exit code 1.

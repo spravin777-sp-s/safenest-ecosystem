@@ -28,6 +28,10 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.cos
 import kotlin.math.sin
 import androidx.compose.ui.composed
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.haze
+import dev.chrisbanes.haze.hazeChild
+import dev.chrisbanes.haze.HazeStyle
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -56,12 +60,15 @@ val GlassBackground = Color(0x0A000000)
 val GlassBorder = Color(0x1F000000)
 val GlassCardShape = RoundedCornerShape(32.dp)
 
+val LocalHazeState = compositionLocalOf<HazeState?> { null }
+
 @Composable
 fun LiquidGlassWrapper(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
     val bgColor = MaterialTheme.colorScheme.background
+    val hazeState = remember { HazeState() }
     val infiniteTransition = rememberInfiniteTransition(label = "liquid_glass")
     
     val anim1 by infiniteTransition.animateFloat(
@@ -218,10 +225,14 @@ fun LiquidGlassWrapper(
                 )
         )
 
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            content = content
-        )
+        CompositionLocalProvider(LocalHazeState provides hazeState) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .haze(hazeState),
+                content = content
+            )
+        }
     }
 }
 
@@ -296,71 +307,6 @@ data class LiquidGlassConfig(
     }
 }
 
-fun Modifier.liquidGlass(
-    config: LiquidGlassConfig,
-    isDark: Boolean
-): Modifier = composed {
-    val shape = RoundedCornerShape(config.cornerRadius)
-    val baseColors = if (isDark) {
-        listOf(Color(0x33FFFFFF), Color(0x11FFFFFF), Color(0x05FFFFFF))
-    } else {
-        listOf(Color(0xEEFFFFFF), Color(0x88FFFFFF), Color(0x44FFFFFF))
-    }
-
-    val baseGradient = Brush.linearGradient(
-        colors = baseColors,
-        start = Offset(0f, 0f),
-        end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
-    )
-
-    val innerReflection = Brush.radialGradient(
-        colors = listOf(
-            Color.White.copy(alpha = if (isDark) 0.15f else 0.4f),
-            Color.Transparent
-        ),
-        center = Offset(0f, 0f),
-        radius = 1000f
-    )
-
-    val glare = Brush.linearGradient(
-        colors = listOf(
-            Color.White.copy(alpha = if (isDark) 0.1f else 0.25f),
-            Color.Transparent,
-            Color.Transparent
-        ),
-        start = Offset(0f, 0f),
-        end = Offset(500f, 500f)
-    )
-
-    val specularGradient = Brush.linearGradient(
-        colors = listOf(
-            Color.White.copy(alpha = 0.9f),
-            Color.White.copy(alpha = 0.35f),
-            Color.Transparent,
-            Color.Transparent,
-            Color.White.copy(alpha = 0.2f),
-            Color.White.copy(alpha = 0.6f)
-        ),
-        start = Offset(0f, 0f),
-        end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
-    )
-
-    this.graphicsLayer {
-        shadowElevation = 24.dp.toPx()
-        this.shape = shape
-        clip = true
-        ambientShadowColor = Color.Black
-        spotShadowColor = Color.Black
-    }.drawWithCache {
-        onDrawBehind {
-            drawRect(baseGradient)
-            drawRect(innerReflection)
-            drawRect(config.tint.copy(alpha = config.tintOpacity))
-            drawRect(glare)
-        }
-    }.border(1.5.dp, specularGradient, shape)
-}
-
 @Composable
 fun GlassCard(
   modifier: Modifier = Modifier,
@@ -370,9 +316,48 @@ fun GlassCard(
   content: @Composable ColumnScope.() -> Unit
 ) {
   val isDark = androidx.compose.foundation.isSystemInDarkTheme()
+  val hazeState = LocalHazeState.current
   
+  // Base glass colors
+  val baseColors = if (isDark) {
+      listOf(Color(0x33FFFFFF), Color(0x11FFFFFF), Color(0x05FFFFFF))
+  } else {
+      listOf(Color(0xEEFFFFFF), Color(0x88FFFFFF), Color(0x44FFFFFF))
+  }
+  
+  val baseGradient = Brush.linearGradient(
+      colors = baseColors,
+      start = Offset(0f, 0f),
+      end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+  )
+
+  // Specular stroke
+  val specularGradient = Brush.linearGradient(
+      colors = listOf(
+          Color.White.copy(alpha = 0.9f),
+          Color.White.copy(alpha = 0.35f),
+          Color.Transparent,
+          Color.Transparent,
+          Color.White.copy(alpha = 0.4f)
+      ),
+      start = Offset(0f, 0f),
+      end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
+  )
+
+  val shape = RoundedCornerShape(config.cornerRadius)
+
   val cardModifier = modifier
-      .liquidGlass(config = config, isDark = isDark)
+      .let {
+          if (hazeState != null) {
+              it.hazeChild(state = hazeState, shape = shape)
+          } else {
+              it
+          }
+      }
+      .clip(shape)
+      .background(baseGradient)
+      .background(config.tint.copy(alpha = config.tintOpacity))
+      .border(1.dp, specularGradient, shape)
       .let {
           if (onClick != null) {
               it.clickable(onClick = onClick)

@@ -56,6 +56,7 @@ android {
 }
 
 dependencies {
+  implementation(libs.haze)
   testImplementation("junit:junit:4.13.2")
   implementation(libs.androidx.core.ktx)
   implementation(libs.lifecycle.runtime.ktx)
