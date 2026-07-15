@@ -48,32 +48,27 @@ class MainActivity : FragmentActivity() {
 
     navigateTo.value = intent.getStringExtra("navigate_to")
     setContent {
-      @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
-      androidx.compose.runtime.CompositionLocalProvider(
-          androidx.compose.foundation.LocalOverscrollConfiguration provides null
-      ) {
-          SafeNestTheme {
-            androidx.compose.foundation.layout.Box(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
-              SafeNestNavGraph(startScreen = navigateTo.value)
+      SafeNestTheme {
+        androidx.compose.foundation.layout.Box(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
+          SafeNestNavGraph(startScreen = navigateTo.value)
 
-              val sosViewModel: GlobalSosViewModel = hiltViewModel()
-              val activeSosEvents by sosViewModel.activeSosEvents.collectAsState()
+          val sosViewModel: GlobalSosViewModel = hiltViewModel()
+          val activeSosEvents by sosViewModel.activeSosEvents.collectAsState()
 
-              val firstActiveSos = activeSosEvents.firstOrNull { it.resolvedAt == null }
-              if (firstActiveSos != null) {
-                SosAlertOverlay(
-                  sosEvent = firstActiveSos,
-                  onResolve = { sosViewModel.resolveSos(it) },
-                  onCallChild = { },
-                  onOpenMap = {
-                    val uri = android.net.Uri.parse("geo:${firstActiveSos.latitude},${firstActiveSos.longitude}")
-                    val mapIntent = android.content.Intent(android.content.Intent.ACTION_VIEW, uri)
-                    startActivity(mapIntent)
-                  }
-                )
+          val firstActiveSos = activeSosEvents.firstOrNull { it.resolvedAt == null }
+          if (firstActiveSos != null) {
+            SosAlertOverlay(
+              sosEvent = firstActiveSos,
+              onResolve = { sosViewModel.resolveSos(it) },
+              onCallChild = { },
+              onOpenMap = {
+                val uri = android.net.Uri.parse("geo:${firstActiveSos.latitude},${firstActiveSos.longitude}")
+                val mapIntent = android.content.Intent(android.content.Intent.ACTION_VIEW, uri)
+                startActivity(mapIntent)
               }
-            }
+            )
           }
+        }
       }
     }
   }
