@@ -610,20 +610,14 @@ fun GlassBottomNavItem(
         } else Modifier
       )
       .clickable { onClick() }
-      .padding(horizontal = 8.dp, vertical = 6.dp)
+      .padding(horizontal = 6.dp, vertical = 4.dp)
   ) {
     Box {
       Icon(
         icon,
         contentDescription = label,
         tint = contentColor,
-        modifier = Modifier
-            .size(24.dp)
-            .graphicsLayer {
-                shadowElevation = 8f
-                spotShadowColor = Color.White
-                ambientShadowColor = Color.White
-            }
+        modifier = Modifier.size(22.dp)
       )
       if (badge > 0) {
         Box(
@@ -644,15 +638,10 @@ fun GlassBottomNavItem(
         }
       }
     }
-    Spacer(modifier = Modifier.height(4.dp))
+    Spacer(modifier = Modifier.height(2.dp))
     Text(
       label,
-      style = MaterialTheme.typography.labelSmall.copy(
-          shadow = androidx.compose.ui.graphics.Shadow(
-              color = Color.White.copy(alpha = 0.8f),
-              blurRadius = 8f
-          )
-      ),
+      style = MaterialTheme.typography.labelSmall,
       color = contentColor,
       fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
     )

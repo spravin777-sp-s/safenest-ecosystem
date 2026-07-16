@@ -26,7 +26,7 @@ fun FloatingNavBar(
         contentAlignment = Alignment.BottomCenter
     ) {
         GlassCard(
-            padding = 6.dp,
+            padding = 4.dp,
             config = LiquidGlassConfig.navBar
         ) {
             Row(
