@@ -55,8 +55,17 @@ fun SafeNestTopBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 16.dp)
+            .background(
+                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                    colors = listOf(
+                        androidx.compose.material3.MaterialTheme.colorScheme.background,
+                        androidx.compose.material3.MaterialTheme.colorScheme.background.copy(alpha = 0.5f),
+                        androidx.compose.ui.graphics.Color.Transparent
+                    )
+                )
+            )
             .systemBarsPadding()
+            .padding(horizontal = 24.dp, bottom = 16.dp, top = 16.dp)
     ) {
 
             Row(
