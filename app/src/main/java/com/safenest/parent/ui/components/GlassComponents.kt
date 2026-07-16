@@ -344,11 +344,16 @@ fun GlassCard(
 
   val shape = RoundedCornerShape(config.cornerRadius)
 
-  val outerModifier = modifier.let {
-      if (onClick != null) {
-          it.clip(shape).clickable(onClick = onClick)
-      } else it
-  }
+  val outerModifier = modifier
+      .graphicsLayer { 
+          clip = true
+          this.shape = shape 
+      }
+      .let {
+          if (onClick != null) {
+              it.clickable(onClick = onClick)
+          } else it
+      }
 
   Box(modifier = outerModifier) {
       // Separate blur layer prevents stretch effect from splitting the layer
