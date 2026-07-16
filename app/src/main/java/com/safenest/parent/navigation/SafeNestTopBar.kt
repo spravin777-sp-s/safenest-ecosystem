@@ -65,7 +65,7 @@ fun SafeNestTopBar(
                 )
             )
             .systemBarsPadding()
-            .padding(horizontal = 24.dp, bottom = 16.dp, top = 16.dp)
+            .padding(horizontal = 24.dp, vertical = 16.dp)
     ) {
 
             Row(
