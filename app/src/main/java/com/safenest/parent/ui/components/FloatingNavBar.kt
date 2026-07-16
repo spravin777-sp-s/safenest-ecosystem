@@ -22,6 +22,7 @@ fun FloatingNavBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
+            .androidx.compose.foundation.layout.navigationBarsPadding()
             .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
         contentAlignment = Alignment.BottomCenter
     ) {
