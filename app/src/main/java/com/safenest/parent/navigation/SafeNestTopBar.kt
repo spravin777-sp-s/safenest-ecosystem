@@ -55,19 +55,13 @@ fun SafeNestTopBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(
-                brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                    colors = listOf(
-                        androidx.compose.material3.MaterialTheme.colorScheme.background,
-                        androidx.compose.material3.MaterialTheme.colorScheme.background.copy(alpha = 0.5f),
-                        androidx.compose.ui.graphics.Color.Transparent
-                    )
-                )
-            )
-            .systemBarsPadding()
             .padding(horizontal = 24.dp, vertical = 16.dp)
+            .systemBarsPadding()
     ) {
-
+        com.safenest.parent.ui.components.GlassCard(
+            padding = 8.dp,
+            config = com.safenest.parent.ui.components.LiquidGlassConfig.navBar
+        ) {
             Row(
                 modifier = Modifier.fillMaxWidth().height(48.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -157,6 +151,6 @@ fun SafeNestTopBar(
                     }
                 }
             }
-
+        }
     }
 }
