@@ -58,10 +58,7 @@ fun SafeNestTopBar(
             .padding(horizontal = 24.dp, vertical = 16.dp)
             .systemBarsPadding()
     ) {
-        com.safenest.parent.ui.components.GlassCard(
-            padding = 8.dp,
-            config = com.safenest.parent.ui.components.LiquidGlassConfig.navBar
-        ) {
+
             Row(
                 modifier = Modifier.fillMaxWidth().height(48.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -151,6 +148,6 @@ fun SafeNestTopBar(
                     }
                 }
             }
-        }
+
     }
 }
