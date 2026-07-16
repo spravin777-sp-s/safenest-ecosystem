@@ -304,6 +304,8 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
         }
     }
 
+    val isFullScreenRoute = currentRoute == Screen.Controls.route || currentRoute.startsWith(Screen.LiveActivity.route.substringBefore("?"))
+
     androidx.compose.foundation.layout.Box(modifier = Modifier.fillMaxSize()) {
         if (isLandscape) {
             // macOS Landscape Desktop Layout
@@ -311,37 +313,41 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
                 modifier = Modifier.fillMaxSize()
             ) {
                 // Fixed Left Sidebar
-                SafeNestSidebar(
-                    currentRoute = currentRoute,
-                    onNavigate = { route ->
-                        navController.navigate(route) {
-                            popUpTo(Screen.Dashboard.route) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    },
-                    childName = childProfile.name,
-                    isOnline = liveStatus.online,
-                    unreadAlerts = unreadAlerts,
-                    onClose = {}
-                )
+                if (!isFullScreenRoute) {
+                    SafeNestSidebar(
+                        currentRoute = currentRoute,
+                        onNavigate = { route ->
+                            navController.navigate(route) {
+                                popUpTo(Screen.Dashboard.route) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        childName = childProfile.name,
+                        isOnline = liveStatus.online,
+                        unreadAlerts = unreadAlerts,
+                        onClose = {}
+                    )
+                }
 
                 // Right-side main content pane with TopBar
                 Scaffold(
                     topBar = {
-                        SafeNestTopBar(
-                            currentRoute = currentRoute,
-                            childName = childProfile.name,
-                            isOnline = liveStatus.online,
-                            unreadAlerts = unreadAlerts,
-                            showMenuButton = false, // HIDE menu button because sidebar is fixed
-                            onMenuClick = {},
-                            onAlertsClick = { navController.navigate(Screen.Alerts.route) }
-                        )
+                        if (!isFullScreenRoute) {
+                            SafeNestTopBar(
+                                currentRoute = currentRoute,
+                                childName = childProfile.name,
+                                isOnline = liveStatus.online,
+                                unreadAlerts = unreadAlerts,
+                                showMenuButton = false, // HIDE menu button because sidebar is fixed
+                                onMenuClick = {},
+                                onAlertsClick = { navController.navigate(Screen.Alerts.route) }
+                            )
+                        }
                     },
                     containerColor = Color.Transparent
                 ) { padding ->
-                    navHostContent(padding)
+                    navHostContent(if (isFullScreenRoute) PaddingValues(0.dp) else padding)
                 }
             }
         } else {
@@ -368,20 +374,36 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
             ) {
                 Scaffold(
                     topBar = {
-                        SafeNestTopBar(
-                            currentRoute = currentRoute,
-                            childName = childProfile.name,
-                            isOnline = liveStatus.online,
-                            unreadAlerts = unreadAlerts,
-                            showMenuButton = true,
-                            onMenuClick = { scope.launch { drawerState.open() } },
-                            onAlertsClick = { navController.navigate(Screen.Alerts.route) }
-                        )
+                        if (!isFullScreenRoute) {
+                            SafeNestTopBar(
+                                currentRoute = currentRoute,
+                                childName = childProfile.name,
+                                isOnline = liveStatus.online,
+                                unreadAlerts = unreadAlerts,
+                                showMenuButton = true,
+                                onMenuClick = { scope.launch { drawerState.open() } },
+                                onAlertsClick = { navController.navigate(Screen.Alerts.route) }
+                            )
+                        }
                     },
                     containerColor = Color.Transparent
                 ) { padding ->
-                    navHostContent(padding)
+                    navHostContent(if (isFullScreenRoute) PaddingValues(0.dp) else padding)
                 }
+            }
+            
+            // Floating Nav Bar Overlay
+            if (!isFullScreenRoute) {
+                com.safenest.parent.ui.components.FloatingNavBar(
+                    currentRoute = currentRoute,
+                    onNavigate = { route ->
+                        navController.navigate(route) {
+                            popUpTo(Screen.Dashboard.route) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                )
             }
         }
     }
