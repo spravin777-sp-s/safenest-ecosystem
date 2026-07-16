@@ -45,79 +45,105 @@ fun SafeNestTopBar(
     onMenuClick: () -> Unit,
     onAlertsClick: () -> Unit
 ) {
-    TopAppBar(
-        title = {
-            Text(
-                text = getScreenTitle(currentRoute),
-                color = TextPrimary,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-        },
-        navigationIcon = {
-            if (showMenuButton) {
-                IconButton(onClick = onMenuClick) {
-                    Icon(
-                        imageVector = Icons.Default.Menu,
-                        contentDescription = "Menu",
-                        tint = TextPrimary
-                    )
-                }
-            }
-        },
-        actions = {
-            // Online/Offline status pill
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 16.dp)
+            .androidx.compose.foundation.layout.systemBarsPadding()
+    ) {
+        com.safenest.parent.ui.components.GlassCard(
+            padding = 12.dp,
+            config = com.safenest.parent.ui.components.LiquidGlassConfig.navBar
+        ) {
             Row(
-                modifier = Modifier
-                    .padding(end = 8.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(if (isOnline) OnlineGreen.copy(alpha = 0.15f) else OfflineGrey.copy(alpha = 0.15f))
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
+                modifier = Modifier.fillMaxWidth().androidx.compose.foundation.layout.height(48.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(6.dp)
-                        .clip(CircleShape)
-                        .background(if (isOnline) OnlineGreen else OfflineGrey)
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = if (isOnline) "Online" else "Offline",
-                    color = if (isOnline) OnlineGreen else OfflineGrey,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Medium
-                )
-            }
+                // Navigation icon
+                if (showMenuButton) {
+                    IconButton(onClick = onMenuClick) {
+                        Icon(
+                            imageVector = Icons.Default.Menu,
+                            contentDescription = "Menu",
+                            tint = Color.Black.copy(alpha = 0.8f) // Darker for visibility
+                        )
+                    }
+                } else {
+                    Spacer(modifier = Modifier.width(48.dp))
+                }
 
-            // Alert bell with badge
-            IconButton(onClick = onAlertsClick) {
-                BadgedBox(
-                    badge = {
-                        if (unreadAlerts > 0) {
-                            Badge(
-                                containerColor = DangerRed,
-                                contentColor = Color.White
-                            ) {
-                                Text(
-                                    text = if (unreadAlerts > 99) "99+" else unreadAlerts.toString(),
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold
+                // Title with glow effect
+                Text(
+                    text = getScreenTitle(currentRoute),
+                    color = Color.Black.copy(alpha = 0.9f),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                    style = androidx.compose.ui.text.TextStyle(
+                        shadow = androidx.compose.ui.graphics.Shadow(
+                            color = Color.White.copy(alpha = 0.8f),
+                            blurRadius = 12f
+                        )
+                    )
+                )
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // Online/Offline status pill
+                    Row(
+                        modifier = Modifier
+                            .padding(end = 8.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(if (isOnline) OnlineGreen.copy(alpha = 0.15f) else OfflineGrey.copy(alpha = 0.15f))
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(6.dp)
+                                .clip(CircleShape)
+                                .background(if (isOnline) OnlineGreen else OfflineGrey)
+                                .androidx.compose.ui.draw.shadow(
+                                    elevation = 8.dp,
+                                    spotColor = if (isOnline) OnlineGreen else OfflineGrey
                                 )
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = if (isOnline) "Online" else "Offline",
+                            color = if (isOnline) OnlineGreen else OfflineGrey,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+
+                    // Alert bell with badge
+                    IconButton(onClick = onAlertsClick) {
+                        BadgedBox(
+                            badge = {
+                                if (unreadAlerts > 0) {
+                                    Badge(
+                                        containerColor = DangerRed,
+                                        contentColor = Color.White
+                                    ) {
+                                        Text(
+                                            text = if (unreadAlerts > 99) "99+" else unreadAlerts.toString(),
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
+                                }
                             }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Notifications,
+                                contentDescription = "Alerts",
+                                tint = Color.Black.copy(alpha = 0.8f) // Darker for visibility
+                            )
                         }
                     }
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Notifications,
-                        contentDescription = "Alerts",
-                        tint = TextPrimary
-                    )
                 }
             }
-        },
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = Color.Transparent
-        )
-    )
+        }
+    }
 }

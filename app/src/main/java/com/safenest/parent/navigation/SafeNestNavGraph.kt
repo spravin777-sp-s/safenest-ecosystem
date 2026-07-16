@@ -404,7 +404,8 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
                             launchSingleTop = true
                             restoreState = true
                         }
-                    }
+                    },
+                    modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter)
                 )
             }
         }

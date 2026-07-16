@@ -16,16 +16,18 @@ import com.safenest.parent.navigation.Screen
 @Composable
 fun FloatingNavBar(
     currentRoute: String,
-    onNavigate: (String) -> Unit
+    onNavigate: (String) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+            .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
         contentAlignment = Alignment.BottomCenter
     ) {
         GlassCard(
-            padding = 8.dp
+            padding = 12.dp,
+            config = LiquidGlassConfig.navBar
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),

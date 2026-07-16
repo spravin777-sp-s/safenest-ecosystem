@@ -6,6 +6,7 @@ import androidx.compose.animation.core.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -305,11 +306,19 @@ data class LiquidGlassConfig(
     val cornerRadius: Dp = 28.dp,
     val tint: Color = Color.White,
     val tintOpacity: Float = 0.08f,
-    val isInteractive: Boolean = true
+    val isInteractive: Boolean = true,
+    val glowColor: Color = Color.Transparent,
+    val glowRadius: Dp = 0.dp
 ) {
     companion object {
         val card = LiquidGlassConfig()
         val pill = LiquidGlassConfig(cornerRadius = 999.dp, tintOpacity = 0.10f)
+        val navBar = LiquidGlassConfig(
+            cornerRadius = 32.dp,
+            tintOpacity = 0.04f, // more transparent/liquid
+            glowColor = Color(0x66FFFFFF), // glowing borders
+            glowRadius = 12.dp
+        )
     }
 }
 
@@ -356,6 +365,17 @@ fun GlassCard(
       .graphicsLayer { 
           clip = true
           this.shape = shape 
+      }
+      .let {
+          if (config.glowRadius > 0.dp) {
+              it.shadow(
+                  elevation = config.glowRadius,
+                  shape = shape,
+                  clip = false,
+                  ambientColor = config.glowColor,
+                  spotColor = config.glowColor
+              )
+          } else it
       }
       .let {
           if (onClick != null) {
@@ -569,7 +589,7 @@ fun GlassBottomNavItem(
   badge: Int = 0,
   onClick: () -> Unit
 ) {
-  val contentColor = if (selected) BluePrimary else MaterialTheme.colorScheme.onSurfaceVariant
+  val contentColor = if (selected) BluePrimary else Color.Black.copy(alpha = 0.8f)
 
   Column(
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -607,7 +627,13 @@ fun GlassBottomNavItem(
         icon,
         contentDescription = label,
         tint = contentColor,
-        modifier = Modifier.size(24.dp)
+        modifier = Modifier
+            .size(24.dp)
+            .graphicsLayer {
+                shadowElevation = 8f
+                spotShadowColor = Color.White
+                ambientShadowColor = Color.White
+            }
       )
       if (badge > 0) {
         Box(
@@ -631,7 +657,12 @@ fun GlassBottomNavItem(
     Spacer(modifier = Modifier.height(4.dp))
     Text(
       label,
-      style = MaterialTheme.typography.labelSmall,
+      style = MaterialTheme.typography.labelSmall.copy(
+          shadow = androidx.compose.ui.graphics.Shadow(
+              color = Color.White.copy(alpha = 0.8f),
+              blurRadius = 8f
+          )
+      ),
       color = contentColor,
       fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
     )
