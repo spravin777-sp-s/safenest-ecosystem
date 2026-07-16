@@ -63,6 +63,8 @@ import com.safenest.parent.presentation.web.WebHistoryScreen
 import com.safenest.parent.ui.components.EmptyState
 import com.safenest.parent.ui.theme.TextMuted
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.unit.dp
 
 @Composable
 fun SafeNestNavGraph(startScreen: String? = null) {
