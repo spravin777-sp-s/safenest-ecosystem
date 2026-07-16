@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.overscroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -106,7 +107,7 @@ fun LiquidGlassWrapper(
         modifier = modifier
             .fillMaxSize()
             .background(bgColor)
-            .androidx.compose.foundation.overscroll(overscrollEffect)
+            .overscroll(overscrollEffect)
     ) {
         // Group the background elements and apply haze to them
         Box(modifier = Modifier.matchParentSize().haze(hazeState)) {
