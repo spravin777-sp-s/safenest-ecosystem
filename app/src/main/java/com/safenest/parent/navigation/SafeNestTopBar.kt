@@ -59,7 +59,7 @@ fun SafeNestTopBar(
             .systemBarsPadding()
     ) {
         com.safenest.parent.ui.components.GlassCard(
-            padding = 12.dp,
+            padding = 8.dp,
             config = com.safenest.parent.ui.components.LiquidGlassConfig.navBar
         ) {
             Row(

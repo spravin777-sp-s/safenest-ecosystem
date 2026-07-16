@@ -366,17 +366,7 @@ fun GlassCard(
           clip = true
           this.shape = shape 
       }
-      .let {
-          if (config.glowRadius > 0.dp) {
-              it.shadow(
-                  elevation = config.glowRadius,
-                  shape = shape,
-                  clip = false,
-                  ambientColor = config.glowColor,
-                  spotColor = config.glowColor
-              )
-          } else it
-      }
+
       .let {
           if (onClick != null) {
               it.clickable(onClick = onClick)
@@ -620,7 +610,7 @@ fun GlassBottomNavItem(
         } else Modifier
       )
       .clickable { onClick() }
-      .padding(horizontal = 16.dp, vertical = 8.dp)
+      .padding(horizontal = 8.dp, vertical = 6.dp)
   ) {
     Box {
       Icon(
