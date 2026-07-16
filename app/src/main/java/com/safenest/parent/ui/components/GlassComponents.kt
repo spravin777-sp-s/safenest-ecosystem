@@ -617,15 +617,15 @@ fun GlassBottomNavItem(
         icon,
         contentDescription = label,
         tint = contentColor,
-        modifier = Modifier.size(22.dp)
+        modifier = Modifier.size(18.dp)
       )
       if (badge > 0) {
         Box(
           modifier = Modifier
             .align(Alignment.TopEnd)
             .offset(x = 4.dp, y = (-4).dp)
-            .size(16.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .size(14.dp)
+            .clip(RoundedCornerShape(7.dp))
             .background(RedDanger),
           contentAlignment = Alignment.Center
         ) {
@@ -633,7 +633,7 @@ fun GlassBottomNavItem(
             if (badge > 9) "9+" else "$badge",
             style = MaterialTheme.typography.labelSmall,
             color = Color.White,
-            fontSize = 8.sp
+            fontSize = 7.sp
           )
         }
       }
@@ -642,6 +642,7 @@ fun GlassBottomNavItem(
     Text(
       label,
       style = MaterialTheme.typography.labelSmall,
+      fontSize = 10.sp,
       color = contentColor,
       fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
     )
