@@ -62,6 +62,7 @@ val GlassCardShape = RoundedCornerShape(32.dp)
 
 val LocalHazeState = compositionLocalOf<HazeState?> { null }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun LiquidGlassWrapper(
     modifier: Modifier = Modifier,
@@ -99,10 +100,13 @@ fun LiquidGlassWrapper(
         label = "blob3"
     )
 
+    val overscrollEffect = androidx.compose.foundation.gestures.ScrollableDefaults.overscrollEffect()
+
     Box(
         modifier = modifier
             .fillMaxSize()
             .background(bgColor)
+            .androidx.compose.foundation.overscroll(overscrollEffect)
     ) {
         // Group the background elements and apply haze to them
         Box(modifier = Modifier.matchParentSize().haze(hazeState)) {
@@ -225,7 +229,10 @@ fun LiquidGlassWrapper(
         }
 
         // Foreground content (cards that will blur the background)
-        CompositionLocalProvider(LocalHazeState provides hazeState) {
+        CompositionLocalProvider(
+            LocalHazeState provides hazeState,
+            androidx.compose.foundation.LocalOverscrollConfiguration provides null
+        ) {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 content = content
