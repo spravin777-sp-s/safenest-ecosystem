@@ -39,6 +39,11 @@ class MainActivity : FragmentActivity() {
     val controller = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
     controller.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
     controller.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    
+    // Allow drawing into the notch/cutout area to prevent black bars
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        window.attributes.layoutInDisplayCutoutMode = android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+    }
 
     // Request notification permission on Android 13+ (API 33+)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

@@ -347,7 +347,8 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
                             )
                         }
                     },
-                    containerColor = Color.Transparent
+                    containerColor = Color.Transparent,
+                    contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0)
                 ) { padding ->
                     navHostContent(if (isFullScreenRoute) PaddingValues(0.dp) else padding)
                 }
@@ -388,7 +389,8 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
                             )
                         }
                     },
-                    containerColor = Color.Transparent
+                    containerColor = Color.Transparent,
+                    contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0)
                 ) { padding ->
                     navHostContent(if (isFullScreenRoute) PaddingValues(0.dp) else padding)
                 }
