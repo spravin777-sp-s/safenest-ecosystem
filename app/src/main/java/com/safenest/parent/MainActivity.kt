@@ -35,6 +35,11 @@ class MainActivity : FragmentActivity() {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
 
+    // Immersive mode: completely hide status and navigation bars
+    val controller = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
+    controller.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+    controller.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
     // Request notification permission on Android 13+ (API 33+)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       if (ContextCompat.checkSelfPermission(
