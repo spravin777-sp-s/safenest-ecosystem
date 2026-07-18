@@ -61,15 +61,15 @@ fun SafeNestTopBar(
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 16.dp)
-            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
-            .androidx.compose.ui.draw.drawWithContent {
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithContent {
                 drawContent()
                 drawRect(
-                    brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                        0.75f to androidx.compose.ui.graphics.Color.Black,
-                        1.0f to androidx.compose.ui.graphics.Color.Transparent
+                    brush = Brush.verticalGradient(
+                        0.75f to Color.Black,
+                        1.0f to Color.Transparent
                     ),
-                    blendMode = androidx.compose.ui.graphics.BlendMode.DstIn
+                    blendMode = BlendMode.DstIn
                 )
             }
     ) {
