@@ -55,7 +55,7 @@ fun SafeNestTopBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 16.dp)
+            .padding(start = 24.dp, end = 24.dp, top = 6.dp, bottom = 16.dp)
     ) {
         com.safenest.parent.ui.components.GlassCard(
             padding = 8.dp,
