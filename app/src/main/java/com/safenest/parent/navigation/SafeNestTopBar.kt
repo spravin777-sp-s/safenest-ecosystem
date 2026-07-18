@@ -61,12 +61,14 @@ fun SafeNestTopBar(
     onAlertsClick: () -> Unit
 ) {
     val hazeState = LocalHazeState.current
+    val shape = RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp)
     
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(shape)
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-            .let { if (hazeState != null) it.hazeChild(state = hazeState) else it }
+            .let { if (hazeState != null) it.hazeChild(state = hazeState, shape = shape) else it }
             .drawWithContent {
                 drawContent()
                 drawRect(
