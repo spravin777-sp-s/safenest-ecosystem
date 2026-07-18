@@ -364,7 +364,7 @@ fun GlassCard(
   val interactionSource = remember { MutableInteractionSource() }
   val isPressed by interactionSource.collectIsPressedAsState()
   val scale by animateFloatAsState(
-      targetValue = if (isPressed && config.isInteractive && onClick != null) 0.95f else 1f,
+      targetValue = if (isPressed && config.isInteractive && onClick != null) 0.85f else 1f,
       animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
       label = "glass_card_scale"
   )
@@ -596,9 +596,21 @@ fun GlassBottomNavItem(
 ) {
   val contentColor = if (selected) BluePrimary else Color.Black.copy(alpha = 0.8f)
 
+  val interactionSource = remember { MutableInteractionSource() }
+  val isPressed by interactionSource.collectIsPressedAsState()
+  val scale by animateFloatAsState(
+      targetValue = if (isPressed) 0.85f else 1f,
+      animationSpec = spring(stiffness = Spring.StiffnessLow),
+      label = "nav_item_scale"
+  )
+
   Column(
     horizontalAlignment = Alignment.CenterHorizontally,
     modifier = Modifier
+      .graphicsLayer {
+          scaleX = scale
+          scaleY = scale
+      }
       .clip(RoundedCornerShape(16.dp))
       .background(
         brush = if (selected) {
@@ -624,7 +636,11 @@ fun GlassBottomNavItem(
           )
         } else Modifier
       )
-      .clickable { onClick() }
+      .clickable(
+          interactionSource = interactionSource,
+          indication = null,
+          onClick = onClick
+      )
       .padding(horizontal = 6.dp, vertical = 4.dp)
   ) {
     Box {

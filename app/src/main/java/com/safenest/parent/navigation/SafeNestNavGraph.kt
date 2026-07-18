@@ -178,10 +178,26 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
             navController = navController,
             startDestination = Screen.Dashboard.route,
             modifier = Modifier.padding(padding),
-            enterTransition = { fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 0.95f, animationSpec = tween(400)) },
-            exitTransition = { fadeOut(animationSpec = tween(400)) + scaleOut(targetScale = 1.05f, animationSpec = tween(400)) },
-            popEnterTransition = { fadeIn(animationSpec = tween(400)) + scaleIn(initialScale = 1.05f, animationSpec = tween(400)) },
-            popExitTransition = { fadeOut(animationSpec = tween(400)) + scaleOut(targetScale = 0.95f, animationSpec = tween(400)) }
+            enterTransition = { 
+                fadeIn(animationSpec = tween(400)) + 
+                scaleIn(initialScale = 0.95f, animationSpec = tween(400)) +
+                slideIntoContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.Start, tween(400))
+            },
+            exitTransition = { 
+                fadeOut(animationSpec = tween(400)) + 
+                scaleOut(targetScale = 0.95f, animationSpec = tween(400)) +
+                slideOutOfContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.Start, tween(400))
+            },
+            popEnterTransition = { 
+                fadeIn(animationSpec = tween(400)) + 
+                scaleIn(initialScale = 0.95f, animationSpec = tween(400)) +
+                slideIntoContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.End, tween(400))
+            },
+            popExitTransition = { 
+                fadeOut(animationSpec = tween(400)) + 
+                scaleOut(targetScale = 0.95f, animationSpec = tween(400)) +
+                slideOutOfContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.End, tween(400))
+            }
         ) {
             // Register ALL screens here
             composable(Screen.Dashboard.route) {
