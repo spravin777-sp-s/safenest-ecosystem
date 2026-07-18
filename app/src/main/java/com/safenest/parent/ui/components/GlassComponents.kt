@@ -361,17 +361,30 @@ fun GlassCard(
       end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
   )
 
+  val interactionSource = remember { MutableInteractionSource() }
+  val isPressed by interactionSource.collectIsPressedAsState()
+  val scale by animateFloatAsState(
+      targetValue = if (isPressed && config.isInteractive && onClick != null) 0.95f else 1f,
+      animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+      label = "glass_card_scale"
+  )
+
   val shape = customShape ?: RoundedCornerShape(config.cornerRadius)
 
   val outerModifier = modifier
       .graphicsLayer { 
           clip = true
           this.shape = shape 
+          scaleX = scale
+          scaleY = scale
       }
-
       .let {
           if (onClick != null) {
-              it.clickable(onClick = onClick)
+              it.clickable(
+                  interactionSource = interactionSource,
+                  indication = null, // Custom scale replaces ripple for a premium feel
+                  onClick = onClick
+              )
           } else it
       }
 
