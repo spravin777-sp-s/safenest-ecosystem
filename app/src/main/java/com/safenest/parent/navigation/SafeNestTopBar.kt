@@ -55,14 +55,14 @@ fun SafeNestTopBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 24.dp, end = 24.dp, top = 6.dp, bottom = 16.dp)
+            .padding(bottom = 16.dp)
     ) {
         com.safenest.parent.ui.components.GlassCard(
             padding = 8.dp,
-            config = com.safenest.parent.ui.components.LiquidGlassConfig.navBar
+            config = com.safenest.parent.ui.components.LiquidGlassConfig.navBar.copy(cornerRadius = 0.dp)
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().height(48.dp),
+                modifier = Modifier.fillMaxWidth().height(70.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
