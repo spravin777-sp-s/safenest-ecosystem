@@ -83,16 +83,6 @@ fun SafeNestTopBar(
             modifier = Modifier
                 .clip(shape)
                 .let { if (hazeState != null) it.hazeChild(state = hazeState, shape = shape) else it }
-                .drawWithContent {
-                    drawContent()
-                    // Draw a subtle bottom glow line instead of a full border box
-                    drawLine(
-                        color = Color.White.copy(alpha = 0.5f),
-                        start = androidx.compose.ui.geometry.Offset(0f, size.height),
-                        end = androidx.compose.ui.geometry.Offset(size.width, size.height),
-                        strokeWidth = 2f
-                    )
-                }
         ) {
             Row(
                 modifier = Modifier
