@@ -166,6 +166,5 @@ fun SafeNestTopBar(
                     }
                 }
             }
-        }
     }
 }
