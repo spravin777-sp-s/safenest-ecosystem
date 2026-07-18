@@ -71,8 +71,9 @@ fun SafeNestTopBar(
                 drawContent()
                 drawRect(
                     brush = Brush.radialGradient(
-                        colors = listOf(Color.Black, Color.Black, Color.Transparent),
-                        stops = floatArrayOf(0f, 0.5f, 1f),
+                        0f to Color.Black,
+                        0.5f to Color.Black,
+                        1f to Color.Transparent,
                         center = androidx.compose.ui.geometry.Offset(size.width / 2f, 0f),
                         radius = size.width * 0.8f
                     ),
