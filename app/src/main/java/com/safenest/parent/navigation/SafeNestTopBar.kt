@@ -65,7 +65,6 @@ fun SafeNestTopBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 16.dp)
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .let { if (hazeState != null) it.hazeChild(state = hazeState) else it }
             .drawWithContent {
@@ -78,6 +77,7 @@ fun SafeNestTopBar(
                     blendMode = BlendMode.DstIn
                 )
             }
+            .padding(bottom = 16.dp)
     ) {
         Row(
             modifier = Modifier
