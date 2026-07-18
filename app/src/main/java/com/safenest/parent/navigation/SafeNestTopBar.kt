@@ -83,17 +83,16 @@ fun SafeNestTopBar(
             modifier = Modifier
                 .clip(shape)
                 .let { if (hazeState != null) it.hazeChild(state = hazeState, shape = shape) else it }
-                .border(
-                    width = 1.dp,
-                    brush = Brush.verticalGradient(
-                        colors = listOf(
-                            Color.Transparent, // No glow at the top
-                            Color.White.copy(alpha = 0.4f),
-                            Color.White.copy(alpha = 0.9f) // Bright glow at the bottom
-                        )
-                    ),
-                    shape = shape
-                )
+                .drawWithContent {
+                    drawContent()
+                    // Draw a subtle bottom glow line instead of a full border box
+                    drawLine(
+                        color = Color.White.copy(alpha = 0.5f),
+                        start = androidx.compose.ui.geometry.Offset(0f, size.height),
+                        end = androidx.compose.ui.geometry.Offset(size.width, size.height),
+                        strokeWidth = 2f
+                    )
+                }
         ) {
             Row(
                 modifier = Modifier
@@ -108,7 +107,7 @@ fun SafeNestTopBar(
                         Icon(
                             imageVector = Icons.Default.Menu,
                             contentDescription = "Menu",
-                            tint = Color.Black.copy(alpha = 0.8f), // Darker for visibility
+                            tint = Color.White.copy(alpha = 0.9f), // Changed to White for visibility on dark bg
                             modifier = Modifier.size(32.dp)
                         )
                     }
@@ -119,7 +118,7 @@ fun SafeNestTopBar(
                 // Title with glow effect removed
                 Text(
                     text = getScreenTitle(currentRoute),
-                    color = Color.Black.copy(alpha = 0.9f),
+                    color = Color.White.copy(alpha = 0.95f), // Changed to White for visibility on dark bg
                     fontSize = 24.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
@@ -154,29 +153,29 @@ fun SafeNestTopBar(
                         )
                     }
 
-                    // Alert bell with badge
-                    IconButton(onClick = onAlertsClick) {
-                        BadgedBox(
-                            badge = {
-                                if (unreadAlerts > 0) {
-                                    Badge(
-                                        containerColor = DangerRed,
-                                        contentColor = Color.White
-                                    ) {
-                                        Text(
-                                            text = if (unreadAlerts > 99) "99+" else unreadAlerts.toString(),
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                    }
+                    // Alerts icon
+                    BadgedBox(
+                        badge = {
+                            if (unreadAlerts > 0) {
+                                Badge(
+                                    containerColor = DangerRed,
+                                    contentColor = Color.White
+                                ) {
+                                    Text(
+                                        text = if (unreadAlerts > 99) "99+" else unreadAlerts.toString(),
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
                                 }
                             }
-                        ) {
+                        }
+                    ) {
+                        IconButton(onClick = onAlertsClick) {
                             Icon(
                                 imageVector = Icons.Default.Notifications,
                                 contentDescription = "Alerts",
-                                tint = Color.Black.copy(alpha = 0.8f), // Darker for visibility
-                                modifier = Modifier.size(32.dp)
+                                tint = Color.White.copy(alpha = 0.9f),
+                                modifier = Modifier.size(28.dp)
                             )
                         }
                     }
