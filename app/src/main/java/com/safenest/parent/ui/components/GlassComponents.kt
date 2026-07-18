@@ -329,6 +329,7 @@ fun GlassCard(
   padding: Dp = 20.dp,
   config: LiquidGlassConfig = LiquidGlassConfig.card,
   customShape: androidx.compose.ui.graphics.Shape? = null,
+  customBorder: Brush? = null,
   content: @Composable ColumnScope.() -> Unit
 ) {
   val isDark = androidx.compose.foundation.isSystemInDarkTheme()
@@ -348,7 +349,7 @@ fun GlassCard(
   )
 
   // Specular stroke
-  val specularGradient = Brush.linearGradient(
+  val specularGradient = customBorder ?: Brush.linearGradient(
       colors = listOf(
           Color.White.copy(alpha = 0.9f),
           Color.White.copy(alpha = 0.35f),
