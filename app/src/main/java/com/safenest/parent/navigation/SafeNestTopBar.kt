@@ -60,12 +60,19 @@ fun SafeNestTopBar(
         com.safenest.parent.ui.components.GlassCard(
             padding = 0.dp,
             customShape = androidx.compose.foundation.shape.RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
+            customBorder = androidx.compose.ui.graphics.Brush.verticalGradient(
+                colors = listOf(
+                    Color.Transparent, // No glow at the top
+                    Color.White.copy(alpha = 0.4f),
+                    Color.White.copy(alpha = 0.9f) // Bright glow at the bottom
+                )
+            ),
             config = com.safenest.parent.ui.components.LiquidGlassConfig.navBar
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 7.dp, bottom = 25.dp, start = 16.dp, end = 16.dp),
+                    .padding(top = 7.dp, bottom = 55.dp, start = 16.dp, end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -82,19 +89,13 @@ fun SafeNestTopBar(
                     Spacer(modifier = Modifier.width(48.dp))
                 }
 
-                // Title with glow effect
+                // Title with glow effect removed
                 Text(
                     text = getScreenTitle(currentRoute),
                     color = Color.Black.copy(alpha = 0.9f),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
-                    style = TextStyle(
-                        shadow = Shadow(
-                            color = Color.White.copy(alpha = 0.8f),
-                            blurRadius = 12f
-                        )
-                    )
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
                 )
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
