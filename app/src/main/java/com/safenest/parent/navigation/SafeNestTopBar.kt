@@ -82,7 +82,7 @@ fun SafeNestTopBar(
             modifier = Modifier
                 .clip(shape)
                 .let { if (hazeState != null) it.hazeChild(state = hazeState, shape = shape) else it }
-                .androidx.compose.foundation.border(
+                .border(
                     width = 1.dp,
                     brush = Brush.verticalGradient(
                         colors = listOf(
