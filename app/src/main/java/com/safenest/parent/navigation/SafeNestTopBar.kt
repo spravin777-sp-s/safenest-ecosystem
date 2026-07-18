@@ -3,6 +3,7 @@ package com.safenest.parent.navigation
 import dev.chrisbanes.haze.hazeChild
 import com.safenest.parent.ui.components.LocalHazeState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
