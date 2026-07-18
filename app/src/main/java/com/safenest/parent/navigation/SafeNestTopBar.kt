@@ -56,6 +56,17 @@ fun SafeNestTopBar(
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 16.dp)
+            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+            .androidx.compose.ui.draw.drawWithContent {
+                drawContent()
+                drawRect(
+                    brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                        0.75f to androidx.compose.ui.graphics.Color.Black,
+                        1.0f to androidx.compose.ui.graphics.Color.Transparent
+                    ),
+                    blendMode = androidx.compose.ui.graphics.BlendMode.DstIn
+                )
+            }
     ) {
         com.safenest.parent.ui.components.GlassCard(
             padding = 0.dp,
@@ -72,7 +83,7 @@ fun SafeNestTopBar(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 7.dp, bottom = 55.dp, start = 16.dp, end = 16.dp),
+                    .padding(top = 40.dp, bottom = 12.dp, start = 16.dp, end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -82,7 +93,8 @@ fun SafeNestTopBar(
                         Icon(
                             imageVector = Icons.Default.Menu,
                             contentDescription = "Menu",
-                            tint = Color.Black.copy(alpha = 0.8f) // Darker for visibility
+                            tint = Color.Black.copy(alpha = 0.8f), // Darker for visibility
+                            modifier = Modifier.size(32.dp)
                         )
                     }
                 } else {
@@ -93,7 +105,7 @@ fun SafeNestTopBar(
                 Text(
                     text = getScreenTitle(currentRoute),
                     color = Color.Black.copy(alpha = 0.9f),
-                    fontSize = 18.sp,
+                    fontSize = 24.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
                 )
@@ -148,7 +160,8 @@ fun SafeNestTopBar(
                             Icon(
                                 imageVector = Icons.Default.Notifications,
                                 contentDescription = "Alerts",
-                                tint = Color.Black.copy(alpha = 0.8f) // Darker for visibility
+                                tint = Color.Black.copy(alpha = 0.8f), // Darker for visibility
+                                modifier = Modifier.size(32.dp)
                             )
                         }
                     }
