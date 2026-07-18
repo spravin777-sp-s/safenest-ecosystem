@@ -328,6 +328,7 @@ fun GlassCard(
   onClick: (() -> Unit)? = null,
   padding: Dp = 20.dp,
   config: LiquidGlassConfig = LiquidGlassConfig.card,
+  customShape: androidx.compose.ui.graphics.Shape? = null,
   content: @Composable ColumnScope.() -> Unit
 ) {
   val isDark = androidx.compose.foundation.isSystemInDarkTheme()
@@ -359,7 +360,7 @@ fun GlassCard(
       end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
   )
 
-  val shape = RoundedCornerShape(config.cornerRadius)
+  val shape = customShape ?: RoundedCornerShape(config.cornerRadius)
 
   val outerModifier = modifier
       .graphicsLayer { 

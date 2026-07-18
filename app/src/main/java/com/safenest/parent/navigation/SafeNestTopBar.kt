@@ -58,11 +58,14 @@ fun SafeNestTopBar(
             .padding(bottom = 16.dp)
     ) {
         com.safenest.parent.ui.components.GlassCard(
-            padding = 8.dp,
-            config = com.safenest.parent.ui.components.LiquidGlassConfig.navBar.copy(cornerRadius = 0.dp)
+            padding = 0.dp,
+            customShape = androidx.compose.foundation.shape.RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
+            config = com.safenest.parent.ui.components.LiquidGlassConfig.navBar
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().height(70.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 7.dp, bottom = 25.dp, start = 16.dp, end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
