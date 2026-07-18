@@ -179,24 +179,24 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
             startDestination = Screen.Dashboard.route,
             modifier = Modifier.padding(padding),
             enterTransition = { 
-                fadeIn(animationSpec = tween(400)) + 
-                scaleIn(initialScale = 0.95f, animationSpec = tween(400)) +
-                slideIntoContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.Start, tween(400))
+                fadeIn(animationSpec = androidx.compose.animation.core.tween(300)) + 
+                scaleIn(initialScale = 0.95f, animationSpec = androidx.compose.animation.core.spring(dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy, stiffness = androidx.compose.animation.core.Spring.StiffnessLow)) +
+                slideIntoContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.Start, animationSpec = androidx.compose.animation.core.spring(dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy, stiffness = androidx.compose.animation.core.Spring.StiffnessLow))
             },
             exitTransition = { 
-                fadeOut(animationSpec = tween(400)) + 
-                scaleOut(targetScale = 0.95f, animationSpec = tween(400)) +
-                slideOutOfContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.Start, tween(400))
+                fadeOut(animationSpec = androidx.compose.animation.core.tween(300)) + 
+                scaleOut(targetScale = 0.95f, animationSpec = androidx.compose.animation.core.spring(dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy, stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow)) +
+                slideOutOfContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.Start, animationSpec = androidx.compose.animation.core.tween(300))
             },
             popEnterTransition = { 
-                fadeIn(animationSpec = tween(400)) + 
-                scaleIn(initialScale = 0.95f, animationSpec = tween(400)) +
-                slideIntoContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.End, tween(400))
+                fadeIn(animationSpec = androidx.compose.animation.core.tween(300)) + 
+                scaleIn(initialScale = 0.95f, animationSpec = androidx.compose.animation.core.spring(dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy, stiffness = androidx.compose.animation.core.Spring.StiffnessLow)) +
+                slideIntoContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.End, animationSpec = androidx.compose.animation.core.spring(dampingRatio = androidx.compose.animation.core.Spring.DampingRatioMediumBouncy, stiffness = androidx.compose.animation.core.Spring.StiffnessLow))
             },
             popExitTransition = { 
-                fadeOut(animationSpec = tween(400)) + 
-                scaleOut(targetScale = 0.95f, animationSpec = tween(400)) +
-                slideOutOfContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.End, tween(400))
+                fadeOut(animationSpec = androidx.compose.animation.core.tween(300)) + 
+                scaleOut(targetScale = 0.95f, animationSpec = androidx.compose.animation.core.spring(dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy, stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow)) +
+                slideOutOfContainer(androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection.End, animationSpec = androidx.compose.animation.core.tween(300))
             }
         ) {
             // Register ALL screens here

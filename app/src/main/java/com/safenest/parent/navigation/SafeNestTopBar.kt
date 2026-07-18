@@ -1,5 +1,7 @@
 package com.safenest.parent.navigation
 
+import dev.chrisbanes.haze.hazeChild
+import com.safenest.parent.ui.components.LocalHazeState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,17 +75,24 @@ fun SafeNestTopBar(
                 )
             }
     ) {
-        com.safenest.parent.ui.components.GlassCard(
-            padding = 0.dp,
-            customShape = androidx.compose.foundation.shape.RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
-            customBorder = androidx.compose.ui.graphics.Brush.verticalGradient(
-                colors = listOf(
-                    Color.Transparent, // No glow at the top
-                    Color.White.copy(alpha = 0.4f),
-                    Color.White.copy(alpha = 0.9f) // Bright glow at the bottom
+        val hazeState = LocalHazeState.current
+        val shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
+        
+        Box(
+            modifier = Modifier
+                .clip(shape)
+                .let { if (hazeState != null) it.hazeChild(state = hazeState, shape = shape) else it }
+                .androidx.compose.foundation.border(
+                    width = 1.dp,
+                    brush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color.Transparent, // No glow at the top
+                            Color.White.copy(alpha = 0.4f),
+                            Color.White.copy(alpha = 0.9f) // Bright glow at the bottom
+                        )
+                    ),
+                    shape = shape
                 )
-            ),
-            config = com.safenest.parent.ui.components.LiquidGlassConfig.navBar
         ) {
             Row(
                 modifier = Modifier
