@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.safenest.parent.data.models.LiveStreamFrame
 import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.services.LiveKitManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,7 +13,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LiveViewModel @Inject constructor(
-    private val firestoreDataSource: FirestoreDataSource
+    private val firestoreDataSource: FirestoreDataSource,
+    private val liveKitManager: LiveKitManager
 ) : ViewModel() {
 
     private val _streamFrame = MutableStateFlow(LiveStreamFrame())
@@ -23,10 +25,25 @@ class LiveViewModel @Inject constructor(
     fun startObserving(commandId: String) {
         if (currentCommandId == commandId) return
         currentCommandId = commandId
+        
+        viewModelScope.launch {
+            liveKitManager.connect(
+                channelId = commandId,
+                identity = "parent_viewer_${System.currentTimeMillis()}",
+                onConnected = { },
+                onDisconnected = { }
+            )
+        }
+
         viewModelScope.launch {
             firestoreDataSource.observeLiveStream(commandId).collect { frame ->
                 _streamFrame.value = frame
             }
         }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        liveKitManager.disconnect()
     }
 }

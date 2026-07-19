@@ -51,6 +51,9 @@ import com.safenest.parent.ui.theme.OnlineGreen
 import com.safenest.parent.ui.theme.Surface
 import com.safenest.parent.ui.theme.TextPrimary
 
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SafeNestTopBar(
@@ -62,6 +65,7 @@ fun SafeNestTopBar(
     onMenuClick: () -> Unit,
     onAlertsClick: () -> Unit
 ) {
+    val haptic = LocalHapticFeedback.current
     val infiniteTransition = androidx.compose.animation.core.rememberInfiniteTransition(label = "pulse")
     val pulseAlpha by infiniteTransition.animateFloat(
         initialValue = 0.5f,
@@ -113,7 +117,10 @@ fun SafeNestTopBar(
             ) {
                 // Navigation icon
                 if (showMenuButton) {
-                    IconButton(onClick = onMenuClick) {
+                    IconButton(onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onMenuClick()
+                    }) {
                         Icon(
                             imageVector = Icons.Default.Menu,
                             contentDescription = "Menu",
@@ -181,7 +188,10 @@ fun SafeNestTopBar(
                             }
                         }
                     ) {
-                        IconButton(onClick = onAlertsClick) {
+                        IconButton(onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onAlertsClick()
+                        }) {
                             Icon(
                                 imageVector = Icons.Default.Notifications,
                                 contentDescription = "Alerts",

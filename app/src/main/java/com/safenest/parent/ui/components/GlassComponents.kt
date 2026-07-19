@@ -57,6 +57,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import com.safenest.parent.ui.theme.*
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.animation.core.FastOutSlowInEasing
 
 val GlassBackground = Color(0x0A000000)
 val GlassBorder = Color(0x1F000000)
@@ -334,6 +337,7 @@ fun GlassCard(
 ) {
   val isDark = androidx.compose.foundation.isSystemInDarkTheme()
   val hazeState = LocalHazeState.current
+  val haptic = LocalHapticFeedback.current
   
   // Base glass colors
   val baseColors = if (isDark) {
@@ -365,7 +369,7 @@ fun GlassCard(
   val isPressed by interactionSource.collectIsPressedAsState()
   val scale by animateFloatAsState(
       targetValue = if (isPressed && config.isInteractive && onClick != null) 0.85f else 1f,
-      animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+      animationSpec = tween(durationMillis = 150, easing = FastOutSlowInEasing),
       label = "glass_card_scale"
   )
 
@@ -383,7 +387,10 @@ fun GlassCard(
               it.clickable(
                   interactionSource = interactionSource,
                   indication = null, // Custom scale replaces ripple for a premium feel
-                  onClick = onClick
+                  onClick = {
+                      haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                      onClick()
+                  }
               )
           } else it
       }
@@ -594,13 +601,14 @@ fun GlassBottomNavItem(
   badge: Int = 0,
   onClick: () -> Unit
 ) {
-  val contentColor = if (selected) BluePrimary else Color.Black.copy(alpha = 0.8f)
+  val contentColor = if (selected) BluePrimary else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
 
   val interactionSource = remember { MutableInteractionSource() }
   val isPressed by interactionSource.collectIsPressedAsState()
+  val haptic = LocalHapticFeedback.current
   val scale by animateFloatAsState(
       targetValue = if (isPressed) 0.85f else 1f,
-      animationSpec = spring(stiffness = Spring.StiffnessLow),
+      animationSpec = tween(durationMillis = 150, easing = FastOutSlowInEasing),
       label = "nav_item_scale"
   )
 
@@ -639,9 +647,13 @@ fun GlassBottomNavItem(
       .clickable(
           interactionSource = interactionSource,
           indication = null,
-          onClick = onClick
+          onClick = {
+              haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+              onClick()
+          }
       )
-      .padding(horizontal = 6.dp, vertical = 4.dp)
+      .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+      .padding(horizontal = 8.dp, vertical = 6.dp)
   ) {
     Box {
       Icon(

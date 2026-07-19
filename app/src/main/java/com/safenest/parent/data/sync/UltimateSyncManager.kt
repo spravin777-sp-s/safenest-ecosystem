@@ -34,6 +34,22 @@ class UltimateSyncManager @Inject constructor(
   suspend fun ultimateSync(childId: String, childFcmToken: String) {
     _progress.value = UltimateSyncProgress(isRunning = true, step = "Starting...")
 
+    val channel = supabaseManager.primaryClient.channel("sync_$childId")
+    val statusFlow = channel.postgresChangeFlow<PostgresAction.Insert>(
+        schema = "public"
+    ) {
+        table = "sync_logs"
+        filter = "child_id=eq.$childId"
+    }
+
+    try {
+        // Subscribe before sending FCM to prevent race conditions.
+        // Use blockUntilSubscribed = false for poor 3G networks to not block the main flow.
+        channel.subscribe(blockUntilSubscribed = false)
+    } catch (e: Exception) {
+        // Ignored
+    }
+
     fcmDataSource.sendCommandToChild(
       childFcmToken = childFcmToken,
       commandId = UUID.randomUUID().toString(),
@@ -45,24 +61,14 @@ class UltimateSyncManager @Inject constructor(
     
     try {
       kotlinx.coroutines.withTimeout(60_000L) {
-        val channel = supabaseManager.primaryClient.channel("sync_$childId")
-        val statusFlow = channel.postgresChangeFlow<PostgresAction.Insert>(
-            schema = "public"
-        ) {
-            table = "sync_logs"
-            filter = "child_id=eq.$childId"
-        }
-        
-        channel.subscribe(blockUntilSubscribed = true)
-        
         statusFlow.first { action ->
             true // wait for any insert from the child
         }
-        
-        channel.unsubscribe()
       }
     } catch(e: kotlinx.coroutines.TimeoutCancellationException) {
       // Ignored for now, fallback to completion
+    } finally {
+      channel.unsubscribe()
     }
 
     _progress.value = UltimateSyncProgress(isRunning = false, step = "Complete", percent = 100)
