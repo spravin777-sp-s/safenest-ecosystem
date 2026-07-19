@@ -94,7 +94,7 @@ fun SafeNestTopBar(
                         Icon(
                             imageVector = Icons.Default.Menu,
                             contentDescription = "Menu",
-                            tint = Color.White.copy(alpha = 0.9f), // Changed to White for visibility on dark bg
+                            tint = TextPrimary,
                             modifier = Modifier.size(32.dp)
                         )
                     }
@@ -105,7 +105,7 @@ fun SafeNestTopBar(
                 // Title with glow effect removed
                 Text(
                     text = getScreenTitle(currentRoute),
-                    color = Color.White.copy(alpha = 0.95f), // Changed to White for visibility on dark bg
+                    color = TextPrimary,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f).padding(horizontal = 8.dp)
@@ -161,7 +161,7 @@ fun SafeNestTopBar(
                             Icon(
                                 imageVector = Icons.Default.Notifications,
                                 contentDescription = "Alerts",
-                                tint = Color.White.copy(alpha = 0.9f),
+                                tint = TextPrimary,
                                 modifier = Modifier.size(28.dp)
                             )
                         }

@@ -429,7 +429,12 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
             }
             
             // Floating Nav Bar Overlay
-            if (!isFullScreenRoute) {
+            androidx.compose.animation.AnimatedVisibility(
+                visible = !isFullScreenRoute && drawerState.targetValue == androidx.compose.material3.DrawerValue.Closed,
+                enter = androidx.compose.animation.slideInVertically(initialOffsetY = { it }) + androidx.compose.animation.fadeIn(),
+                exit = androidx.compose.animation.slideOutVertically(targetOffsetY = { it }) + androidx.compose.animation.fadeOut(),
+                modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter)
+            ) {
                 com.safenest.parent.ui.components.FloatingNavBar(
                     currentRoute = currentRoute,
                     onNavigate = { route ->
@@ -438,8 +443,7 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
                             launchSingleTop = true
                             restoreState = true
                         }
-                    },
-                    modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter)
+                    }
                 )
             }
         }
