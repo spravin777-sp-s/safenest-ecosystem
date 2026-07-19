@@ -60,26 +60,11 @@ fun SafeNestTopBar(
     onMenuClick: () -> Unit,
     onAlertsClick: () -> Unit
 ) {
-    val hazeState = LocalHazeState.current
-    val shape = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
-    
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-            .let { if (hazeState != null) it.hazeChild(state = hazeState, shape = shape) else it }
-            .drawWithContent {
-                drawContent()
-                drawRect(
-                    brush = Brush.verticalGradient(
-                        0.5f to Color.Black,
-                        1.0f to Color.Transparent
-                    ),
-                    blendMode = BlendMode.DstIn
-                )
-            }
-            .padding(bottom = 16.dp)
+    com.safenest.parent.ui.components.GlassCard(
+        modifier = Modifier.fillMaxWidth(),
+        padding = 0.dp,
+        customShape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
+        config = com.safenest.parent.ui.components.LiquidGlassConfig.card.copy(glowRadius = 16.dp)
     ) {
         Row(
             modifier = Modifier
