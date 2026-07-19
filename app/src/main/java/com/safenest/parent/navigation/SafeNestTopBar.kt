@@ -2,6 +2,8 @@ package com.safenest.parent.navigation
 
 import dev.chrisbanes.haze.hazeChild
 import com.safenest.parent.ui.components.LocalHazeState
+import androidx.compose.runtime.getValue
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -60,11 +62,47 @@ fun SafeNestTopBar(
     onMenuClick: () -> Unit,
     onAlertsClick: () -> Unit
 ) {
+    val infiniteTransition = androidx.compose.animation.core.rememberInfiniteTransition(label = "pulse")
+    val pulseAlpha by infiniteTransition.animateFloat(
+        initialValue = 0.5f,
+        targetValue = 1f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            animation = androidx.compose.animation.core.tween(1000),
+            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse
+        ),
+        label = "pulseAlpha"
+    )
+
+    val dispersionBrush = androidx.compose.runtime.remember {
+        Brush.verticalGradient(
+            0.5f to Color.Black,
+            1.0f to Color.Transparent
+        )
+    }
+
+    val glassBorderBrush = androidx.compose.runtime.remember {
+        Brush.verticalGradient(
+            0.0f to Color.Transparent, // No upper side glow
+            0.6f to Color.Transparent,
+            1.0f to Color.White.copy(alpha = 0.7f) // Linear glow on lower side
+        )
+    }
+
     com.safenest.parent.ui.components.GlassCard(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+            .drawWithContent {
+                drawContent()
+                drawRect(
+                    brush = dispersionBrush,
+                    blendMode = BlendMode.DstIn
+                )
+            },
         padding = 0.dp,
         customShape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
-        config = com.safenest.parent.ui.components.LiquidGlassConfig.card.copy(glowRadius = 16.dp)
+        config = com.safenest.parent.ui.components.LiquidGlassConfig.card.copy(glowRadius = 16.dp),
+        customBorder = glassBorderBrush
     ) {
         Row(
             modifier = Modifier
@@ -102,17 +140,18 @@ fun SafeNestTopBar(
                         modifier = Modifier
                             .padding(end = 8.dp)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(if (isOnline) OnlineGreen.copy(alpha = 0.15f) else OfflineGrey.copy(alpha = 0.15f))
+                            .background(if (isOnline) OnlineGreen.copy(alpha = 0.15f * pulseAlpha) else OfflineGrey.copy(alpha = 0.15f))
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Box(
                             modifier = Modifier
                                 .size(6.dp)
+                                .graphicsLayer { alpha = if (isOnline) pulseAlpha else 1f }
                                 .clip(CircleShape)
                                 .background(if (isOnline) OnlineGreen else OfflineGrey)
                                 .shadow(
-                                    elevation = 8.dp,
+                                    elevation = if (isOnline) 8.dp * pulseAlpha else 8.dp,
                                     spotColor = if (isOnline) OnlineGreen else OfflineGrey
                                 )
                         )
