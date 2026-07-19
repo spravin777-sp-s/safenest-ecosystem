@@ -1,9 +1,8 @@
 package com.safenest.parent.data.models
 
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.DocumentSnapshot
-import java.io.Serializable
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class Child(
     val id: String = "",
     val name: String = "",
@@ -15,8 +14,9 @@ data class Child(
     val phoneNumber: String = "",
     val monitoringActive: Boolean = false,
     val agentVersion: String = ""
-) : Serializable
+)
 
+@Serializable
 data class ChildStatus(
     val online: Boolean = false,
     val lastSeen: Long = 0L,
@@ -32,8 +32,9 @@ data class ChildStatus(
     val currentApp: String = "",
     val screenOn: Boolean = false,
     val lastSync: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class Message(
     val id: String = "",
     val platform: String = "",
@@ -47,8 +48,9 @@ data class Message(
     val aiFlags: List<String> = emptyList(),
     val isRead: Boolean = false,
     val timestamp: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class AppSession(
     val id: String = "",
     val packageName: String = "",
@@ -61,8 +63,9 @@ data class AppSession(
     val latitude: Double = 0.0,
     val longitude: Double = 0.0,
     val address: String = ""
-) : Serializable
+)
 
+@Serializable
 data class UsageDaily(
     val packageName: String = "",
     val appName: String = "",
@@ -71,8 +74,9 @@ data class UsageDaily(
     val sessionsCount: Int = 0,
     val firstUsed: Long = 0L,
     val lastUsed: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class LocationPoint(
     val id: String = "",
     val latitude: Double = 0.0,
@@ -86,8 +90,9 @@ data class LocationPoint(
     val networkType: String = "",
     val wifiName: String = "",
     val timestamp: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class GeofenceData(
     val id: String = "",
     val name: String = "",
@@ -99,8 +104,9 @@ data class GeofenceData(
     val alertOnEnter: Boolean = false,
     val alertOnExit: Boolean = false,
     val isActive: Boolean = false
-) : Serializable
+)
 
+@Serializable
 data class Alert(
     val id: String = "",
     val type: String = "",
@@ -112,8 +118,9 @@ data class Alert(
     val isDismissed: Boolean = false,
     val timestamp: Long = 0L,
     val sourceData: Map<String, Any> = emptyMap()
-) : Serializable
+)
 
+@Serializable
 data class Call(
     val id: String = "",
     val contactName: String = "",
@@ -125,8 +132,9 @@ data class Call(
     val recordingUrl: String = "",
     val startTime: Long = 0L,
     val endTime: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class WebHistory(
     val id: String = "",
     val url: String = "",
@@ -138,8 +146,9 @@ data class WebHistory(
     val totalTimeSeconds: Int = 0,
     val browser: String = "",
     val timestamp: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class MediaCapture(
     val id: String = "",
     val type: String = "",
@@ -149,8 +158,9 @@ data class MediaCapture(
     val durationSeconds: Int = 0,
     val triggeredBy: String = "",
     val timestamp: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class Command(
     val id: String = "",
     val type: String = "",
@@ -158,8 +168,9 @@ data class Command(
     val params: Map<String, Any> = emptyMap(),
     val result: Map<String, Any> = emptyMap(),
     val createdAt: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class ChatMessage(
     val id: String = "",
     val senderId: String = "",
@@ -168,8 +179,9 @@ data class ChatMessage(
     val type: String = "",
     val readAt: Long? = null,
     val timestamp: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class SosEvent(
     val id: String = "",
     val latitude: Double = 0.0,
@@ -178,8 +190,9 @@ data class SosEvent(
     val audioUrl: String = "",
     val timestamp: Long = 0L,
     val resolvedAt: Long? = null
-) : Serializable
+)
 
+@Serializable
 data class DailyReport(
     val date: String = "",
     val wellnessScore: Int = 0,
@@ -191,8 +204,9 @@ data class DailyReport(
     val sitesVisited: Int = 0,
     val aiSummary: String = "",
     val recommendations: List<Map<String, String>> = emptyList()
-) : Serializable
+)
 
+@Serializable
 data class ScreenTimeRules(
     val dailyLimitSeconds: Int = 0,
     val appLimits: Map<String, Long> = emptyMap(),
@@ -206,7 +220,7 @@ data class ScreenTimeRules(
     val schoolDays: List<Int> = emptyList(),
     val allowedDuringSchool: List<String> = emptyList(),
     val homeworkModeEnabled: Boolean = false
-) : Serializable {
+) {
     fun toMap(): Map<String, Any> {
         return mapOf(
             "dailyLimitSeconds" to dailyLimitSeconds,
@@ -225,6 +239,7 @@ data class ScreenTimeRules(
     }
 }
 
+@Serializable
 data class WebFilterRules(
     val safesearchEnabled: Boolean = false,
     val youtubeRestricted: Boolean = false,
@@ -232,7 +247,7 @@ data class WebFilterRules(
     val blockedDomains: List<String> = emptyList(),
     val allowedDomains: List<String> = emptyList(),
     val whitelistOnly: Boolean = false
-) : Serializable {
+) {
     fun toMap(): Map<String, Any> {
         return mapOf(
             "safesearchEnabled" to safesearchEnabled,
@@ -245,6 +260,7 @@ data class WebFilterRules(
     }
 }
 
+@Serializable
 data class Contact(
     val id: String = "",
     val name: String = "",
@@ -258,15 +274,17 @@ data class Contact(
     val isFlagged: Boolean = false,
     val isBlocked: Boolean = false,
     val riskLevel: String = ""
-) : Serializable
+)
 
+@Serializable
 data class DeviceEvent(
     val id: String = "",
     val type: String = "",
     val detail: Map<String, Any> = emptyMap(),
     val timestamp: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class SearchEntry(
     val id: String = "",
     val query: String = "",
@@ -274,12 +292,13 @@ data class SearchEntry(
     val isFlagged: Boolean = false,
     val flagReason: String = "",
     val timestamp: Long = 0L
-) : Serializable
+)
 
+@Serializable
 data class KeywordsConfig(
     val customKeywords: List<Map<String, String>> = emptyList(),
     val presetPacks: Map<String, Boolean> = emptyMap()
-) : Serializable {
+) {
     fun toMap(): Map<String, Any> {
         return mapOf(
             "keywords" to customKeywords,
@@ -288,6 +307,7 @@ data class KeywordsConfig(
     }
 }
 
+@Serializable
 data class InstalledApp(
     val id: String = "",
     val packageName: String = "",
@@ -298,73 +318,7 @@ data class InstalledApp(
     val isApproved: Boolean = false,
     val isBlocked: Boolean = false,
     val permissions: List<String> = emptyList()
-) : Serializable
-
-fun DocumentSnapshot.getTimestampAsLong(field: String): Long {
-    val value = get(field)
-    return when (value) {
-        is Timestamp -> value.toDate().time
-        is Number -> value.toLong()
-        else -> 0L
-    }
-}
-
-fun DocumentSnapshot.getTimestampAsLongOrNull(field: String): Long? {
-    val value = get(field)
-    return when (value) {
-        is Timestamp -> value.toDate().time
-        is Number -> value.toLong()
-        else -> null
-    }
-}
-
-// Helper extensions for DocumentSnapshot
-fun DocumentSnapshot.toMessage(): Message? {
-    val rawFlags = get("aiFlags")
-    val parsedFlags = when (rawFlags) {
-        is List<*> -> {
-            rawFlags.mapNotNull {
-                when (it) {
-                    is String -> it
-                    is Map<*, *> -> it["keyword"] as? String
-                    else -> null
-                }
-            }
-        }
-        else -> emptyList()
-    }
-
-    return Message(
-        id = id,
-        platform = getString("platform") ?: return null,
-        direction = getString("direction") ?: "",
-        contactName = getString("contactName") ?: "",
-        contactId = getString("contactId") ?: "",
-        isKnownContact = getBoolean("isKnownContact") ?: false,
-        messageText = getString("messageText") ?: "",
-        mediaType = getString("mediaType") ?: "",
-        mediaUrl = getString("mediaUrl") ?: "",
-        aiFlags = parsedFlags,
-        isRead = getBoolean("isRead") ?: false,
-        timestamp = getTimestampAsLong("timestamp")
-    )
-}
-
-fun DocumentSnapshot.toAppSession(): AppSession? {
-    return AppSession(
-        id = id,
-        packageName = getString("packageName") ?: return null,
-        appName = getString("appName") ?: "",
-        appIconUrl = getString("appIconUrl") ?: "",
-        category = getString("category") ?: "",
-        startTime = getTimestampAsLong("startTime"),
-        endTime = getTimestampAsLong("endTime"),
-        durationSeconds = getLong("durationSeconds")?.toInt() ?: 0,
-        latitude = getDouble("latitude") ?: 0.0,
-        longitude = getDouble("longitude") ?: 0.0,
-        address = getString("address") ?: ""
-    )
-}
+)
 
 // Extra helper
 fun getStartOfDay(timestamp: Long = System.currentTimeMillis()): Long {
@@ -377,6 +331,7 @@ fun getStartOfDay(timestamp: Long = System.currentTimeMillis()): Long {
     return cal.timeInMillis
 }
 
+@Serializable
 data class LiveStreamFrame(
     val frame: String = "",
     val audioUrl: String = "",
@@ -386,6 +341,7 @@ data class LiveStreamFrame(
     val streamType: String = "",
     val status: String = ""
 )
+@Serializable
 data class MonitoringSchedule(
     val featureId: String = "", // "ambient_sound", "dual_cam", "screen_record"
     val enabled: Boolean = false,
@@ -396,7 +352,7 @@ data class MonitoringSchedule(
     val frequencyMinutes: Int = 30, // 0 for continuous, or >0 for interval
     val durationMinutes: Int = 5,
     val lastUpdated: Long = 0L
-) : Serializable
+)
 
 enum class MonitoringType(val displayName: String, val firestoreKey: String) {
     AMBIENT_SOUND("Ambient Sound", "ambient_sound"),
@@ -406,6 +362,7 @@ enum class MonitoringType(val displayName: String, val firestoreKey: String) {
 
 enum class RecordStatus { PENDING, RECORDING, UPLOADING, COMPLETED, FAILED, SKIPPED }
 
+@Serializable
 data class MonitoringRecord(
     val recordId: String = "",
     val childId: String = "",
@@ -424,4 +381,4 @@ data class MonitoringRecord(
     val resolution: String = "",
     val frameCount: Int = 0,
     val fps: Int = 0
-) : java.io.Serializable
+)
