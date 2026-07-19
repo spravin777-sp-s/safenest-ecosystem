@@ -353,7 +353,7 @@ fun AppUsageTab(apps: List<UsageDaily>, totalSeconds: Int) {
       }
     }
 
-    items(apps.sortedByDescending { it.totalSeconds }) { app ->
+    items(apps.sortedByDescending { it.totalSeconds }, key = { it.packageName }) { app ->
       AppUsageRow(
         appName = app.appName,
         packageName = app.packageName,
@@ -457,7 +457,7 @@ fun WebHistoryTab(websites: List<com.safenest.parent.data.models.WebHistory>) {
         return
     }
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(websites) { site ->
+        items(websites, key = { it.url }) { site ->
             com.safenest.parent.ui.components.GlassCard(padding = 16.dp) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Language, contentDescription = null, tint = com.safenest.parent.ui.theme.TealInfo)
