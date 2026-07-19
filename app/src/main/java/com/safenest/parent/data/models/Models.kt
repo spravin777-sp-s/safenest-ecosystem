@@ -1,5 +1,6 @@
 package com.safenest.parent.data.models
 
+import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -117,7 +118,7 @@ data class Alert(
     val isRead: Boolean = false,
     val isDismissed: Boolean = false,
     val timestamp: Long = 0L,
-    val sourceData: Map<String, Any> = emptyMap()
+    val sourceData: Map<String, @Contextual Any> = emptyMap()
 )
 
 @Serializable
@@ -165,8 +166,8 @@ data class Command(
     val id: String = "",
     val type: String = "",
     val status: String = "",
-    val params: Map<String, Any> = emptyMap(),
-    val result: Map<String, Any> = emptyMap(),
+    val params: Map<String, @Contextual Any> = emptyMap(),
+    val result: Map<String, @Contextual Any> = emptyMap(),
     val createdAt: Long = 0L
 )
 
@@ -280,7 +281,7 @@ data class Contact(
 data class DeviceEvent(
     val id: String = "",
     val type: String = "",
-    val detail: Map<String, Any> = emptyMap(),
+    val detail: Map<String, @Contextual Any> = emptyMap(),
     val timestamp: Long = 0L
 )
 
