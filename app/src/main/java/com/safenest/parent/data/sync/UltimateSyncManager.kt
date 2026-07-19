@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
 import java.util.UUID
 import io.github.jan.supabase.realtime.realtime
-import io.github.jan.supabase.realtime.createChannel
+import io.github.jan.supabase.realtime.channel
 import io.github.jan.supabase.realtime.postgresChangeFlow
 import io.github.jan.supabase.realtime.PostgresAction
 
@@ -45,7 +45,7 @@ class UltimateSyncManager @Inject constructor(
     
     try {
       kotlinx.coroutines.withTimeout(60_000L) {
-        val channel = supabaseManager.primaryClient.realtime.createChannel("sync_$childId")
+        val channel = supabaseManager.primaryClient.channel("sync_$childId")
         val statusFlow = channel.postgresChangeFlow<PostgresAction.Insert>(
             schema = "public"
         ) {
