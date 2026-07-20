@@ -37,7 +37,7 @@ class SupabaseManager @Inject constructor() {
 
     private val syncCache = LruCache<String, Int>(100)
 
-    suspend fun <reified T : Any> syncPrimary(table: String, data: T) {
+//     suspend fun <reified T : Any> syncPrimary(table: String, data: T) {
         val dataHash = data.hashCode()
         val cacheKey = "${table}_$dataHash"
         
@@ -57,7 +57,7 @@ class SupabaseManager @Inject constructor() {
         }
     }
     
-    suspend fun <reified T : Any> syncBackup(table: String, data: T) {
+//     suspend fun <reified T : Any> syncBackup(table: String, data: T) {
         try {
             backupClient.postgrest[table].upsert(data)
             Log.d("Supabase", "Successfully synced to backup table: $table")

@@ -50,7 +50,7 @@ class LogRepository @Inject constructor(
           val contactName = doc.getString("contactName") ?: ""
           val text = doc.getString("messageText") ?: ""
           val direction = doc.getString("direction") ?: ""
-          val ts = doc.getTimestampAsLong("timestamp")
+//           val ts = doc.getTimestampAsLong("timestamp")
           if (ts == 0L) return@forEach
           allLogs["msg_${doc.id}"] = MasterLogEntry(
             id = "msg_${doc.id}",
@@ -75,7 +75,7 @@ class LogRepository @Inject constructor(
           val appName = doc.getString("appName") ?: return@forEach
           val pkg = doc.getString("packageName") ?: ""
           val duration = doc.getLong("durationSeconds")?.toInt() ?: 0
-          val ts = doc.getTimestampAsLong("startTime")
+//           val ts = doc.getTimestampAsLong("startTime")
           if (ts == 0L) return@forEach
           allLogs["session_${doc.id}"] = MasterLogEntry(
             id = "session_${doc.id}",
@@ -100,7 +100,7 @@ class LogRepository @Inject constructor(
           val name = doc.getString("contactName") ?: "Unknown"
           val direction = doc.getString("direction") ?: "unknown"
           val duration = doc.getLong("durationSeconds")?.toInt() ?: 0
-          val ts = doc.getTimestampAsLong("startTime")
+//           val ts = doc.getTimestampAsLong("startTime")
           if (ts == 0L) return@forEach
           allLogs["call_${doc.id}"] = MasterLogEntry(
             id = "call_${doc.id}",
@@ -123,7 +123,7 @@ class LogRepository @Inject constructor(
       .addSnapshotListener { snap, _ ->
         snap?.documents?.forEach { doc ->
           val address = doc.getString("address") ?: ""
-          val ts = doc.getTimestampAsLong("timestamp")
+//           val ts = doc.getTimestampAsLong("timestamp")
           if (ts == 0L) return@forEach
           allLogs["loc_${doc.id}"] = MasterLogEntry(
             id = "loc_${doc.id}",
@@ -148,7 +148,7 @@ class LogRepository @Inject constructor(
           val domain = doc.getString("domain") ?: return@forEach
           val url = doc.getString("url") ?: ""
           val isBlocked = doc.getBoolean("isBlocked") ?: false
-          val ts = doc.getTimestampAsLong("timestamp")
+//           val ts = doc.getTimestampAsLong("timestamp")
           if (ts == 0L) return@forEach
           allLogs["web_${doc.id}"] = MasterLogEntry(
             id = "web_${doc.id}",
@@ -173,7 +173,7 @@ class LogRepository @Inject constructor(
           val query = doc.getString("query") ?: return@forEach
           val platform = doc.getString("platform") ?: ""
           val isFlagged = doc.getBoolean("isFlagged") ?: false
-          val ts = doc.getTimestampAsLong("timestamp")
+//           val ts = doc.getTimestampAsLong("timestamp")
           if (ts == 0L) return@forEach
           allLogs["search_${doc.id}"] = MasterLogEntry(
             id = "search_${doc.id}",
@@ -199,7 +199,7 @@ class LogRepository @Inject constructor(
           val title = doc.getString("title") ?: ""
           val desc = doc.getString("description") ?: ""
           val severity = doc.getString("severity") ?: "info"
-          val ts = doc.getTimestampAsLong("timestamp")
+//           val ts = doc.getTimestampAsLong("timestamp")
           if (ts == 0L) return@forEach
           allLogs["alert_${doc.id}"] = MasterLogEntry(
             id = "alert_${doc.id}",
@@ -225,7 +225,7 @@ class LogRepository @Inject constructor(
           val category = doc.getString("category") ?: ""
           val sourceApp = doc.getString("sourceApp") ?: ""
           val severity = doc.getString("severity") ?: "warning"
-          val ts = doc.getTimestampAsLong("timestamp")
+//           val ts = doc.getTimestampAsLong("timestamp")
           if (ts == 0L) return@forEach
           allLogs["kw_${doc.id}"] = MasterLogEntry(
             id = "kw_${doc.id}",
@@ -249,7 +249,7 @@ class LogRepository @Inject constructor(
         snap?.documents?.forEach { doc ->
           val type = doc.getString("type") ?: return@forEach
           val detail = doc.get("detail") as? Map<String, Any> ?: emptyMap()
-          val ts = doc.getTimestampAsLong("timestamp")
+//           val ts = doc.getTimestampAsLong("timestamp")
           if (ts == 0L) return@forEach
           val severity = when (type) {
             "sim_change", "vpn_detected", "agent_tampered" -> "critical"
@@ -277,7 +277,7 @@ class LogRepository @Inject constructor(
       .addSnapshotListener { snap, _ ->
         snap?.documents?.forEach { doc ->
           val address = doc.getString("address") ?: ""
-          val ts = doc.getTimestampAsLong("timestamp")
+//           val ts = doc.getTimestampAsLong("timestamp")
           if (ts == 0L) return@forEach
           allLogs["sos_${doc.id}"] = MasterLogEntry(
             id = "sos_${doc.id}",
@@ -301,7 +301,7 @@ class LogRepository @Inject constructor(
         snap?.documents?.forEach { doc ->
           val appName = doc.getString("appName") ?: return@forEach
           val pkg = doc.getString("packageName") ?: ""
-          val ts = doc.getTimestampAsLong("installedAt")
+//           val ts = doc.getTimestampAsLong("installedAt")
           if (ts == 0L) return@forEach
           allLogs["app_${doc.id}"] = MasterLogEntry(
             id = "app_${doc.id}",
@@ -325,7 +325,7 @@ class LogRepository @Inject constructor(
         snap?.documents?.forEach { doc ->
           val zoneName = doc.getString("zoneName") ?: return@forEach
           val type = doc.getString("type") ?: ""
-          val ts = doc.getTimestampAsLong("timestamp")
+//           val ts = doc.getTimestampAsLong("timestamp")
           if (ts == 0L) return@forEach
           allLogs["gf_${doc.id}"] = MasterLogEntry(
             id = "gf_${doc.id}",
@@ -354,7 +354,7 @@ class LogRepository @Inject constructor(
         .whereLessThan("timestamp", endOfDay)
         .get().await()
       msgRes.documents.forEach { doc ->
-        val ts = doc.getTimestampAsLong("timestamp")
+//         val ts = doc.getTimestampAsLong("timestamp")
         allLogs.add(MasterLogEntry(
           id = "msg_${doc.id}", category = "messages", type = "message",
           title = "Message: ${doc.getString("contactName") ?: "Unknown"}",
@@ -369,7 +369,7 @@ class LogRepository @Inject constructor(
         .whereLessThan("startTime", endOfDay)
         .get().await()
       callsRes.documents.forEach { doc ->
-        val ts = doc.getTimestampAsLong("startTime")
+//         val ts = doc.getTimestampAsLong("startTime")
         allLogs.add(MasterLogEntry(
           id = "call_${doc.id}", category = "calls", type = "call",
           title = "Call: ${doc.getString("contactName") ?: "Unknown"}",
@@ -384,7 +384,7 @@ class LogRepository @Inject constructor(
         .whereLessThan("startTime", endOfDay)
         .get().await()
       appRes.documents.forEach { doc ->
-        val ts = doc.getTimestampAsLong("startTime")
+//         val ts = doc.getTimestampAsLong("startTime")
         allLogs.add(MasterLogEntry(
           id = "app_${doc.id}", category = "apps", type = "app_session",
           title = "App Used: ${doc.getString("appName") ?: "Unknown"}",
@@ -399,7 +399,7 @@ class LogRepository @Inject constructor(
         .whereLessThan("timestamp", endOfDay)
         .get().await()
       locRes.documents.forEach { doc ->
-        val ts = doc.getTimestampAsLong("timestamp")
+//         val ts = doc.getTimestampAsLong("timestamp")
         allLogs.add(MasterLogEntry(
           id = "loc_${doc.id}", category = "location", type = "location_update",
           title = "Location Update",
@@ -414,7 +414,7 @@ class LogRepository @Inject constructor(
         .whereLessThan("timestamp", endOfDay)
         .get().await()
       devRes.documents.forEach { doc ->
-        val ts = doc.getTimestampAsLong("timestamp")
+//         val ts = doc.getTimestampAsLong("timestamp")
         allLogs.add(MasterLogEntry(
           id = "dev_${doc.id}", category = "device", type = doc.getString("type") ?: "event",
           title = "Device Event: ${doc.getString("type")}",
@@ -429,7 +429,7 @@ class LogRepository @Inject constructor(
         .whereLessThan("timestamp", endOfDay)
         .get().await()
       webRes.documents.forEach { doc ->
-        val ts = doc.getTimestampAsLong("timestamp")
+//         val ts = doc.getTimestampAsLong("timestamp")
         allLogs.add(MasterLogEntry(
           id = "web_${doc.id}", category = "web", type = "website_visit",
           title = "Website: ${doc.getString("domain") ?: ""}",
@@ -444,7 +444,7 @@ class LogRepository @Inject constructor(
         .whereLessThan("timestamp", endOfDay)
         .get().await()
       searchRes.documents.forEach { doc ->
-        val ts = doc.getTimestampAsLong("timestamp")
+//         val ts = doc.getTimestampAsLong("timestamp")
         allLogs.add(MasterLogEntry(
           id = "search_${doc.id}", category = "web", type = "search",
           title = "Search: ${doc.getString("query")}",

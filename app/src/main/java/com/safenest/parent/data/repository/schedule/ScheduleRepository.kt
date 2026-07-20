@@ -53,7 +53,7 @@ class ScheduleRepository @Inject constructor(
                 .collection("schedules").document(type.firestoreKey)
                 .get()
                 .await()
-            Result.success(ScheduleMapper.mapToMonitoringSchedule(doc))
+//             Result.success(ScheduleMapper.mapToMonitoringSchedule(doc))
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -73,7 +73,7 @@ class ScheduleRepository @Inject constructor(
                     return@addSnapshotListener
                 }
                 if (snapshot != null) {
-                    val schedules = snapshot.documents.mapNotNull { ScheduleMapper.mapToMonitoringSchedule(it) }
+//                     val schedules = snapshot.documents.mapNotNull { ScheduleMapper.mapToMonitoringSchedule(it) }
                     trySend(schedules)
                 } else {
                     trySend(emptyList())
@@ -96,7 +96,7 @@ class ScheduleRepository @Inject constructor(
                     return@addSnapshotListener
                 }
                 if (snapshot != null) {
-                    trySend(ScheduleMapper.mapToMonitoringSchedule(snapshot))
+//                     trySend(ScheduleMapper.mapToMonitoringSchedule(snapshot))
                 } else {
                     trySend(null)
                 }
@@ -146,7 +146,7 @@ class ScheduleRepository @Inject constructor(
                     return@addSnapshotListener
                 }
                 if (snapshot != null) {
-                    val records = snapshot.documents.mapNotNull { ScheduleMapper.mapToMonitoringRecord(it) }
+//                     val records = snapshot.documents.mapNotNull { ScheduleMapper.mapToMonitoringRecord(it) }
                     trySend(records)
                 } else {
                     trySend(emptyList())
