@@ -114,7 +114,7 @@ fun LiquidGlassWrapper(
             .overscroll(overscrollEffect)
     ) {
         // Group the background elements and apply haze to them
-        Box(modifier = Modifier.matchParentSize().haze(hazeState)) {
+        Box(modifier = Modifier.fillMaxSize().haze(hazeState)) {
             androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
                 val width = size.width
                 val height = size.height
@@ -396,28 +396,14 @@ fun GlassCard(
       }
 
   Box(modifier = outerModifier) {
-      // Separate blur layer prevents stretch effect from splitting the layer
-      if (hazeState != null) {
-          Box(
-              modifier = Modifier
-                  .matchParentSize()
-                  .hazeChild(state = hazeState, shape = shape)
-          )
-      }
-
-      // Tint and border layer
-      Box(
+      Column(
           modifier = Modifier
-              .matchParentSize()
+              .fillMaxWidth()
+              .let { if (hazeState != null) it.hazeChild(state = hazeState, shape = shape) else it }
               .clip(shape)
               .background(baseGradient)
               .background(config.tint.copy(alpha = config.tintOpacity))
               .border(1.dp, specularGradient, shape)
-      )
-
-      Column(
-          modifier = Modifier
-              .fillMaxWidth()
               .padding(padding),
           content = content
       )
