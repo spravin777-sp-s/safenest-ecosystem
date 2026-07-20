@@ -14,6 +14,7 @@ import io.github.jan.supabase.realtime.realtime
 import io.github.jan.supabase.realtime.channel
 import io.github.jan.supabase.realtime.postgresChangeFlow
 import io.github.jan.supabase.realtime.PostgresAction
+import kotlinx.coroutines.async
 
 data class UltimateSyncProgress(
   val isRunning: Boolean = false,
@@ -39,7 +40,7 @@ class UltimateSyncManager @Inject constructor(
         schema = "public"
     ) {
         table = "sync_logs"
-        filter = "child_id=eq.$childId"
+        filter("child_id", io.github.jan.supabase.realtime.FilterOperator.EQ, childId)
     }
 
     try {
@@ -50,7 +51,13 @@ class UltimateSyncManager @Inject constructor(
         // Ignored
     }
 
+    
+    val syncDeferred = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).async {
+        statusFlow.first()
+    }
+
     fcmDataSource.sendCommandToChild(
+
       childFcmToken = childFcmToken,
       commandId = UUID.randomUUID().toString(),
       commandType = "ultimateSync",
@@ -61,9 +68,7 @@ class UltimateSyncManager @Inject constructor(
     
     try {
       kotlinx.coroutines.withTimeout(60_000L) {
-        statusFlow.first { action ->
-            true // wait for any insert from the child
-        }
+        syncDeferred.await()
       }
     } catch(e: kotlinx.coroutines.TimeoutCancellationException) {
       // Ignored for now, fallback to completion

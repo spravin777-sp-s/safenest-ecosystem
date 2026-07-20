@@ -118,7 +118,7 @@ data class Alert(
     val isRead: Boolean = false,
     val isDismissed: Boolean = false,
     val timestamp: Long = 0L,
-    val sourceData: Map<String, @Contextual Any> = emptyMap()
+    val sourceData: String = ""
 )
 
 @Serializable
@@ -166,8 +166,8 @@ data class Command(
     val id: String = "",
     val type: String = "",
     val status: String = "",
-    val params: Map<String, @Contextual Any> = emptyMap(),
-    val result: Map<String, @Contextual Any> = emptyMap(),
+    val params: String = "",
+    val result: String = "",
     val createdAt: Long = 0L
 )
 
@@ -281,7 +281,7 @@ data class Contact(
 data class DeviceEvent(
     val id: String = "",
     val type: String = "",
-    val detail: Map<String, @Contextual Any> = emptyMap(),
+    val detail: String = "",
     val timestamp: Long = 0L
 )
 
@@ -355,12 +355,14 @@ data class MonitoringSchedule(
     val lastUpdated: Long = 0L
 )
 
+@Serializable
 enum class MonitoringType(val displayName: String, val firestoreKey: String) {
     AMBIENT_SOUND("Ambient Sound", "ambient_sound"),
     DUAL_CAM_VIDEO("Dual Cam Video", "dual_cam_video"),
     SCREEN_RECORDING("Screen Recording", "screen_recording")
 }
 
+@Serializable
 enum class RecordStatus { PENDING, RECORDING, UPLOADING, COMPLETED, FAILED, SKIPPED }
 
 @Serializable

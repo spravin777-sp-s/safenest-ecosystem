@@ -8,6 +8,7 @@ import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.realtime.Realtime
+import io.github.jan.supabase.gotrue.Auth
 import kotlinx.serialization.json.JsonElement
 import android.util.LruCache
 
@@ -25,6 +26,7 @@ class SupabaseManager @Inject constructor() {
     ) {
         install(Postgrest)
         install(Realtime)
+        install(Auth)
     }
 
     val backupClient: SupabaseClient = createSupabaseClient(
@@ -33,11 +35,12 @@ class SupabaseManager @Inject constructor() {
     ) {
         install(Postgrest)
         install(Realtime)
+        install(Auth)
     }
 
     private val syncCache = LruCache<String, Int>(100)
 
-suspend fun <reified T : Any> syncPrimary(table: String, data: T) {
+    suspend inline fun <reified T : Any> syncPrimary(table: String, data: T) {
         val dataHash = data.hashCode()
         val cacheKey = "${table}_$dataHash"
         
@@ -57,7 +60,7 @@ suspend fun <reified T : Any> syncPrimary(table: String, data: T) {
         }
     }
     
-suspend fun <reified T : Any> syncBackup(table: String, data: T) {
+    suspend inline fun <reified T : Any> syncBackup(table: String, data: T) {
         try {
             backupClient.postgrest[table].upsert(data)
             Log.d("Supabase", "Successfully synced to backup table: $table")

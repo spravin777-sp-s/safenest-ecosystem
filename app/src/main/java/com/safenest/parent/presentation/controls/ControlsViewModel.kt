@@ -130,16 +130,18 @@ class ControlsViewModel @Inject constructor(
 
         if (finalCommand != null) {
           if (finalCommand.status == "done") {
+            val resultJson = org.json.JSONObject(finalCommand.result.ifEmpty { "{}" })
             val doneStatus = CommandStatus.Done(finalCommand.result)
             _commandStatuses.value = _commandStatuses.value + (type to doneStatus)
             _commandStatus.value = doneStatus
-            val url = finalCommand.result["storageUrl"] as? String
-              ?: finalCommand.result["cloudinaryUrl"] as? String
+            val url = resultJson.optString("storageUrl", null)
+              ?: resultJson.optString("cloudinaryUrl", null)
             url?.let { _capturedMediaUrl.value = it }
             loadSubscreenData(type)
           } else {
+            val resultJson = org.json.JSONObject(finalCommand.result.ifEmpty { "{}" })
             val failedStatus = CommandStatus.Failed(
-              finalCommand.result["error"] as? String ?: "Command failed"
+              resultJson.optString("error", "Command failed")
             )
             _commandStatuses.value = _commandStatuses.value + (type to failedStatus)
             _commandStatus.value = failedStatus
@@ -196,6 +198,6 @@ sealed class CommandStatus {
   object Idle : CommandStatus()
   object Sending : CommandStatus()
   data class Sent(val commandId: String) : CommandStatus()
-  data class Done(val result: Map<String, Any>) : CommandStatus()
+  data class Done(val result: String) : CommandStatus()
   data class Failed(val error: String) : CommandStatus()
 }
