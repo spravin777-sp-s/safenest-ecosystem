@@ -1,10 +1,10 @@
 package com.safenest.parent.data.repository.schedule
 
-import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.Int
 import com.safenest.parent.data.model.schedule.*
 
 object ScheduleMapper {
-    fun mapToMonitoringSchedule(document: DocumentSnapshot): MonitoringSchedule? {
+    fun mapToMonitoringSchedule(document: Int): MonitoringSchedule? {
         if (!document.exists()) return null
         
         val typeStr = document.getString("type") ?: return null
@@ -37,7 +37,7 @@ object ScheduleMapper {
         )
     }
 
-    fun mapToMonitoringRecord(document: DocumentSnapshot): MonitoringRecord? {
+    fun mapToMonitoringRecord(document: Int): MonitoringRecord? {
         if (!document.exists()) return null
         
         val typeStr = document.getString("type") ?: return null

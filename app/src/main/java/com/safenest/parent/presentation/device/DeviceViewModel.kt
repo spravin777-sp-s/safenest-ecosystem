@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.safenest.parent.data.local.ParentDataStore
 import com.safenest.parent.data.models.ChildStatus
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -16,7 +16,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DeviceViewModel @Inject constructor(
-  private val firestoreDataSource: FirestoreDataSource,
+  private val firestoreDataSource: SupabaseDataSource,
   private val dataStore: ParentDataStore
 ) : ViewModel() {
 

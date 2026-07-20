@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.parent.data.local.ParentDataStore
 import com.safenest.parent.data.models.KeywordsConfig
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,7 +14,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class KeywordsViewModel @Inject constructor(
-  private val firestoreDataSource: FirestoreDataSource,
+  private val firestoreDataSource: SupabaseDataSource,
   private val dataStore: ParentDataStore
 ) : ViewModel() {
 

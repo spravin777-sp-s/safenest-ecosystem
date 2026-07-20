@@ -3,7 +3,7 @@ package com.safenest.parent.presentation.live
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.safenest.parent.data.models.LiveStreamFrame
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.services.LiveKitManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LiveViewModel @Inject constructor(
-    private val firestoreDataSource: FirestoreDataSource,
+    private val firestoreDataSource: SupabaseDataSource,
     private val liveKitManager: LiveKitManager
 ) : ViewModel() {
 

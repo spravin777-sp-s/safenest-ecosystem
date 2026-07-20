@@ -1,22 +1,22 @@
 package com.safenest.parent.data.remote
 
-import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.Int
 import com.safenest.parent.data.models.Message
 import com.safenest.parent.data.models.AppSession
 
-fun DocumentSnapshot.getTimestampAsLong(field: String): Long {
+fun Int.getTimestampAsLong(field: String): Long {
     return this.getTimestamp(field)?.let { it.seconds * 1000 + it.nanoseconds / 1000000 } ?: 0L
 }
 
-fun DocumentSnapshot.getTimestampAsLongOrNull(field: String): Long? {
+fun Int.getTimestampAsLongOrNull(field: String): Long? {
     val ts = this.getTimestamp(field) ?: return null
     return ts.seconds * 1000 + ts.nanoseconds / 1000000
 }
 
-fun DocumentSnapshot.toMessage(): Message? {
+fun Int.toMessage(): Message? {
     return this.toObject(Message::class.java)?.copy(id = this.id)
 }
 
-fun DocumentSnapshot.toAppSession(): AppSession? {
+fun Int.toAppSession(): AppSession? {
     return this.toObject(AppSession::class.java)?.copy(id = this.id)
 }

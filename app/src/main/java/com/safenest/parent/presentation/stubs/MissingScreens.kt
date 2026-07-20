@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import com.safenest.parent.data.local.ParentDataStore
 import com.safenest.parent.data.models.*
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.ui.components.*
 import com.safenest.parent.ui.theme.*
 import com.safenest.parent.utils.FormatUtils
@@ -43,7 +43,7 @@ import java.util.*
 // ─────────────────────────────────────────────────────────────────────────────
 @HiltViewModel
 class CallsViewModel @Inject constructor(
-    private val firestore: FirestoreDataSource,
+    private val firestore: SupabaseDataSource,
     private val dataStore: ParentDataStore
 ) : ViewModel() {
     private val _childId = MutableStateFlow("")
@@ -214,7 +214,7 @@ fun CallDetailPill(label: String, value: String, modifier: Modifier = Modifier) 
 // ─────────────────────────────────────────────────────────────────────────────
 @HiltViewModel
 class InstalledAppsViewModel @Inject constructor(
-    private val firestore: FirestoreDataSource,
+    private val firestore: SupabaseDataSource,
     private val dataStore: ParentDataStore
 ) : ViewModel() {
     private val _childId = MutableStateFlow("")
@@ -311,7 +311,7 @@ fun ImplementedInstalledAppsScreen(viewModel: InstalledAppsViewModel = hiltViewM
 // ─────────────────────────────────────────────────────────────────────────────
 @HiltViewModel
 class GeofenceViewModel @Inject constructor(
-    private val firestore: FirestoreDataSource,
+    private val firestore: SupabaseDataSource,
     private val dataStore: ParentDataStore
 ) : ViewModel() {
     private val _childId = MutableStateFlow("")
@@ -488,7 +488,7 @@ fun AddGeofenceBottomSheet(onDismiss: () -> Unit, onSave: (GeofenceData) -> Unit
 // ─────────────────────────────────────────────────────────────────────────────
 @HiltViewModel
 class SosCenterViewModel @Inject constructor(
-    private val firestore: FirestoreDataSource,
+    private val firestore: SupabaseDataSource,
     private val dataStore: ParentDataStore
 ) : ViewModel() {
     private val _childId = MutableStateFlow("")
@@ -650,7 +650,7 @@ fun ImplementedSosCenterScreen(viewModel: SosCenterViewModel = hiltViewModel()) 
 // ─────────────────────────────────────────────────────────────────────────────
 @HiltViewModel
 class SchedulesViewModel @Inject constructor(
-    private val firestore: FirestoreDataSource,
+    private val firestore: SupabaseDataSource,
     private val dataStore: ParentDataStore
 ) : ViewModel() {
     private val _childId = MutableStateFlow("")

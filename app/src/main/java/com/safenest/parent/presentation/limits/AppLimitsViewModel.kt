@@ -8,7 +8,7 @@ import com.safenest.parent.data.models.InstalledApp
 import com.safenest.parent.data.models.ScreenTimeRules
 import com.safenest.parent.data.remote.FcmDataSource
 import com.safenest.parent.data.remote.FirebaseManager
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -21,7 +21,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AppLimitsViewModel @Inject constructor(
-    private val firestoreDataSource: FirestoreDataSource,
+    private val firestoreDataSource: SupabaseDataSource,
     private val dataStore: ParentDataStore,
     private val fcmDataSource: FcmDataSource,
     private val firebaseManager: FirebaseManager

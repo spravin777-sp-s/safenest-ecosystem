@@ -9,7 +9,7 @@ import com.safenest.parent.data.models.ChildStatus
 import com.safenest.parent.data.models.LocationPoint
 import com.safenest.parent.data.models.getStartOfDay
 import com.safenest.parent.data.models.AppSession
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.data.remote.NominatimGeocoder
 import com.safenest.parent.presentation.models.TimelineItem
 import com.safenest.parent.presentation.models.TodayStats
@@ -23,7 +23,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-  private val firestoreDataSource: FirestoreDataSource,
+  private val firestoreDataSource: SupabaseDataSource,
   private val logRepository: com.safenest.parent.data.remote.LogRepository,
   private val dataStore: ParentDataStore,
   private val geocoder: NominatimGeocoder

@@ -9,7 +9,7 @@ import com.safenest.parent.data.models.UsageDaily
 import com.safenest.parent.data.models.WebHistory
 import com.safenest.parent.data.models.SearchEntry
 import com.safenest.parent.data.models.getStartOfDay
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.presentation.models.HourlyUsage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -23,7 +23,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ActivityViewModel @Inject constructor(
-  private val firestoreDataSource: FirestoreDataSource,
+  private val firestoreDataSource: SupabaseDataSource,
   private val dataStore: ParentDataStore
 ) : ViewModel() {
 

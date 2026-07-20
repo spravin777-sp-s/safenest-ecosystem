@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.parent.data.local.ParentDataStore
 import com.safenest.parent.data.models.LocationPoint
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.presentation.models.LocationStop
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +16,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LocationHistoryViewModel @Inject constructor(
-    private val firestoreDataSource: FirestoreDataSource,
+    private val firestoreDataSource: SupabaseDataSource,
     private val dataStore: ParentDataStore
 ) : ViewModel() {
 

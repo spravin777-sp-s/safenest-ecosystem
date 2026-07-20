@@ -6,7 +6,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.firestore.FirebaseFirestore
 import com.safenest.parent.data.local.ParentDataStore
 import com.safenest.parent.data.remote.FcmDataSource
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.data.remote.FirebaseManager
 import com.safenest.parent.data.models.*
 import com.safenest.parent.constants.FirebaseConstants
@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.first
 
 @HiltViewModel
 class ControlsViewModel @Inject constructor(
-  private val firestoreDataSource: FirestoreDataSource,
+  private val firestoreDataSource: SupabaseDataSource,
   private val fcmDataSource: FcmDataSource,
   private val dataStore: ParentDataStore,
   private val firebase: FirebaseManager

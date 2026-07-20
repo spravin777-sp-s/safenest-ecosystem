@@ -9,7 +9,7 @@ import com.safenest.parent.data.models.ChildStatus
 import com.safenest.parent.data.models.GeofenceData
 import com.safenest.parent.data.models.LocationPoint
 import com.safenest.parent.data.models.getStartOfDay
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.data.remote.NominatimGeocoder
 import com.safenest.parent.presentation.models.LocationStop
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -19,7 +19,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LocationViewModel @Inject constructor(
-  private val firestoreDataSource: FirestoreDataSource,
+  private val firestoreDataSource: SupabaseDataSource,
   private val dataStore: ParentDataStore,
   private val geocoder: NominatimGeocoder
 ) : ViewModel() {

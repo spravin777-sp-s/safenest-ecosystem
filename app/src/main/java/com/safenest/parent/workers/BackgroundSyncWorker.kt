@@ -6,7 +6,7 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.safenest.parent.data.local.ParentDataStore
-import com.safenest.parent.data.remote.FirestoreDataSource
+import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.data.remote.NominatimGeocoder
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -16,7 +16,7 @@ class BackgroundSyncWorker @AssistedInject constructor(
   @Assisted context: Context,
   @Assisted params: WorkerParameters,
   private val dataStore: ParentDataStore,
-  private val firestoreDataSource: FirestoreDataSource
+  private val firestoreDataSource: SupabaseDataSource
 ) : CoroutineWorker(context, params) {
 
   companion object {
