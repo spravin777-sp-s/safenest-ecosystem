@@ -28,7 +28,7 @@ class PairingManager @Inject constructor() {
             }
 
             // STUBBED: Firebase dependencies were removed.
-            val childId = user.uid
+            val childId = "stubbed_child_id"
             val parentId = "stubbed_parent_id"
 
             Log.d(TAG, "Pairing successful! childId=$childId, parentId=$parentId")
