@@ -14,6 +14,12 @@ import com.safenest.child.core.data.local.entity.SearchEntity
 import com.safenest.child.core.data.local.entity.SessionEntity
 import com.safenest.child.core.data.local.entity.WebHistoryEntity
 import com.safenest.child.core.data.local.entity.MediaUploadQueueEntity
+import com.safenest.child.core.data.local.entity.SosEventEntity
+import com.safenest.child.core.data.local.entity.MonitoringRecordEntity
+import com.safenest.child.core.data.local.entity.AlertEntity
+import com.safenest.child.core.data.local.entity.KeywordHitEntity
+import com.safenest.child.core.data.local.entity.GeofenceEventEntity
+import com.safenest.child.core.data.local.entity.DailyReportEntity
 
 @Dao
 interface MessageDao {
@@ -165,3 +171,74 @@ interface MediaUploadQueueDao {
 
     }
 
+@Dao
+interface SosEventDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(event: SosEventEntity): Long
+
+    @Query("SELECT * FROM sos_events WHERE isUploaded = 0 LIMIT :limit")
+    suspend fun getPendingUploads(limit: Int): List<SosEventEntity>
+
+    @Query("UPDATE sos_events SET isUploaded = 1 WHERE id IN (:ids)")
+    suspend fun markUploaded(ids: List<Long>)
+}
+
+@Dao
+interface MonitoringRecordDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(record: MonitoringRecordEntity): Long
+
+    @Query("SELECT * FROM monitoring_records WHERE isUploaded = 0 LIMIT :limit")
+    suspend fun getPendingUploads(limit: Int): List<MonitoringRecordEntity>
+
+    @Query("UPDATE monitoring_records SET isUploaded = 1 WHERE id IN (:ids)")
+    suspend fun markUploaded(ids: List<Long>)
+}
+
+@Dao
+interface AlertDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(alert: AlertEntity): Long
+
+    @Query("SELECT * FROM alerts WHERE isUploaded = 0 LIMIT :limit")
+    suspend fun getPendingUploads(limit: Int): List<AlertEntity>
+
+    @Query("UPDATE alerts SET isUploaded = 1 WHERE id IN (:ids)")
+    suspend fun markUploaded(ids: List<Long>)
+}
+
+@Dao
+interface KeywordHitDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(hit: KeywordHitEntity): Long
+
+    @Query("SELECT * FROM keyword_hits WHERE isUploaded = 0 LIMIT :limit")
+    suspend fun getPendingUploads(limit: Int): List<KeywordHitEntity>
+
+    @Query("UPDATE keyword_hits SET isUploaded = 1 WHERE id IN (:ids)")
+    suspend fun markUploaded(ids: List<Long>)
+}
+
+@Dao
+interface GeofenceEventDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(event: GeofenceEventEntity): Long
+
+    @Query("SELECT * FROM geofence_events WHERE isUploaded = 0 LIMIT :limit")
+    suspend fun getPendingUploads(limit: Int): List<GeofenceEventEntity>
+
+    @Query("UPDATE geofence_events SET isUploaded = 1 WHERE id IN (:ids)")
+    suspend fun markUploaded(ids: List<Long>)
+}
+
+@Dao
+interface DailyReportDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(report: DailyReportEntity): Long
+
+    @Query("SELECT * FROM daily_reports WHERE isUploaded = 0 LIMIT :limit")
+    suspend fun getPendingUploads(limit: Int): List<DailyReportEntity>
+
+    @Query("UPDATE daily_reports SET isUploaded = 1 WHERE id IN (:ids)")
+    suspend fun markUploaded(ids: List<Long>)
+}

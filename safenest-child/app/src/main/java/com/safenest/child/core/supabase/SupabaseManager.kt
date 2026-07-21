@@ -8,6 +8,7 @@ import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.realtime.Realtime
+import io.github.jan.supabase.storage.Storage
 import kotlinx.serialization.json.JsonElement
 
 @Singleton
@@ -26,6 +27,7 @@ class SupabaseManager @Inject constructor() {
     ) {
         install(Postgrest)
         install(Realtime)
+        install(Storage)
     }
 
     val backupClient: SupabaseClient = createSupabaseClient(
@@ -34,6 +36,7 @@ class SupabaseManager @Inject constructor() {
     ) {
         install(Postgrest)
         install(Realtime)
+        install(Storage)
     }
 
     suspend inline fun <reified T : Any> syncPrimary(table: String, data: T) {

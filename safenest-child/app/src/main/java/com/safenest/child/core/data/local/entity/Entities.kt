@@ -132,3 +132,98 @@ data class MediaUploadQueueEntity(
     val isUploaded: Boolean = false
 )
 
+@Entity(tableName = "sos_events")
+data class SosEventEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val childId: String,
+    val latitude: Double = 0.0,
+    val longitude: Double = 0.0,
+    val address: String = "",
+    val audioUrl: String = "",
+    val timestamp: Long,
+    val resolvedAt: Long? = null,
+    val isUploaded: Boolean = false
+)
+
+@Entity(tableName = "monitoring_records")
+data class MonitoringRecordEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val recordId: String,
+    val childId: String,
+    val type: String,
+    val scheduledAt: Long = 0L,
+    val startedAt: Long = 0L,
+    val endedAt: Long = 0L,
+    val durationMs: Long = 0L,
+    val fileUrl: String = "",
+    val fileSize: Long = 0L,
+    val status: String,
+    val errorMessage: String = "",
+    val peakDecibels: Float = 0f,
+    val avgDecibels: Float = 0f,
+    val cameraMode: String = "",
+    val resolution: String = "",
+    val frameCount: Int = 0,
+    val fps: Int = 0,
+    val isUploaded: Boolean = false
+)
+
+@Entity(tableName = "alerts")
+data class AlertEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val childId: String,
+    val type: String,
+    val severity: String,
+    val title: String,
+    val description: String,
+    val sourceApp: String = "",
+    val sourceData: String = "",
+    val isRead: Boolean = false,
+    val isDismissed: Boolean = false,
+    val timestamp: Long,
+    val isUploaded: Boolean = false
+)
+
+@Entity(tableName = "keyword_hits")
+data class KeywordHitEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val childId: String,
+    val keyword: String,
+    val category: String,
+    val context: String,
+    val sourceApp: String,
+    val contactName: String = "",
+    val severity: String,
+    val timestamp: Long,
+    val isUploaded: Boolean = false
+)
+
+@Entity(tableName = "geofence_events")
+data class GeofenceEventEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val childId: String,
+    val zoneId: String,
+    val zoneName: String,
+    val type: String,
+    val latitude: Double,
+    val longitude: Double,
+    val timestamp: Long,
+    val isUploaded: Boolean = false
+)
+
+@Entity(tableName = "daily_reports")
+data class DailyReportEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val childId: String,
+    val date: String,
+    val wellnessScore: Int = 0,
+    val totalScreenSeconds: Int = 0,
+    val totalMessages: Int = 0,
+    val totalCalls: Int = 0,
+    val totalAlerts: Int = 0,
+    val locationsVisited: Int = 0,
+    val sitesVisited: Int = 0,
+    val aiSummary: String = "",
+    val recommendations: String = "",
+    val isUploaded: Boolean = false
+)

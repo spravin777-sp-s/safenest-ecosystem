@@ -140,6 +140,7 @@ dependencies {
     implementation("io.github.jan-tennert.supabase:gotrue-kt:2.4.3")
     implementation("io.github.jan-tennert.supabase:functions-kt:2.4.3")
     implementation("io.github.jan-tennert.supabase:realtime-kt:2.4.3")
+    implementation("io.github.jan-tennert.supabase:storage-kt:2.4.3")
     implementation("io.ktor:ktor-client-okhttp:2.3.11")
     implementation("io.livekit:livekit-android:2.5.0")
 }

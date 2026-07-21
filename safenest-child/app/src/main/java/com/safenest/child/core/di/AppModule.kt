@@ -20,6 +20,12 @@ import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.createSupabaseClient
+import io.github.jan.supabase.gotrue.GoTrue
+import io.github.jan.supabase.postgrest.Postgrest
+import io.github.jan.supabase.realtime.Realtime
+import io.github.jan.supabase.functions.Functions
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -67,5 +73,19 @@ object AppModule {
             .readTimeout(15, TimeUnit.SECONDS)
             .writeTimeout(15, TimeUnit.SECONDS)
             .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideSupabaseClient(): SupabaseClient {
+        return createSupabaseClient(
+            supabaseUrl = "https://PLACEHOLDER.supabase.co",
+            supabaseKey = "PLACEHOLDER_ANON_KEY"
+        ) {
+            install(GoTrue)
+            install(Postgrest)
+            install(Realtime)
+            install(Functions)
+        }
     }
 }
