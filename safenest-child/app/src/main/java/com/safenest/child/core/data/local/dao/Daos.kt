@@ -36,6 +36,9 @@ interface MessageDao {
     
     @Query("SELECT * FROM messages WHERE timestamp >= :startOfDay AND timestamp < :endOfDay")
     suspend fun getMessagesBetween(startOfDay: Long, endOfDay: Long): List<MessageEntity>
+
+    @Query("SELECT * FROM messages ORDER BY timestamp DESC")
+    fun getAllFlow(): Flow<List<MessageEntity>>
 }
 
 @Dao
@@ -58,6 +61,9 @@ interface SessionDao {
 
     @Query("SELECT * FROM app_sessions WHERE startTime >= :startOfDay AND startTime < :endOfDay")
     suspend fun getSessionsBetween(startOfDay: Long, endOfDay: Long): List<SessionEntity>
+
+    @Query("SELECT * FROM app_sessions ORDER BY startTime DESC")
+    fun getAllFlow(): Flow<List<SessionEntity>>
 }
 
 @Dao
@@ -83,6 +89,9 @@ interface LocationDao {
 
     @Query("SELECT * FROM locations WHERE timestamp >= :startOfDay AND timestamp < :endOfDay")
     suspend fun getLocationsBetween(startOfDay: Long, endOfDay: Long): List<LocationEntity>
+
+    @Query("SELECT * FROM locations ORDER BY timestamp DESC")
+    fun getAllFlow(): Flow<List<LocationEntity>>
 }
 
 @Dao
@@ -102,6 +111,9 @@ interface CallDao {
 
     @Query("SELECT * FROM calls WHERE startTime >= :startOfDay AND startTime < :endOfDay")
     suspend fun getCallsBetween(startOfDay: Long, endOfDay: Long): List<CallEntity>
+
+    @Query("SELECT * FROM calls ORDER BY startTime DESC")
+    fun getAllFlow(): Flow<List<CallEntity>>
 }
 
 @Dao
@@ -118,6 +130,9 @@ interface WebHistoryDao {
     
     @Query("SELECT * FROM web_history WHERE timestamp >= :startOfDay AND timestamp < :endOfDay")
     suspend fun getEntriesBetween(startOfDay: Long, endOfDay: Long): List<WebHistoryEntity>
+
+    @Query("SELECT * FROM web_history ORDER BY timestamp DESC")
+    fun getAllFlow(): Flow<List<WebHistoryEntity>>
 }
 
 @Dao
@@ -131,7 +146,10 @@ interface SearchDao {
     @Query("UPDATE searches SET isUploaded = 1 WHERE id IN (:ids)")
     suspend fun markUploaded(ids: List<Long>)
 
-    }
+    
+    @Query("SELECT * FROM searches ORDER BY timestamp DESC")
+    fun getAllFlow(): Flow<List<SearchEntity>>
+}
 
 @Dao
 interface DeviceEventDao {
@@ -144,7 +162,10 @@ interface DeviceEventDao {
     @Query("UPDATE device_events SET isUploaded = 1 WHERE id IN (:ids)")
     suspend fun markUploaded(ids: List<Long>)
 
-    }
+    
+    @Query("SELECT * FROM device_events ORDER BY timestamp DESC")
+    fun getAllFlow(): Flow<List<DeviceEventEntity>>
+}
 
 @Dao
 interface ClipboardDao {
@@ -157,7 +178,10 @@ interface ClipboardDao {
     @Query("UPDATE clipboard SET isUploaded = 1 WHERE id IN (:ids)")
     suspend fun markUploaded(ids: List<Long>)
 
-    }
+    
+    @Query("SELECT * FROM clipboard ORDER BY timestamp DESC")
+    fun getAllFlow(): Flow<List<ClipboardEntity>>
+}
 
 @Dao
 interface MediaUploadQueueDao {
@@ -170,7 +194,10 @@ interface MediaUploadQueueDao {
     @Update
     suspend fun update(entry: MediaUploadQueueEntity)
 
-    }
+    
+    @Query("SELECT * FROM media_upload_queue ORDER BY id DESC")
+    fun getAllFlow(): Flow<List<MediaUploadQueueEntity>>
+}
 
 @Dao
 interface SosEventDao {
@@ -182,6 +209,9 @@ interface SosEventDao {
 
     @Query("UPDATE sos_events SET isUploaded = 1 WHERE id IN (:ids)")
     suspend fun markUploaded(ids: List<Long>)
+
+    @Query("SELECT * FROM sos_events ORDER BY timestamp DESC")
+    fun getAllFlow(): Flow<List<SosEventEntity>>
 }
 
 @Dao
@@ -204,6 +234,9 @@ interface MonitoringRecordDao {
         durationMs: Long?,
         errorMessage: String?
     )
+
+    @Query("SELECT * FROM monitoring_records ORDER BY id DESC")
+    fun getAllFlow(): Flow<List<MonitoringRecordEntity>>
 }
 
 @Dao
@@ -216,6 +249,9 @@ interface AlertDao {
 
     @Query("UPDATE alerts SET isUploaded = 1 WHERE id IN (:ids)")
     suspend fun markUploaded(ids: List<Long>)
+
+    @Query("SELECT * FROM alerts ORDER BY timestamp DESC")
+    fun getAllFlow(): Flow<List<AlertEntity>>
 }
 
 @Dao
@@ -228,6 +264,9 @@ interface KeywordHitDao {
 
     @Query("UPDATE keyword_hits SET isUploaded = 1 WHERE id IN (:ids)")
     suspend fun markUploaded(ids: List<Long>)
+
+    @Query("SELECT * FROM keyword_hits ORDER BY timestamp DESC")
+    fun getAllFlow(): Flow<List<KeywordHitEntity>>
 }
 
 @Dao
@@ -240,6 +279,9 @@ interface GeofenceEventDao {
 
     @Query("UPDATE geofence_events SET isUploaded = 1 WHERE id IN (:ids)")
     suspend fun markUploaded(ids: List<Long>)
+
+    @Query("SELECT * FROM geofence_events ORDER BY timestamp DESC")
+    fun getAllFlow(): Flow<List<GeofenceEventEntity>>
 }
 
 @Dao

@@ -21,6 +21,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ExperimentalMaterial3Api
 import com.safenest.child.alerts.SosManager
 import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.ui.components.GlassCommandCard
@@ -45,6 +48,7 @@ class ChildStatusActivity : ComponentActivity() {
     @Inject
     lateinit var supabaseRepository: com.safenest.child.core.supabase.SupabaseRepository
 
+    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
@@ -61,9 +65,32 @@ class ChildStatusActivity : ComponentActivity() {
         setContent {
             SafeNestTheme {
                 LiquidGlassWrapper {
+                    Scaffold(
+                        topBar = {
+                            androidx.compose.material3.TopAppBar(
+                                title = { Text("SafeNest Child") },
+                                actions = {
+                                    IconButton(onClick = {
+                                        startActivity(Intent(this@ChildStatusActivity, DataViewerDashboardActivity::class.java))
+                                    }) {
+                                        androidx.compose.material3.Icon(
+                                            androidx.compose.material.icons.Icons.Default.Storage,
+                                            contentDescription = "Data Viewer",
+                                            tint = PrimaryText
+                                        )
+                                    }
+                                },
+                                colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(
+                                    containerColor = Color.Transparent
+                                )
+                            )
+                        },
+                        containerColor = Color.Transparent
+                    ) { paddingValues ->
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
+                            .padding(paddingValues)
                             .padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
@@ -145,6 +172,7 @@ class ChildStatusActivity : ComponentActivity() {
                             }
                         )
                     }
+                    } // close Scaffold
                 }
             }
         }

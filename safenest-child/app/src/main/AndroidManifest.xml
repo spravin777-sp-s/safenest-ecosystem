@@ -107,6 +107,10 @@
             android:name=".presentation.ui.ChildDataViewerActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".presentation.ui.DataViewerDashboardActivity"
+            android:exported="false" />
+
         <!-- Core Monitoring Service -->
         <service
             android:name=".core.services.MainMonitoringService"
