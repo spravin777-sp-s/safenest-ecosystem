@@ -33,6 +33,7 @@ class MainActivity : FragmentActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    CrashLogger.init()
     enableEdgeToEdge()
 
     // Immersive mode: completely hide status and navigation bars
