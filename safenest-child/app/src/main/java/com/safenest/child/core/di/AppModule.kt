@@ -38,7 +38,11 @@ object AppModule {
             context,
             SafeNestDatabase::class.java,
             "safenest_database"
-        ).fallbackToDestructiveMigration().build()
+        ).addMigrations(
+            // DATA RETENTION: Use proper migrations instead of destructive fallback.
+            // Add new MIGRATION_X_Y objects here for each schema version bump.
+            // Never use fallbackToDestructiveMigration() as it wipes all vault data.
+        ).build()
     }
 
     @Provides

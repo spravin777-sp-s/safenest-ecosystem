@@ -17,25 +17,12 @@ class LocalDbCleanupWorker @AssistedInject constructor(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        return try {
-            val oneWeekAgo = System.currentTimeMillis() - (7 * 24 * 60 * 60 * 1000L)
-
-//             db.messageDao().deleteOldUploaded(oneWeekAgo)
-//             db.callDao().deleteOldUploaded(oneWeekAgo)
-//             db.sessionDao().deleteOldUploaded(oneWeekAgo)
-//             db.locationDao().deleteOldUploaded(oneWeekAgo)
-//             db.webHistoryDao().deleteOldUploaded(oneWeekAgo)
-//             db.searchDao().deleteOldUploaded(oneWeekAgo)
-//             db.eventDao().deleteOldUploaded(oneWeekAgo)
-//             db.clipboardDao().deleteOldUploaded(oneWeekAgo)
-//             db.mediaUploadQueueDao().deleteOldUploaded(oneWeekAgo)
-
-            Log.d(TAG, "Local DB cleanup completed")
-            Result.success()
-        } catch (e: Exception) {
-            Log.e(TAG, "Local DB cleanup failed", e)
-            Result.retry()
-        }
+        // DATA RETENTION POLICY: All monitoring data is stored PERMANENTLY in the local
+        // Room database. No automatic deletion is performed. Data is only removed when
+        // the user explicitly clears app data or uninstalls the app.
+        // This worker is intentionally a NO-OP to preserve all vault data forever.
+        Log.d(TAG, "LocalDbCleanupWorker: Permanent retention mode — no data deleted.")
+        return Result.success()
     }
 
     companion object {
