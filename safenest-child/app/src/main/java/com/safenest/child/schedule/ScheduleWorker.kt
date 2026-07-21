@@ -134,9 +134,9 @@ class ScheduleWorker @AssistedInject constructor(
             /* scheduleRepo.updateRecordStatus(
                 childId, recordId, RecordStatus.COMPLETED,
                 fileUrl = downloadUrl,
-                fileSize = pcmBytes.size.toLong() */,
+                fileSize = pcmBytes.size.toLong(),
                 durationMs = endedAt - scheduledAt
-            )
+            ) */
 
             /* scheduleRepo.saveRecord(
                 MonitoringRecord(
@@ -148,12 +148,12 @@ class ScheduleWorker @AssistedInject constructor(
                     endedAt = endedAt,
                     durationMs = endedAt - scheduledAt,
                     fileUrl = downloadUrl,
-                    fileSize = pcmBytes.size.toLong() */,
+                    fileSize = pcmBytes.size.toLong(),
                     status = RecordStatus.COMPLETED,
                     peakDecibels = peakDb,
                     avgDecibels = avgDb
                 )
-            )
+            ) */
 
             Log.d(TAG, "Ambient sound recorded: peak=${peakDb}dB avg=${avgDb}dB")
             return Result.success()
@@ -183,12 +183,12 @@ class ScheduleWorker @AssistedInject constructor(
                 childId = childId,
                 type = type,
                 scheduledAt = scheduledAt,
-                startedAt = System.currentTimeMillis() */,
+                startedAt = System.currentTimeMillis(),
                 endedAt = System.currentTimeMillis(),
                 status = RecordStatus.FAILED,
                 errorMessage = errorMessage
             )
-        )
+        ) */
     }
 
     private fun calculatePeakDecibels(pcmBytes: ByteArray): Float {
