@@ -4,6 +4,8 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.safenest.child.core.data.local.dao.*
 import com.safenest.child.core.data.local.entity.*
+import com.safenest.child.vault.data.VaultConfigEntity
+import com.safenest.child.vault.data.VaultDao
 
 @Database(
     entities = [
@@ -21,7 +23,8 @@ import com.safenest.child.core.data.local.entity.*
         AlertEntity::class,
         KeywordHitEntity::class,
         GeofenceEventEntity::class,
-        DailyReportEntity::class
+        DailyReportEntity::class,
+        VaultConfigEntity::class
     ],
     version = 1,
     exportSchema = false
@@ -42,4 +45,6 @@ abstract class SafeNestDatabase : RoomDatabase() {
     abstract fun keywordHitDao(): KeywordHitDao
     abstract fun geofenceEventDao(): GeofenceEventDao
     abstract fun dailyReportDao(): DailyReportDao
+    abstract fun vaultDao(): VaultDao
 }
+

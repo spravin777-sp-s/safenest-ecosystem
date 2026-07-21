@@ -332,4 +332,22 @@ class SupabaseDataSource @Inject constructor(
             Result.failure(e)
         }
     }
+
+    suspend fun upsertVaultPin(childId: String, pinHash: String) {
+        client.postgrest["vault_config"].upsert(mapOf(
+            "child_id" to childId,
+            "pin_hash" to pinHash
+        ))
+    }
+
+    suspend fun getVaultPin(childId: String): String? {
+        return try {
+            val res = client.postgrest["vault_config"].select {
+                filter { eq("child_id", childId) }
+            }.decodeSingleOrNull<Map<String, String>>()
+            res?.get("pin_hash")
+        } catch(e: Exception) {
+            null
+        }
+    }
 }
