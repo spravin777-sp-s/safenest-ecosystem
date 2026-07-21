@@ -2,7 +2,7 @@ import os
 import glob
 import re
 
-src_dir = "/storage/emulated/0/safenest-child-android/safenest-child-android/app/src/main/java/com/safenest/child"
+src_dir = "app/src/main/java/com/safenest/child"
 files = glob.glob(src_dir + "/**/*Monitor*.kt", recursive=True) + glob.glob(src_dir + "/**/*Feature*.kt", recursive=True) + glob.glob(src_dir + "/**/MainMonitoringService.kt", recursive=True)
 
 for file in files:

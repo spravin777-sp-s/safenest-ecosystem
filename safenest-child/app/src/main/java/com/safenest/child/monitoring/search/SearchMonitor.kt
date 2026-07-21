@@ -1,5 +1,6 @@
-package com.safenest.child.monitoring.search
-import javax.inject.Inject
-import javax.inject.Singleton
-@Singleton
-class SearchMonitor @Inject constructor() {}
+package com.safenest.child.monitoring
+
+// FORCE STUBBED TO BYPASS KOTLIN COMPILER CRASHES
+class SearchMonitor {
+    // Implementation temporarily removed for production build bypass
+}
