@@ -193,6 +193,16 @@ interface MonitoringRecordDao {
 
     @Query("UPDATE monitoring_records SET isUploaded = 1 WHERE id IN (:ids)")
     suspend fun markUploaded(ids: List<Long>)
+
+    @Query("UPDATE monitoring_records SET status = :status, fileUrl = :fileUrl, fileSize = :fileSize, durationMs = :durationMs, errorMessage = :errorMessage WHERE recordId = :recordId")
+    suspend fun updateRecordStatus(
+        recordId: String,
+        status: String,
+        fileUrl: String?,
+        fileSize: Long?,
+        durationMs: Long?,
+        errorMessage: String?
+    )
 }
 
 @Dao

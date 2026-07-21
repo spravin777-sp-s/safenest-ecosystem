@@ -236,7 +236,12 @@ class PermissionsWizardActivity : ComponentActivity() {
                 startActivityForResult(intent, permission.requestCode)
             }
             "Background Location" -> {
-                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_BACKGROUND_LOCATION), permission.requestCode)
+                if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                    ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION), permission.requestCode)
+                } else {
+                    ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.ACCESS_FINE_LOCATION), permission.requestCode)
+                    Toast.makeText(this, "Please grant precise location first, then tap grant again for background access.", Toast.LENGTH_LONG).show()
+                }
             }
             else -> {
                 ActivityCompat.requestPermissions(this, arrayOf(permission.permission), permission.requestCode)
@@ -251,14 +256,15 @@ class PermissionsWizardActivity : ComponentActivity() {
     }
 
     private fun isAccessibilityServiceEnabled(): Boolean {
-        val am = getSystemService(ACCESSIBILITY_SERVICE) as AccessibilityManager
-        val enabledServices = am.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_GENERIC)
-        return enabledServices.any { it.resolveInfo.serviceInfo.packageName == packageName }
+        val expectedComponentName = ComponentName(this, SafeNestAccessibilityService::class.java).flattenToString()
+        val enabledServices = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: ""
+        return enabledServices.contains(expectedComponentName)
     }
 
     private fun isNotificationListenerEnabled(): Boolean {
+        val expectedComponentName = ComponentName(this, SafeNestNotificationListener::class.java).flattenToString()
         val flat = Settings.Secure.getString(contentResolver, "enabled_notification_listeners")
-        return flat?.contains(packageName) == true
+        return flat?.contains(expectedComponentName) == true
     }
 
     private fun isDeviceAdminEnabled(): Boolean {
