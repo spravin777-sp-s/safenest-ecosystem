@@ -1,0 +1,1 @@
+{"className":"com.safenest.child.schedule.Hilt_ScheduleBootReceiver","classAnnotations":["dagger.hilt.android.internal.OnReceiveBytecodeInjectionMarker"],"interfaces":[],"superClasses":["android.content.BroadcastReceiver","java.lang.Object"]}
