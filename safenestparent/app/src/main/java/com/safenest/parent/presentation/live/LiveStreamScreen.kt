@@ -79,7 +79,7 @@ fun LiveStreamScreen(
                 AndroidView(
                     factory = { ctx ->
                         SurfaceViewRenderer(ctx).apply {
-                            init(LiveKit.createEglBaseContext(), null)
+                            room?.initVideoRenderer(this)
                             videoTrack?.addRenderer(this)
                         }
                     },
