@@ -470,6 +470,15 @@ fun SafeNestSidebar(
             }
             item {
                 SidebarItem(
+                    label = "Vault PIN",
+                    icon = Icons.Default.Lock,
+                    route = Screen.VaultPin.route,
+                    currentRoute = currentRoute,
+                    onNavigate = onNavigate
+                )
+            }
+            item {
+                SidebarItem(
                     label = "Settings",
                     icon = Icons.Default.Settings,
                     route = Screen.Settings.route,

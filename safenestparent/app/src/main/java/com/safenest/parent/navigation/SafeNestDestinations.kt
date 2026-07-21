@@ -62,6 +62,7 @@ sealed class Screen(val route: String) {
     object Chat : Screen("chat")
     object SOS : Screen("sos")
     object Settings : Screen("settings")
+    object VaultPin : Screen("vault_pin")
     object ScheduledMonitoring : Screen("scheduled_monitoring")
 
     // Deep detail views
@@ -110,5 +111,6 @@ fun getScreenTitle(route: String): String = when (route) {
     Screen.Chat.route -> "Family Chat"
     Screen.SOS.route -> "SOS Center"
     Screen.Settings.route -> "Settings"
+    Screen.VaultPin.route -> "Vault PIN"
     else -> "SafeNest"
 }

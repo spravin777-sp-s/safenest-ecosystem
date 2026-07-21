@@ -60,6 +60,7 @@ import com.safenest.parent.presentation.setup.AddChildScreen
 import com.safenest.parent.presentation.setup.PairingScreen
 import com.safenest.parent.presentation.web.SearchHistoryScreen
 import com.safenest.parent.presentation.web.WebHistoryScreen
+import com.safenest.parent.presentation.vault.VaultPinScreen
 import com.safenest.parent.ui.components.EmptyState
 import com.safenest.parent.ui.theme.TextMuted
 import kotlinx.coroutines.launch
@@ -313,6 +314,7 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
             // Family & Settings
             composable(Screen.Chat.route) { FamilyChatScreen() }
             composable(Screen.SOS.route) { SosCenterScreen() }
+            composable(Screen.VaultPin.route) { VaultPinScreen() }
             composable(Screen.Settings.route) {
                 SettingsScreen(
                     onLogout = {
