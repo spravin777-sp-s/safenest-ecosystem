@@ -107,7 +107,7 @@ fun SafeNestNavGraph(startScreen: String? = null) {
             LoginScreen(
                 onLoginSuccess = {
                     navController.navigate(Screen.Dashboard.route) {
-                        popUpTo(0) { inclusive = true }
+                        popUpTo(navController.graph.id) { inclusive = true }
                     }
                 },
                 onNavigateToSignup = { navController.navigate(Screen.Signup.route) }
@@ -117,7 +117,7 @@ fun SafeNestNavGraph(startScreen: String? = null) {
             SignupScreen(
                 onSignupSuccess = {
                     navController.navigate(Screen.Setup.route) {
-                        popUpTo(0) { inclusive = true }
+                        popUpTo(navController.graph.id) { inclusive = true }
                     }
                 }
             )
@@ -131,7 +131,7 @@ fun SafeNestNavGraph(startScreen: String? = null) {
             PairingScreen(
                 onPairingComplete = {
                     navController.navigate(Screen.Dashboard.route) {
-                        popUpTo(0) { inclusive = true }
+                        popUpTo(navController.graph.id) { inclusive = true }
                     }
                 }
             )
@@ -319,7 +319,7 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
                 SettingsScreen(
                     onLogout = {
                         rootNavController.navigate(Screen.Login.route) {
-                            popUpTo(0) { inclusive = true }
+                            popUpTo(navController.graph.id) { inclusive = true }
                         }
                     }
                 )
