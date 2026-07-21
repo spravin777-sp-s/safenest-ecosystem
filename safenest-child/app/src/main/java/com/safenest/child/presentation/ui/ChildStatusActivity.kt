@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.MaterialTheme
@@ -74,7 +75,7 @@ class ChildStatusActivity : ComponentActivity() {
                                         startActivity(Intent(this@ChildStatusActivity, DataViewerDashboardActivity::class.java))
                                     }) {
                                         androidx.compose.material3.Icon(
-                                            androidx.compose.material.icons.Icons.Default.Storage,
+                                            androidx.compose.material.icons.Icons.Default.List,
                                             contentDescription = "Data Viewer",
                                             tint = PrimaryText
                                         )

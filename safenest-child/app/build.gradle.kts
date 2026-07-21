@@ -88,6 +88,8 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.compose.material.icons)
     implementation(libs.haze)
+    implementation("androidx.navigation:navigation-compose:2.7.7")
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
     debugImplementation(libs.compose.ui.tooling)
 
     implementation("com.cloudinary:cloudinary-android:2.3.1")

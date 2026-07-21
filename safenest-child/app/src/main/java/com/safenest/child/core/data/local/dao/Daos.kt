@@ -295,45 +295,4 @@ interface DailyReportDao {
     @Query("UPDATE daily_reports SET isUploaded = 1 WHERE id IN (:ids)")
     suspend fun markUploaded(ids: List<Long>)
 
-    @Query("SELECT * FROM messages ORDER BY timestamp DESC")
-    fun getAllFlow(): Flow<List<MessageEntity>>
-
-    @Query("SELECT * FROM app_sessions ORDER BY startTime DESC")
-    fun getAllFlow(): Flow<List<SessionEntity>>
-
-    @Query("SELECT * FROM locations ORDER BY timestamp DESC")
-    fun getAllFlow(): Flow<List<LocationEntity>>
-
-    @Query("SELECT * FROM calls ORDER BY startTime DESC")
-    fun getAllFlow(): Flow<List<CallEntity>>
-
-    @Query("SELECT * FROM web_history ORDER BY timestamp DESC")
-    fun getAllFlow(): Flow<List<WebHistoryEntity>>
-
-    @Query("SELECT * FROM searches ORDER BY timestamp DESC")
-    fun getAllFlow(): Flow<List<SearchEntity>>
-
-    @Query("SELECT * FROM device_events ORDER BY timestamp DESC")
-    fun getAllFlow(): Flow<List<DeviceEventEntity>>
-
-    @Query("SELECT * FROM clipboard ORDER BY timestamp DESC")
-    fun getAllFlow(): Flow<List<ClipboardEntity>>
-
-    @Query("SELECT * FROM media_upload_queue ORDER BY id DESC")
-    fun getAllFlow(): Flow<List<MediaUploadQueueEntity>>
-
-    @Query("SELECT * FROM sos_events ORDER BY timestamp DESC")
-    fun getAllFlow(): Flow<List<SosEventEntity>>
-
-    @Query("SELECT * FROM monitoring_records ORDER BY id DESC")
-    fun getAllFlow(): Flow<List<MonitoringRecordEntity>>
-
-    @Query("SELECT * FROM alerts ORDER BY timestamp DESC")
-    fun getAllFlow(): Flow<List<AlertEntity>>
-
-    @Query("SELECT * FROM keyword_hits ORDER BY timestamp DESC")
-    fun getAllFlow(): Flow<List<KeywordHitEntity>>
-
-    @Query("SELECT * FROM geofence_events ORDER BY timestamp DESC")
-    fun getAllFlow(): Flow<List<GeofenceEventEntity>>
 }

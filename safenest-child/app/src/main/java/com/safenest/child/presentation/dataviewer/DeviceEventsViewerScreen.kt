@@ -21,7 +21,7 @@ import androidx.compose.ui.Alignment
 class DeviceEventsViewModel @Inject constructor(
     private val db: SafeNestDatabase
 ) : ViewModel() {
-    val items: StateFlow<List<DeviceEventEntity>> = db.deviceEventDao()
+    val items: StateFlow<List<DeviceEventEntity>> = db.eventDao()
         .getAllFlow()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 }

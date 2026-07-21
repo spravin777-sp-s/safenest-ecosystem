@@ -41,8 +41,8 @@ fun MessagesViewerScreen(viewModel: MessagesViewModel) {
                     colors = CardDefaults.cardColors(containerColor = GlassCard)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text(text = "From: ${msg.senderName ?: msg.senderId}", color = PrimaryText)
-                        Text(text = msg.text.take(80), color = SecondaryText)
+                        Text(text = "From: ${msg.contactName}", color = PrimaryText)
+                        Text(text = msg.messageText.take(80), color = SecondaryText)
                     }
                 }
             }
