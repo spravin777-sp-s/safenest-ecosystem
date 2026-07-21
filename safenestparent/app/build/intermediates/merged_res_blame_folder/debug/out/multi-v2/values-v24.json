@@ -4,7 +4,7 @@
             "outputFile": "com.safenest.parent.app-mergeDebugResources-108:/values-v24/values-v24.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\HP\\.gradle\\caches\\transforms-3\\79b5343aa0a29c29f3aa4e12e356eac8\\transformed\\appcompat-1.6.1\\res\\values-v24\\values-v24.xml",
+                    "source": "/home/runner/.gradle/caches/transforms-3/ac411d6ec7f38041dd1378194dcea17a/transformed/appcompat-1.6.1/res/values-v24/values-v24.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
@@ -14,7 +14,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\HP\\.gradle\\caches\\transforms-3\\01a9d8c579a3a0031c3e9472dcff406e\\transformed\\media-1.6.0\\res\\values-v24\\values-v24.xml",
+                    "source": "/home/runner/.gradle/caches/transforms-3/048e08f29a422b6addd3b409e48977ab/transformed/media-1.6.0/res/values-v24/values-v24.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",

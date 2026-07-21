@@ -7,7 +7,6 @@ import androidx.room.CoroutinesRoom;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
-import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.room.util.StringUtil;
@@ -36,15 +35,13 @@ public final class CallDao_Impl implements CallDao {
 
   private final EntityInsertionAdapter<CallEntity> __insertionAdapterOfCallEntity;
 
-  private final SharedSQLiteStatement __preparedStmtOfDeleteOldUploaded;
-
   public CallDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
     this.__insertionAdapterOfCallEntity = new EntityInsertionAdapter<CallEntity>(__db) {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `calls` (`id`,`childId`,`contactName`,`contactNumber`,`isKnownContact`,`direction`,`durationSeconds`,`platform`,`recordingUrl`,`startTime`,`endTime`,`isUploaded`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR IGNORE INTO `calls` (`id`,`childId`,`contactName`,`contactNumber`,`isKnownContact`,`direction`,`durationSeconds`,`platform`,`recordingUrl`,`startTime`,`endTime`,`isUploaded`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -66,14 +63,6 @@ public final class CallDao_Impl implements CallDao {
         statement.bindLong(12, _tmp_1);
       }
     };
-    this.__preparedStmtOfDeleteOldUploaded = new SharedSQLiteStatement(__db) {
-      @Override
-      @NonNull
-      public String createQuery() {
-        final String _query = "DELETE FROM calls WHERE isUploaded = 1 AND startTime < ?";
-        return _query;
-      }
-    };
   }
 
   @Override
@@ -89,31 +78,6 @@ public final class CallDao_Impl implements CallDao {
           return _result;
         } finally {
           __db.endTransaction();
-        }
-      }
-    }, $completion);
-  }
-
-  @Override
-  public Object deleteOldUploaded(final long cutoff, final Continuation<? super Unit> $completion) {
-    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
-      @Override
-      @NonNull
-      public Unit call() throws Exception {
-        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldUploaded.acquire();
-        int _argIndex = 1;
-        _stmt.bindLong(_argIndex, cutoff);
-        try {
-          __db.beginTransaction();
-          try {
-            _stmt.executeUpdateDelete();
-            __db.setTransactionSuccessful();
-            return Unit.INSTANCE;
-          } finally {
-            __db.endTransaction();
-          }
-        } finally {
-          __preparedStmtOfDeleteOldUploaded.release(_stmt);
         }
       }
     }, $completion);

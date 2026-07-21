@@ -5,9 +5,10 @@ import com.safenest.child.core.data.local.SafeNestDatabase;
 import dagger.MembersInjector;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.InjectedFieldSignature;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @QualifierMetadata
 @DaggerGenerated
@@ -19,7 +20,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class AppInstallReceiver_MembersInjector implements MembersInjector<AppInstallReceiver> {
   private final Provider<AppInstallMonitor> appInstallMonitorProvider;
@@ -39,6 +43,13 @@ public final class AppInstallReceiver_MembersInjector implements MembersInjector
       Provider<AppInstallMonitor> appInstallMonitorProvider, Provider<SafeNestDatabase> dbProvider,
       Provider<DataStoreManager> dataStoreProvider) {
     return new AppInstallReceiver_MembersInjector(appInstallMonitorProvider, dbProvider, dataStoreProvider);
+  }
+
+  public static MembersInjector<AppInstallReceiver> create(
+      javax.inject.Provider<AppInstallMonitor> appInstallMonitorProvider,
+      javax.inject.Provider<SafeNestDatabase> dbProvider,
+      javax.inject.Provider<DataStoreManager> dataStoreProvider) {
+    return new AppInstallReceiver_MembersInjector(Providers.asDaggerProvider(appInstallMonitorProvider), Providers.asDaggerProvider(dbProvider), Providers.asDaggerProvider(dataStoreProvider));
   }
 
   @Override

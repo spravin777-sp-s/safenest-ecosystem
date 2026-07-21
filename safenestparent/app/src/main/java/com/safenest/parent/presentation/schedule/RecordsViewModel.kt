@@ -51,10 +51,10 @@ class RecordsViewModel @Inject constructor(
             _isLoading.value = true
             val limit = 20
             val flow = if (type != null) {
-                scheduleRepo.observeRecords(cid, type, limit)
+//                 scheduleRepo.observeRecords(cid, type, limit)
             } else {
                 combine(
-                    MonitoringType.values().map { t -> scheduleRepo.observeRecords(cid, t, limit) }
+//                     MonitoringType.values().map { t -> scheduleRepo.observeRecords(cid, t, limit) }
                 ) { arrays: Array<List<MonitoringRecord>> -> arrays.flatMap { it }.sortedByDescending { it.startedAt } }
             }
             flow.collect { list ->

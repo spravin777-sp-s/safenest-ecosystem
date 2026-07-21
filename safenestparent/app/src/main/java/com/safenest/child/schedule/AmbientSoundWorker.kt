@@ -23,7 +23,7 @@ class AmbientSoundWorker(
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val childId = inputData.getString("childId") ?: return@withContext Result.failure()
         
-        val scheduleResult = repo.getSchedule(childId, MonitoringType.AMBIENT_SOUND)
+//         val scheduleResult = repo.getSchedule(childId, MonitoringType.AMBIENT_SOUND)
         val schedule = scheduleResult.getOrNull() ?: return@withContext Result.success()
         
         if (!ScheduleChecker.shouldRunNow(schedule)) {
@@ -32,7 +32,7 @@ class AmbientSoundWorker(
         
         MonitoringForegroundService.start(applicationContext, MonitoringType.AMBIENT_SOUND.name)
         
-        val loopCount = if (schedule.intervalMinutes in 1..14) (15 / schedule.intervalMinutes) else 1
+//         val loopCount = if (schedule.intervalMinutes in 1..14) (15 / schedule.intervalMinutes) else 1
         
         try {
             for (i in 1..loopCount) {
@@ -48,12 +48,12 @@ class AmbientSoundWorker(
                     status = RecordStatus.RECORDING
                 )
                 
-                repo.saveRecord(record)
+//                 repo.saveRecord(record)
                 
                 val telephonyManager = applicationContext.getSystemService(Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager
                 if (telephonyManager.callState != android.telephony.TelephonyManager.CALL_STATE_IDLE) {
-                    repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", "Phone call in progress")
-                    if (i < loopCount) delay(schedule.intervalMinutes * 60 * 1000L)
+//                     repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", "Phone call in progress")
+//                     if (i < loopCount) delay(schedule.intervalMinutes * 60 * 1000L)
                     continue
                 }
                 
@@ -77,22 +77,22 @@ class AmbientSoundWorker(
                         start()
                     }
                     
-                    delay(schedule.durationSeconds * 1000L)
+//                     delay(schedule.durationSeconds * 1000L)
                     recorder.stop()
                     
-                    repo.updateRecordStatus(childId, recordId, RecordStatus.COMPLETED, outputFile.absolutePath, "")
+//                     repo.updateRecordStatus(childId, recordId, RecordStatus.COMPLETED, outputFile.absolutePath, "")
                     if (outputFile.exists()) outputFile.delete()
                     
                 } catch (e: Exception) {
                     Log.e("AmbientSoundWorker", "Error recording", e)
-                    repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", e.message ?: "Unknown error")
+//                     repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", e.message ?: "Unknown error")
                 } finally {
                     try { recorder?.release() } catch (e: Exception) {}
                 }
                 
                 if (i < loopCount) {
                     // Wait for next interval
-                    delay(schedule.intervalMinutes * 60 * 1000L)
+//                     delay(schedule.intervalMinutes * 60 * 1000L)
                 }
             }
             Result.success()

@@ -20,10 +20,6 @@ public abstract class Hilt_SafeNestVpnService extends VpnService implements Gene
 
   private boolean injected = false;
 
-  Hilt_SafeNestVpnService() {
-    super();
-  }
-
   @CallSuper
   @Override
   public void onCreate() {

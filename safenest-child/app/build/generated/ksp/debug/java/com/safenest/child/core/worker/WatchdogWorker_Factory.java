@@ -4,10 +4,11 @@ import android.content.Context;
 import androidx.work.WorkerParameters;
 import com.safenest.child.core.data.DataStoreManager;
 import dagger.internal.DaggerGenerated;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata
@@ -20,7 +21,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class WatchdogWorker_Factory {
   private final Provider<DataStoreManager> dataStoreProvider;
@@ -31,6 +35,11 @@ public final class WatchdogWorker_Factory {
 
   public WatchdogWorker get(Context context, WorkerParameters params) {
     return newInstance(context, params, dataStoreProvider.get());
+  }
+
+  public static WatchdogWorker_Factory create(
+      javax.inject.Provider<DataStoreManager> dataStoreProvider) {
+    return new WatchdogWorker_Factory(Providers.asDaggerProvider(dataStoreProvider));
   }
 
   public static WatchdogWorker_Factory create(Provider<DataStoreManager> dataStoreProvider) {

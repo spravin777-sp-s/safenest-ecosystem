@@ -16,7 +16,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class WatchdogWorker_AssistedFactory_Impl implements WatchdogWorker_AssistedFactory {
   private final WatchdogWorker_Factory delegateFactory;

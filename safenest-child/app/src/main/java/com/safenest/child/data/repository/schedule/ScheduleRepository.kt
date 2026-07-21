@@ -12,10 +12,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class ScheduleRepository @Inject constructor(
-    private val db: FirebaseFirestore,
-    private val auth: FirebaseAuth
-) {
+class ScheduleRepository @Inject constructor() {
     private fun scheduleRef(childId: String, type: MonitoringType) =
         db.collection("children").document(childId).collection("schedules").document(type.firestoreKey)
 

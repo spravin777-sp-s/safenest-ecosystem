@@ -1,13 +1,10 @@
 package com.safenest.child.data.repository.schedule;
 
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata("javax.inject.Singleton")
 @QualifierMetadata
@@ -20,30 +17,26 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class ScheduleRepository_Factory implements Factory<ScheduleRepository> {
-  private final Provider<FirebaseFirestore> dbProvider;
-
-  private final Provider<FirebaseAuth> authProvider;
-
-  public ScheduleRepository_Factory(Provider<FirebaseFirestore> dbProvider,
-      Provider<FirebaseAuth> authProvider) {
-    this.dbProvider = dbProvider;
-    this.authProvider = authProvider;
-  }
-
   @Override
   public ScheduleRepository get() {
-    return newInstance(dbProvider.get(), authProvider.get());
+    return newInstance();
   }
 
-  public static ScheduleRepository_Factory create(Provider<FirebaseFirestore> dbProvider,
-      Provider<FirebaseAuth> authProvider) {
-    return new ScheduleRepository_Factory(dbProvider, authProvider);
+  public static ScheduleRepository_Factory create() {
+    return InstanceHolder.INSTANCE;
   }
 
-  public static ScheduleRepository newInstance(FirebaseFirestore db, FirebaseAuth auth) {
-    return new ScheduleRepository(db, auth);
+  public static ScheduleRepository newInstance() {
+    return new ScheduleRepository();
+  }
+
+  private static final class InstanceHolder {
+    static final ScheduleRepository_Factory INSTANCE = new ScheduleRepository_Factory();
   }
 }

@@ -38,8 +38,8 @@ class ScheduleOverviewViewModel @Inject constructor(
     private fun loadAllSchedules() {
         viewModelScope.launch {
             _isLoading.value = true
-            scheduleRepo.observeSchedules(childId).collect { list ->
-                _schedules.value = list.associateBy { it.type }
+//             scheduleRepo.observeSchedules(childId).collect { list ->
+//                 _schedules.value = list.associateBy { it.type }
                 _isLoading.value = false
             }
         }
@@ -49,7 +49,7 @@ class ScheduleOverviewViewModel @Inject constructor(
         val current = _schedules.value[type] ?: MonitoringSchedule(childId = childId, type = type)
         val updated = current.copy(enabled = enabled)
         viewModelScope.launch {
-            scheduleRepo.saveSchedule(childId, updated)
+//             scheduleRepo.saveSchedule(childId, updated)
         }
     }
-}
+// }

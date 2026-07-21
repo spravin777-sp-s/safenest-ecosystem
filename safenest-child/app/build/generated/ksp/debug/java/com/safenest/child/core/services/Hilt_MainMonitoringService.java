@@ -20,10 +20,6 @@ public abstract class Hilt_MainMonitoringService extends LifecycleService implem
 
   private boolean injected = false;
 
-  Hilt_MainMonitoringService() {
-    super();
-  }
-
   @CallSuper
   @Override
   public void onCreate() {

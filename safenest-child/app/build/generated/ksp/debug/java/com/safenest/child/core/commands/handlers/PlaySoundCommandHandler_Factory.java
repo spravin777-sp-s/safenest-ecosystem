@@ -1,13 +1,14 @@
 package com.safenest.child.core.commands.handlers;
 
 import android.content.Context;
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata("dagger.hilt.android.qualifiers.ApplicationContext")
@@ -20,31 +21,40 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class PlaySoundCommandHandler_Factory implements Factory<PlaySoundCommandHandler> {
   private final Provider<Context> contextProvider;
 
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
   public PlaySoundCommandHandler_Factory(Provider<Context> contextProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
+      Provider<SupabaseRepository> supabaseRepoProvider) {
     this.contextProvider = contextProvider;
-    this.firebaseRepoProvider = firebaseRepoProvider;
+    this.supabaseRepoProvider = supabaseRepoProvider;
   }
 
   @Override
   public PlaySoundCommandHandler get() {
-    return newInstance(contextProvider.get(), firebaseRepoProvider.get());
+    return newInstance(contextProvider.get(), supabaseRepoProvider.get());
+  }
+
+  public static PlaySoundCommandHandler_Factory create(
+      javax.inject.Provider<Context> contextProvider,
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new PlaySoundCommandHandler_Factory(Providers.asDaggerProvider(contextProvider), Providers.asDaggerProvider(supabaseRepoProvider));
   }
 
   public static PlaySoundCommandHandler_Factory create(Provider<Context> contextProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
-    return new PlaySoundCommandHandler_Factory(contextProvider, firebaseRepoProvider);
+      Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new PlaySoundCommandHandler_Factory(contextProvider, supabaseRepoProvider);
   }
 
   public static PlaySoundCommandHandler newInstance(Context context,
-      FirebaseRepository firebaseRepo) {
-    return new PlaySoundCommandHandler(context, firebaseRepo);
+      SupabaseRepository supabaseRepo) {
+    return new PlaySoundCommandHandler(context, supabaseRepo);
   }
 }

@@ -3,10 +3,11 @@ package com.safenest.child.core.capture;
 import android.content.Context;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata("javax.inject.Singleton")
 @QualifierMetadata("dagger.hilt.android.qualifiers.ApplicationContext")
@@ -19,7 +20,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class ScreenCaptureManager_Factory implements Factory<ScreenCaptureManager> {
   private final Provider<Context> contextProvider;
@@ -31,6 +35,11 @@ public final class ScreenCaptureManager_Factory implements Factory<ScreenCapture
   @Override
   public ScreenCaptureManager get() {
     return newInstance(contextProvider.get());
+  }
+
+  public static ScreenCaptureManager_Factory create(
+      javax.inject.Provider<Context> contextProvider) {
+    return new ScreenCaptureManager_Factory(Providers.asDaggerProvider(contextProvider));
   }
 
   public static ScreenCaptureManager_Factory create(Provider<Context> contextProvider) {

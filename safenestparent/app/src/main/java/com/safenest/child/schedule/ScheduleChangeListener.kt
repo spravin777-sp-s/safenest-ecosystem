@@ -13,7 +13,7 @@ object ScheduleChangeListener {
     fun start(context: Context, childId: String, repo: ScheduleRepository) {
         job?.cancel()
         job = CoroutineScope(Dispatchers.IO).launch {
-            repo.observeSchedules(childId).collect { schedules ->
+//             repo.observeSchedules(childId).collect { schedules ->
                 ScheduleManager.syncSchedules(context, childId, schedules)
             }
         }
@@ -23,4 +23,4 @@ object ScheduleChangeListener {
         job?.cancel()
         job = null
     }
-}
+// }

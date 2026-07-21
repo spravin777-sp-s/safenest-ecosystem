@@ -1,12 +1,13 @@
 package com.safenest.child.monitoring.device;
 
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import dagger.MembersInjector;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.InjectedFieldSignature;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @QualifierMetadata
 @DaggerGenerated
@@ -18,27 +19,35 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class BatteryReceiver_MembersInjector implements MembersInjector<BatteryReceiver> {
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
-  public BatteryReceiver_MembersInjector(Provider<FirebaseRepository> firebaseRepoProvider) {
-    this.firebaseRepoProvider = firebaseRepoProvider;
+  public BatteryReceiver_MembersInjector(Provider<SupabaseRepository> supabaseRepoProvider) {
+    this.supabaseRepoProvider = supabaseRepoProvider;
   }
 
   public static MembersInjector<BatteryReceiver> create(
-      Provider<FirebaseRepository> firebaseRepoProvider) {
-    return new BatteryReceiver_MembersInjector(firebaseRepoProvider);
+      Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new BatteryReceiver_MembersInjector(supabaseRepoProvider);
+  }
+
+  public static MembersInjector<BatteryReceiver> create(
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new BatteryReceiver_MembersInjector(Providers.asDaggerProvider(supabaseRepoProvider));
   }
 
   @Override
   public void injectMembers(BatteryReceiver instance) {
-    injectFirebaseRepo(instance, firebaseRepoProvider.get());
+    injectSupabaseRepo(instance, supabaseRepoProvider.get());
   }
 
-  @InjectedFieldSignature("com.safenest.child.monitoring.device.BatteryReceiver.firebaseRepo")
-  public static void injectFirebaseRepo(BatteryReceiver instance, FirebaseRepository firebaseRepo) {
-    instance.firebaseRepo = firebaseRepo;
+  @InjectedFieldSignature("com.safenest.child.monitoring.device.BatteryReceiver.supabaseRepo")
+  public static void injectSupabaseRepo(BatteryReceiver instance, SupabaseRepository supabaseRepo) {
+    instance.supabaseRepo = supabaseRepo;
   }
 }

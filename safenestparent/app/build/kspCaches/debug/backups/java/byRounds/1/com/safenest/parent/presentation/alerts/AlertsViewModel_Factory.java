@@ -1,7 +1,7 @@
 package com.safenest.parent.presentation.alerts;
 
 import com.safenest.parent.data.local.ParentDataStore;
-import com.safenest.parent.data.remote.FirestoreDataSource;
+import com.safenest.parent.data.remote.SupabaseDataSource;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
@@ -27,11 +27,11 @@ import javax.annotation.processing.Generated;
     "nullness:initialization.field.uninitialized"
 })
 public final class AlertsViewModel_Factory implements Factory<AlertsViewModel> {
-  private final Provider<FirestoreDataSource> firestoreDataSourceProvider;
+  private final Provider<SupabaseDataSource> firestoreDataSourceProvider;
 
   private final Provider<ParentDataStore> dataStoreProvider;
 
-  public AlertsViewModel_Factory(Provider<FirestoreDataSource> firestoreDataSourceProvider,
+  public AlertsViewModel_Factory(Provider<SupabaseDataSource> firestoreDataSourceProvider,
       Provider<ParentDataStore> dataStoreProvider) {
     this.firestoreDataSourceProvider = firestoreDataSourceProvider;
     this.dataStoreProvider = dataStoreProvider;
@@ -43,18 +43,18 @@ public final class AlertsViewModel_Factory implements Factory<AlertsViewModel> {
   }
 
   public static AlertsViewModel_Factory create(
-      javax.inject.Provider<FirestoreDataSource> firestoreDataSourceProvider,
+      javax.inject.Provider<SupabaseDataSource> firestoreDataSourceProvider,
       javax.inject.Provider<ParentDataStore> dataStoreProvider) {
     return new AlertsViewModel_Factory(Providers.asDaggerProvider(firestoreDataSourceProvider), Providers.asDaggerProvider(dataStoreProvider));
   }
 
   public static AlertsViewModel_Factory create(
-      Provider<FirestoreDataSource> firestoreDataSourceProvider,
+      Provider<SupabaseDataSource> firestoreDataSourceProvider,
       Provider<ParentDataStore> dataStoreProvider) {
     return new AlertsViewModel_Factory(firestoreDataSourceProvider, dataStoreProvider);
   }
 
-  public static AlertsViewModel newInstance(FirestoreDataSource firestoreDataSource,
+  public static AlertsViewModel newInstance(SupabaseDataSource firestoreDataSource,
       ParentDataStore dataStore) {
     return new AlertsViewModel(firestoreDataSource, dataStore);
   }

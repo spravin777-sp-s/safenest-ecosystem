@@ -5,10 +5,11 @@ import com.safenest.child.core.data.local.dao.LocationDao;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata
@@ -21,7 +22,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class AppModule_ProvideLocationDaoFactory implements Factory<LocationDao> {
   private final Provider<SafeNestDatabase> dbProvider;
@@ -33,6 +37,11 @@ public final class AppModule_ProvideLocationDaoFactory implements Factory<Locati
   @Override
   public LocationDao get() {
     return provideLocationDao(dbProvider.get());
+  }
+
+  public static AppModule_ProvideLocationDaoFactory create(
+      javax.inject.Provider<SafeNestDatabase> dbProvider) {
+    return new AppModule_ProvideLocationDaoFactory(Providers.asDaggerProvider(dbProvider));
   }
 
   public static AppModule_ProvideLocationDaoFactory create(Provider<SafeNestDatabase> dbProvider) {

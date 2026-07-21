@@ -2,14 +2,15 @@ package com.safenest.child.core.commands.handlers;
 
 import android.content.Context;
 import com.safenest.child.core.capture.ScreenCaptureManager;
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import com.safenest.child.data.remote.CloudinaryManager;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata("dagger.hilt.android.qualifiers.ApplicationContext")
@@ -22,7 +23,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class ScreenshotCommandHandler_Factory implements Factory<ScreenshotCommandHandler> {
   private final Provider<Context> contextProvider;
@@ -31,33 +35,41 @@ public final class ScreenshotCommandHandler_Factory implements Factory<Screensho
 
   private final Provider<CloudinaryManager> cloudinaryManagerProvider;
 
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
   public ScreenshotCommandHandler_Factory(Provider<Context> contextProvider,
       Provider<ScreenCaptureManager> screenCaptureManagerProvider,
       Provider<CloudinaryManager> cloudinaryManagerProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
+      Provider<SupabaseRepository> supabaseRepoProvider) {
     this.contextProvider = contextProvider;
     this.screenCaptureManagerProvider = screenCaptureManagerProvider;
     this.cloudinaryManagerProvider = cloudinaryManagerProvider;
-    this.firebaseRepoProvider = firebaseRepoProvider;
+    this.supabaseRepoProvider = supabaseRepoProvider;
   }
 
   @Override
   public ScreenshotCommandHandler get() {
-    return newInstance(contextProvider.get(), screenCaptureManagerProvider.get(), cloudinaryManagerProvider.get(), firebaseRepoProvider.get());
+    return newInstance(contextProvider.get(), screenCaptureManagerProvider.get(), cloudinaryManagerProvider.get(), supabaseRepoProvider.get());
+  }
+
+  public static ScreenshotCommandHandler_Factory create(
+      javax.inject.Provider<Context> contextProvider,
+      javax.inject.Provider<ScreenCaptureManager> screenCaptureManagerProvider,
+      javax.inject.Provider<CloudinaryManager> cloudinaryManagerProvider,
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new ScreenshotCommandHandler_Factory(Providers.asDaggerProvider(contextProvider), Providers.asDaggerProvider(screenCaptureManagerProvider), Providers.asDaggerProvider(cloudinaryManagerProvider), Providers.asDaggerProvider(supabaseRepoProvider));
   }
 
   public static ScreenshotCommandHandler_Factory create(Provider<Context> contextProvider,
       Provider<ScreenCaptureManager> screenCaptureManagerProvider,
       Provider<CloudinaryManager> cloudinaryManagerProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
-    return new ScreenshotCommandHandler_Factory(contextProvider, screenCaptureManagerProvider, cloudinaryManagerProvider, firebaseRepoProvider);
+      Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new ScreenshotCommandHandler_Factory(contextProvider, screenCaptureManagerProvider, cloudinaryManagerProvider, supabaseRepoProvider);
   }
 
   public static ScreenshotCommandHandler newInstance(Context context,
       ScreenCaptureManager screenCaptureManager, CloudinaryManager cloudinaryManager,
-      FirebaseRepository firebaseRepo) {
-    return new ScreenshotCommandHandler(context, screenCaptureManager, cloudinaryManager, firebaseRepo);
+      SupabaseRepository supabaseRepo) {
+    return new ScreenshotCommandHandler(context, screenCaptureManager, cloudinaryManager, supabaseRepo);
   }
 }

@@ -1109,7 +1109,7 @@
     <dimen name="notification_main_column_padding_top">10dp</dimen>
     <dimen name="notification_media_narrow_margin">@dimen/notification_content_margin_start</dimen>
     <dimen name="notification_right_icon_size">16dp</dimen>
-    <dimen name="notification_right_side_padding_top">2dp</dimen>
+    <dimen name="notification_right_side_padding_top">4dp</dimen>
     <dimen name="notification_small_icon_background_padding">3dp</dimen>
     <dimen name="notification_small_icon_size_as_large">24dp</dimen>
     <dimen name="notification_subtext_size">13sp</dimen>
@@ -1480,7 +1480,7 @@
     <string name="default_error_message">"Invalid input"</string>
     <string name="default_error_msg">Unknown error</string>
     <string name="default_popup_window_title" ns1:ignore="ExtraTranslation">"Pop-Up Window"</string>
-    <string name="default_web_client_id" translatable="false">109054228120-j40tc44flrvf70d4e2779gge6pj47n8q.apps.googleusercontent.com</string>
+    <string name="default_web_client_id" translatable="false">1081960134787-48f630j5qm847as93emqmc0r2vd17vof.apps.googleusercontent.com</string>
     <string name="dest_title">destination title</string>
     <string name="dropdown_menu">"Dropdown menu"</string>
     <string name="error_icon_content_description">Error</string>
@@ -1557,7 +1557,7 @@
     <string name="fingerprint_not_recognized">Not recognized</string>
     <string name="fingerprint_or_screen_lock_prompt_message">Use your fingerprint or screen lock to continue</string>
     <string name="fingerprint_prompt_message">Use your fingerprint to continue</string>
-    <string name="firebase_database_url" translatable="false">https://familyguardian-44881-default-rtdb.asia-southeast1.firebasedatabase.app</string>
+    <string name="firebase_database_url" translatable="false">https://safenest-ecosystem-new-default-rtdb.asia-southeast1.firebasedatabase.app</string>
     <string name="first_fix_message">Got the first fix</string>
     <string name="format_distance_feet">%s ft</string>
     <string name="format_distance_kilometers">%s km</string>
@@ -1570,14 +1570,14 @@
     <string name="format_distance_only_mile">mi</string>
     <string name="format_distance_only_nautical_mile">nm</string>
     <string name="format_distance_value_unit">%1$s %2$s</string>
-    <string name="gcm_defaultSenderId" translatable="false">109054228120</string>
+    <string name="gcm_defaultSenderId" translatable="false">1081960134787</string>
     <string name="generic_error_no_device_credential">No PIN, pattern, or password set.</string>
     <string name="generic_error_no_keyguard">This device does not support PIN, pattern, or password.</string>
     <string name="generic_error_user_canceled">Authentication canceled by user.</string>
-    <string name="google_api_key" translatable="false">AIzaSyDKsGNdhCYFFRX2JDZOIMKJ1xfd9I2Xqe4</string>
-    <string name="google_app_id" translatable="false">1:109054228120:android:6803a4a0798495315e02ed</string>
-    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyDKsGNdhCYFFRX2JDZOIMKJ1xfd9I2Xqe4</string>
-    <string name="google_storage_bucket" translatable="false">familyguardian-44881.firebasestorage.app</string>
+    <string name="google_api_key" translatable="false">AIzaSyA-lrpDGcWyzAy6FSzWCPAkAqmFafFBWXM</string>
+    <string name="google_app_id" translatable="false">1:1081960134787:android:72b3da30439f9b21c483b6</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyA-lrpDGcWyzAy6FSzWCPAkAqmFafFBWXM</string>
+    <string name="google_storage_bucket" translatable="false">safenest-ecosystem-new.firebasestorage.app</string>
     <string name="hide_bottom_view_on_scroll_behavior" translatable="false">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
     <string name="hills">Hills</string>
     <string description="Content description for an icon that appears in the title area of a dialog" name="icon_content_description">Dialog Icon</string>
@@ -1717,7 +1717,7 @@
     <string name="path_password_eye_mask_strike_through" translatable="false">M2,4.27 L19.73,22 L22.27,19.46 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
     <string name="path_password_eye_mask_visible" translatable="false">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
     <string name="path_password_strike_through" translatable="false">M3.27,4.27 L19.74,20.74</string>
-    <string name="project_id" translatable="false">familyguardian-44881</string>
+    <string name="project_id" translatable="false">safenest-ecosystem-new</string>
     <string name="public_transport">Public transport</string>
     <string name="range_end">"Range end"</string>
     <string name="range_start">"Range start"</string>

@@ -7,7 +7,6 @@ import androidx.room.CoroutinesRoom;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
-import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.room.util.StringUtil;
@@ -36,15 +35,13 @@ public final class ClipboardDao_Impl implements ClipboardDao {
 
   private final EntityInsertionAdapter<ClipboardEntity> __insertionAdapterOfClipboardEntity;
 
-  private final SharedSQLiteStatement __preparedStmtOfDeleteOldUploaded;
-
   public ClipboardDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
     this.__insertionAdapterOfClipboardEntity = new EntityInsertionAdapter<ClipboardEntity>(__db) {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `clipboard` (`id`,`childId`,`content`,`sourceApp`,`isFlagged`,`timestamp`,`isUploaded`) VALUES (nullif(?, 0),?,?,?,?,?,?)";
+        return "INSERT OR IGNORE INTO `clipboard` (`id`,`childId`,`content`,`sourceApp`,`isFlagged`,`timestamp`,`isUploaded`) VALUES (nullif(?, 0),?,?,?,?,?,?)";
       }
 
       @Override
@@ -59,14 +56,6 @@ public final class ClipboardDao_Impl implements ClipboardDao {
         statement.bindLong(6, entity.getTimestamp());
         final int _tmp_1 = entity.isUploaded() ? 1 : 0;
         statement.bindLong(7, _tmp_1);
-      }
-    };
-    this.__preparedStmtOfDeleteOldUploaded = new SharedSQLiteStatement(__db) {
-      @Override
-      @NonNull
-      public String createQuery() {
-        final String _query = "DELETE FROM clipboard WHERE isUploaded = 1 AND timestamp < ?";
-        return _query;
       }
     };
   }
@@ -84,31 +73,6 @@ public final class ClipboardDao_Impl implements ClipboardDao {
           return _result;
         } finally {
           __db.endTransaction();
-        }
-      }
-    }, $completion);
-  }
-
-  @Override
-  public Object deleteOldUploaded(final long cutoff, final Continuation<? super Unit> $completion) {
-    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
-      @Override
-      @NonNull
-      public Unit call() throws Exception {
-        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldUploaded.acquire();
-        int _argIndex = 1;
-        _stmt.bindLong(_argIndex, cutoff);
-        try {
-          __db.beginTransaction();
-          try {
-            _stmt.executeUpdateDelete();
-            __db.setTransactionSuccessful();
-            return Unit.INSTANCE;
-          } finally {
-            __db.endTransaction();
-          }
-        } finally {
-          __preparedStmtOfDeleteOldUploaded.release(_stmt);
         }
       }
     }, $completion);

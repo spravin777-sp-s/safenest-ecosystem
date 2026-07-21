@@ -32,37 +32,37 @@ abstract class CommandModule {
     @StringKey("ambientRecord")
     abstract fun bindAmbientRecordCommand(handler: AmbientRecordCommandHandler): CommandHandler
 
-    @Binds
-    @IntoMap
-    @StringKey("lockDevice")
+//     @Binds
+//     @IntoMap
+//     @StringKey("lockDevice")
 //     abstract fun bindLockDeviceCommand(handler: LockDeviceCommand): CommandHandler: CommandHandler: CommandHandler
 
-    @Binds
-    @IntoMap
-    @StringKey("setAppBlock")
+//     @Binds
+//     @IntoMap
+//     @StringKey("setAppBlock")
 //     abstract fun bindSetAppBlockCommand(handler: SetAppBlockCommandHandler): CommandHandler
 
-    @Binds
-    @IntoMap
-    @StringKey("blockInternet")
+//     @Binds
+//     @IntoMap
+//     @StringKey("blockInternet")
 //     abstract fun bindBlockInternetCommand(handler: BlockInternetCommandHandler): CommandHandler
 
-    @Binds
-    @IntoMap
-    @StringKey("sendAlert")
+//     @Binds
+//     @IntoMap
+//     @StringKey("sendAlert")
 //     abstract fun bindSendAlertCommand(handler: SendAlertCommandHandler): CommandHandler
 
-    @Binds
-    @IntoMap
-    @StringKey("updateRules")
+//     @Binds
+//     @IntoMap
+//     @StringKey("updateRules")
 //     abstract fun bindUpdateRulesCommand(handler: UpdateRulesCommandHandler): CommandHandler
 
-    @Binds
-    @IntoMap
-    @StringKey("forceSync")
+//     @Binds
+//     @IntoMap
+//     @StringKey("forceSync")
 //     abstract fun bindForceSyncCommand(handler: ForceSyncCommandHandler): CommandHandler
 
-    @Binds
+//     @Binds
 //     @IntoMap
 //     @StringKey("playSound")
 //     abstract fun bindPlaySoundCommand(handler: PlaySoundCommandHandler): CommandHandler

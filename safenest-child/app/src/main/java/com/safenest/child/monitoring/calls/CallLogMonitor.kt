@@ -156,46 +156,46 @@ class CallLogMonitor @Inject constructor(
                                 sourceData = mapOf(
 //                                     "number" to number,
                                     "callCount" to callCount,
-                                    "totalDuration" to totalDuration
-                                )
-                            )
-                        } else {
-                            supabaseRepo.createAlert(
-                                type = "unknown_caller",
-                                severity = "info",
-                                title = "Unknown Caller",
-                                description = "Incoming call from unknown number: $number",
-                                sourceApp = "phone",
-                                sourceData = mapOf(
+//                                     "totalDuration" to totalDuration
+//                                 )
+//                             )
+//                         } else {
+//                             supabaseRepo.createAlert(
+//                                 type = "unknown_caller",
+//                                 severity = "info",
+//                                 title = "Unknown Caller",
+//                                 description = "Incoming call from unknown number: $number",
+//                                 sourceApp = "phone",
+//                                 sourceData = mapOf(
 //                                     "number" to number,
-                                    "callCount" to callCount,
-                                    "totalDuration" to totalDuration
-                                )
-                            )
-                        }
-                    } catch (e: Exception) {
-                        Log.e(TAG, "Failed to create Supabase alert", e)
-                    }
-                }
-
-                // Upsert caller to Firebase contacts list
-                try {
-                    // supabaseRepo.upsertContact(name, number, isKnownContact, "phone")
-//                 } catch (e: Exception) {
-                    Log.w(TAG, "Failed to upsert caller contact", e)
+//                                     "callCount" to callCount,
+//                                     "totalDuration" to totalDuration
+//                                 )
+//                             )
+//                         }
+//                     } catch (e: Exception) {
+//                         Log.e(TAG, "Failed to create Supabase alert", e)
+//                     }
 //                 }
 
-                Log.d(TAG, "Call saved: $direction with $name")
-            } catch (e: Exception) {
-                Log.e(TAG, "Error saving call", e)            }
+                // Upsert caller to Firebase contacts list
+//                 try {
+                    // supabaseRepo.upsertContact(name, number, isKnownContact, "phone")
+//                 } catch (e: Exception) {
+//                     Log.w(TAG, "Failed to upsert caller contact", e)
+//                 }
+
+//                 Log.d(TAG, "Call saved: $direction with $name")
+//             } catch (e: Exception) {
+//                 Log.e(TAG, "Error saving call", e)            }
 //         }
 //     }
 
-    private fun getLastCallId(): Long {
-        var maxId = 0L
-        val cursor = context.contentResolver.query(
-            CallLog.Calls.CONTENT_URI,
-            arrayOf(CallLog.Calls._ID),
+//     private fun getLastCallId(): Long {
+//         var maxId = 0L
+//         val cursor = context.contentResolver.query(
+//             CallLog.Calls.CONTENT_URI,
+//             arrayOf(CallLog.Calls._ID),
 //             null,
 //             null,
 //             "${CallLog.Calls._ID} DESC"

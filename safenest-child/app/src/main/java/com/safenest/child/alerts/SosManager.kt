@@ -9,10 +9,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class SosManager @Inject constructor(
-    
-    private val locationMonitor: LocationMonitor
-) {
+class SosManager @Inject constructor() {
     /**
      * Triggers an emergency SOS alert.
      * Grabs the last known location and immediately writes a high-priority document to Firestore.

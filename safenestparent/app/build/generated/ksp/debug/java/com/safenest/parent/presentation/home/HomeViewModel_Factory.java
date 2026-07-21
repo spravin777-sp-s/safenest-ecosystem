@@ -1,9 +1,9 @@
 package com.safenest.parent.presentation.home;
 
 import com.safenest.parent.data.local.ParentDataStore;
-import com.safenest.parent.data.remote.FirestoreDataSource;
 import com.safenest.parent.data.remote.LogRepository;
 import com.safenest.parent.data.remote.NominatimGeocoder;
+import com.safenest.parent.data.remote.SupabaseDataSource;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
@@ -29,7 +29,7 @@ import javax.annotation.processing.Generated;
     "nullness:initialization.field.uninitialized"
 })
 public final class HomeViewModel_Factory implements Factory<HomeViewModel> {
-  private final Provider<FirestoreDataSource> firestoreDataSourceProvider;
+  private final Provider<SupabaseDataSource> firestoreDataSourceProvider;
 
   private final Provider<LogRepository> logRepositoryProvider;
 
@@ -37,7 +37,7 @@ public final class HomeViewModel_Factory implements Factory<HomeViewModel> {
 
   private final Provider<NominatimGeocoder> geocoderProvider;
 
-  public HomeViewModel_Factory(Provider<FirestoreDataSource> firestoreDataSourceProvider,
+  public HomeViewModel_Factory(Provider<SupabaseDataSource> firestoreDataSourceProvider,
       Provider<LogRepository> logRepositoryProvider, Provider<ParentDataStore> dataStoreProvider,
       Provider<NominatimGeocoder> geocoderProvider) {
     this.firestoreDataSourceProvider = firestoreDataSourceProvider;
@@ -52,7 +52,7 @@ public final class HomeViewModel_Factory implements Factory<HomeViewModel> {
   }
 
   public static HomeViewModel_Factory create(
-      javax.inject.Provider<FirestoreDataSource> firestoreDataSourceProvider,
+      javax.inject.Provider<SupabaseDataSource> firestoreDataSourceProvider,
       javax.inject.Provider<LogRepository> logRepositoryProvider,
       javax.inject.Provider<ParentDataStore> dataStoreProvider,
       javax.inject.Provider<NominatimGeocoder> geocoderProvider) {
@@ -60,13 +60,13 @@ public final class HomeViewModel_Factory implements Factory<HomeViewModel> {
   }
 
   public static HomeViewModel_Factory create(
-      Provider<FirestoreDataSource> firestoreDataSourceProvider,
+      Provider<SupabaseDataSource> firestoreDataSourceProvider,
       Provider<LogRepository> logRepositoryProvider, Provider<ParentDataStore> dataStoreProvider,
       Provider<NominatimGeocoder> geocoderProvider) {
     return new HomeViewModel_Factory(firestoreDataSourceProvider, logRepositoryProvider, dataStoreProvider, geocoderProvider);
   }
 
-  public static HomeViewModel newInstance(FirestoreDataSource firestoreDataSource,
+  public static HomeViewModel newInstance(SupabaseDataSource firestoreDataSource,
       LogRepository logRepository, ParentDataStore dataStore, NominatimGeocoder geocoder) {
     return new HomeViewModel(firestoreDataSource, logRepository, dataStore, geocoder);
   }

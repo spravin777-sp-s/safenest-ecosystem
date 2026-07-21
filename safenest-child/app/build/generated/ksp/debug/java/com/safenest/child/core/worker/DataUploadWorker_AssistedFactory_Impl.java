@@ -16,7 +16,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class DataUploadWorker_AssistedFactory_Impl implements DataUploadWorker_AssistedFactory {
   private final DataUploadWorker_Factory delegateFactory;

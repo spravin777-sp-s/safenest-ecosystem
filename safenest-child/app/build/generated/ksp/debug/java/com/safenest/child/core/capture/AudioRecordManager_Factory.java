@@ -17,7 +17,10 @@ import javax.annotation.processing.Generated;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class AudioRecordManager_Factory implements Factory<AudioRecordManager> {
   @Override
@@ -34,6 +37,6 @@ public final class AudioRecordManager_Factory implements Factory<AudioRecordMana
   }
 
   private static final class InstanceHolder {
-    private static final AudioRecordManager_Factory INSTANCE = new AudioRecordManager_Factory();
+    static final AudioRecordManager_Factory INSTANCE = new AudioRecordManager_Factory();
   }
 }

@@ -16,7 +16,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class LocalDbCleanupWorker_AssistedFactory_Impl implements LocalDbCleanupWorker_AssistedFactory {
   private final LocalDbCleanupWorker_Factory delegateFactory;

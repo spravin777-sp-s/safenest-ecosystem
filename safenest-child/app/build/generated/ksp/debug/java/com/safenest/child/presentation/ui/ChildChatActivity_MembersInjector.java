@@ -1,13 +1,14 @@
 package com.safenest.child.presentation.ui;
 
 import com.safenest.child.core.data.DataStoreManager;
-import com.safenest.child.core.firebase.FirebaseManager;
+import com.safenest.child.core.supabase.SupabaseManager;
 import dagger.MembersInjector;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.InjectedFieldSignature;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @QualifierMetadata
 @DaggerGenerated
@@ -19,33 +20,44 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class ChildChatActivity_MembersInjector implements MembersInjector<ChildChatActivity> {
-  private final Provider<FirebaseManager> firebaseProvider;
+  private final Provider<SupabaseManager> supabaseManagerProvider;
 
   private final Provider<DataStoreManager> dataStoreProvider;
 
-  public ChildChatActivity_MembersInjector(Provider<FirebaseManager> firebaseProvider,
+  public ChildChatActivity_MembersInjector(Provider<SupabaseManager> supabaseManagerProvider,
       Provider<DataStoreManager> dataStoreProvider) {
-    this.firebaseProvider = firebaseProvider;
+    this.supabaseManagerProvider = supabaseManagerProvider;
     this.dataStoreProvider = dataStoreProvider;
   }
 
   public static MembersInjector<ChildChatActivity> create(
-      Provider<FirebaseManager> firebaseProvider, Provider<DataStoreManager> dataStoreProvider) {
-    return new ChildChatActivity_MembersInjector(firebaseProvider, dataStoreProvider);
+      Provider<SupabaseManager> supabaseManagerProvider,
+      Provider<DataStoreManager> dataStoreProvider) {
+    return new ChildChatActivity_MembersInjector(supabaseManagerProvider, dataStoreProvider);
+  }
+
+  public static MembersInjector<ChildChatActivity> create(
+      javax.inject.Provider<SupabaseManager> supabaseManagerProvider,
+      javax.inject.Provider<DataStoreManager> dataStoreProvider) {
+    return new ChildChatActivity_MembersInjector(Providers.asDaggerProvider(supabaseManagerProvider), Providers.asDaggerProvider(dataStoreProvider));
   }
 
   @Override
   public void injectMembers(ChildChatActivity instance) {
-    injectFirebase(instance, firebaseProvider.get());
+    injectSupabaseManager(instance, supabaseManagerProvider.get());
     injectDataStore(instance, dataStoreProvider.get());
   }
 
-  @InjectedFieldSignature("com.safenest.child.presentation.ui.ChildChatActivity.firebase")
-  public static void injectFirebase(ChildChatActivity instance, FirebaseManager firebase) {
-    instance.firebase = firebase;
+  @InjectedFieldSignature("com.safenest.child.presentation.ui.ChildChatActivity.supabaseManager")
+  public static void injectSupabaseManager(ChildChatActivity instance,
+      SupabaseManager supabaseManager) {
+    instance.supabaseManager = supabaseManager;
   }
 
   @InjectedFieldSignature("com.safenest.child.presentation.ui.ChildChatActivity.dataStore")

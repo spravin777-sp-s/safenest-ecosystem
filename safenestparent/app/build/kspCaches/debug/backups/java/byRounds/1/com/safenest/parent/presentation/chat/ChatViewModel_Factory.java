@@ -2,7 +2,7 @@ package com.safenest.parent.presentation.chat;
 
 import com.safenest.parent.data.local.ParentDataStore;
 import com.safenest.parent.data.remote.FcmDataSource;
-import com.safenest.parent.data.remote.FirestoreDataSource;
+import com.safenest.parent.data.remote.SupabaseDataSource;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
@@ -28,13 +28,13 @@ import javax.annotation.processing.Generated;
     "nullness:initialization.field.uninitialized"
 })
 public final class ChatViewModel_Factory implements Factory<ChatViewModel> {
-  private final Provider<FirestoreDataSource> firestoreDataSourceProvider;
+  private final Provider<SupabaseDataSource> firestoreDataSourceProvider;
 
   private final Provider<FcmDataSource> fcmDataSourceProvider;
 
   private final Provider<ParentDataStore> dataStoreProvider;
 
-  public ChatViewModel_Factory(Provider<FirestoreDataSource> firestoreDataSourceProvider,
+  public ChatViewModel_Factory(Provider<SupabaseDataSource> firestoreDataSourceProvider,
       Provider<FcmDataSource> fcmDataSourceProvider, Provider<ParentDataStore> dataStoreProvider) {
     this.firestoreDataSourceProvider = firestoreDataSourceProvider;
     this.fcmDataSourceProvider = fcmDataSourceProvider;
@@ -47,19 +47,19 @@ public final class ChatViewModel_Factory implements Factory<ChatViewModel> {
   }
 
   public static ChatViewModel_Factory create(
-      javax.inject.Provider<FirestoreDataSource> firestoreDataSourceProvider,
+      javax.inject.Provider<SupabaseDataSource> firestoreDataSourceProvider,
       javax.inject.Provider<FcmDataSource> fcmDataSourceProvider,
       javax.inject.Provider<ParentDataStore> dataStoreProvider) {
     return new ChatViewModel_Factory(Providers.asDaggerProvider(firestoreDataSourceProvider), Providers.asDaggerProvider(fcmDataSourceProvider), Providers.asDaggerProvider(dataStoreProvider));
   }
 
   public static ChatViewModel_Factory create(
-      Provider<FirestoreDataSource> firestoreDataSourceProvider,
+      Provider<SupabaseDataSource> firestoreDataSourceProvider,
       Provider<FcmDataSource> fcmDataSourceProvider, Provider<ParentDataStore> dataStoreProvider) {
     return new ChatViewModel_Factory(firestoreDataSourceProvider, fcmDataSourceProvider, dataStoreProvider);
   }
 
-  public static ChatViewModel newInstance(FirestoreDataSource firestoreDataSource,
+  public static ChatViewModel newInstance(SupabaseDataSource firestoreDataSource,
       FcmDataSource fcmDataSource, ParentDataStore dataStore) {
     return new ChatViewModel(firestoreDataSource, fcmDataSource, dataStore);
   }

@@ -1,13 +1,14 @@
 package com.safenest.child.core.commands.handlers;
 
 import com.safenest.child.core.data.DataStoreManager;
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata
@@ -20,32 +21,41 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class SetAppBlockCommandHandler_Factory implements Factory<SetAppBlockCommandHandler> {
   private final Provider<DataStoreManager> dataStoreProvider;
 
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
   public SetAppBlockCommandHandler_Factory(Provider<DataStoreManager> dataStoreProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
+      Provider<SupabaseRepository> supabaseRepoProvider) {
     this.dataStoreProvider = dataStoreProvider;
-    this.firebaseRepoProvider = firebaseRepoProvider;
+    this.supabaseRepoProvider = supabaseRepoProvider;
   }
 
   @Override
   public SetAppBlockCommandHandler get() {
-    return newInstance(dataStoreProvider.get(), firebaseRepoProvider.get());
+    return newInstance(dataStoreProvider.get(), supabaseRepoProvider.get());
+  }
+
+  public static SetAppBlockCommandHandler_Factory create(
+      javax.inject.Provider<DataStoreManager> dataStoreProvider,
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new SetAppBlockCommandHandler_Factory(Providers.asDaggerProvider(dataStoreProvider), Providers.asDaggerProvider(supabaseRepoProvider));
   }
 
   public static SetAppBlockCommandHandler_Factory create(
       Provider<DataStoreManager> dataStoreProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
-    return new SetAppBlockCommandHandler_Factory(dataStoreProvider, firebaseRepoProvider);
+      Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new SetAppBlockCommandHandler_Factory(dataStoreProvider, supabaseRepoProvider);
   }
 
   public static SetAppBlockCommandHandler newInstance(DataStoreManager dataStore,
-      FirebaseRepository firebaseRepo) {
-    return new SetAppBlockCommandHandler(dataStore, firebaseRepo);
+      SupabaseRepository supabaseRepo) {
+    return new SetAppBlockCommandHandler(dataStore, supabaseRepo);
   }
 }

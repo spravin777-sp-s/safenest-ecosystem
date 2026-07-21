@@ -4,9 +4,10 @@ import com.safenest.child.core.data.DataStoreManager;
 import dagger.MembersInjector;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.InjectedFieldSignature;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @QualifierMetadata
 @DaggerGenerated
@@ -18,7 +19,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class PermissionsWizardActivity_MembersInjector implements MembersInjector<PermissionsWizardActivity> {
   private final Provider<DataStoreManager> dataStoreProvider;
@@ -30,6 +34,11 @@ public final class PermissionsWizardActivity_MembersInjector implements MembersI
   public static MembersInjector<PermissionsWizardActivity> create(
       Provider<DataStoreManager> dataStoreProvider) {
     return new PermissionsWizardActivity_MembersInjector(dataStoreProvider);
+  }
+
+  public static MembersInjector<PermissionsWizardActivity> create(
+      javax.inject.Provider<DataStoreManager> dataStoreProvider) {
+    return new PermissionsWizardActivity_MembersInjector(Providers.asDaggerProvider(dataStoreProvider));
   }
 
   @Override

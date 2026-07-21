@@ -1,13 +1,14 @@
 package com.safenest.child.core.commands;
 
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import java.util.Map;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata("javax.inject.Singleton")
 @QualifierMetadata
@@ -20,31 +21,40 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class CommandExecutor_Factory implements Factory<CommandExecutor> {
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
   private final Provider<Map<String, CommandHandler>> commandHandlersProvider;
 
-  public CommandExecutor_Factory(Provider<FirebaseRepository> firebaseRepoProvider,
+  public CommandExecutor_Factory(Provider<SupabaseRepository> supabaseRepoProvider,
       Provider<Map<String, CommandHandler>> commandHandlersProvider) {
-    this.firebaseRepoProvider = firebaseRepoProvider;
+    this.supabaseRepoProvider = supabaseRepoProvider;
     this.commandHandlersProvider = commandHandlersProvider;
   }
 
   @Override
   public CommandExecutor get() {
-    return newInstance(firebaseRepoProvider.get(), commandHandlersProvider.get());
+    return newInstance(supabaseRepoProvider.get(), commandHandlersProvider.get());
   }
 
-  public static CommandExecutor_Factory create(Provider<FirebaseRepository> firebaseRepoProvider,
+  public static CommandExecutor_Factory create(
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider,
+      javax.inject.Provider<Map<String, CommandHandler>> commandHandlersProvider) {
+    return new CommandExecutor_Factory(Providers.asDaggerProvider(supabaseRepoProvider), Providers.asDaggerProvider(commandHandlersProvider));
+  }
+
+  public static CommandExecutor_Factory create(Provider<SupabaseRepository> supabaseRepoProvider,
       Provider<Map<String, CommandHandler>> commandHandlersProvider) {
-    return new CommandExecutor_Factory(firebaseRepoProvider, commandHandlersProvider);
+    return new CommandExecutor_Factory(supabaseRepoProvider, commandHandlersProvider);
   }
 
-  public static CommandExecutor newInstance(FirebaseRepository firebaseRepo,
+  public static CommandExecutor newInstance(SupabaseRepository supabaseRepo,
       Map<String, CommandHandler> commandHandlers) {
-    return new CommandExecutor(firebaseRepo, commandHandlers);
+    return new CommandExecutor(supabaseRepo, commandHandlers);
   }
 }

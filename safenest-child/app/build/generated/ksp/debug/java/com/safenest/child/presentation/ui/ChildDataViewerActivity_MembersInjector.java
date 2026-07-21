@@ -5,9 +5,10 @@ import com.safenest.child.core.data.local.SafeNestDatabase;
 import dagger.MembersInjector;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.InjectedFieldSignature;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @QualifierMetadata
 @DaggerGenerated
@@ -19,7 +20,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class ChildDataViewerActivity_MembersInjector implements MembersInjector<ChildDataViewerActivity> {
   private final Provider<DataStoreManager> dataStoreProvider;
@@ -35,6 +39,12 @@ public final class ChildDataViewerActivity_MembersInjector implements MembersInj
   public static MembersInjector<ChildDataViewerActivity> create(
       Provider<DataStoreManager> dataStoreProvider, Provider<SafeNestDatabase> dbProvider) {
     return new ChildDataViewerActivity_MembersInjector(dataStoreProvider, dbProvider);
+  }
+
+  public static MembersInjector<ChildDataViewerActivity> create(
+      javax.inject.Provider<DataStoreManager> dataStoreProvider,
+      javax.inject.Provider<SafeNestDatabase> dbProvider) {
+    return new ChildDataViewerActivity_MembersInjector(Providers.asDaggerProvider(dataStoreProvider), Providers.asDaggerProvider(dbProvider));
   }
 
   @Override

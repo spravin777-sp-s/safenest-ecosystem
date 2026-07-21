@@ -1,7 +1,7 @@
 package com.safenest.parent.presentation.stubs;
 
 import com.safenest.parent.data.local.ParentDataStore;
-import com.safenest.parent.data.remote.FirestoreDataSource;
+import com.safenest.parent.data.remote.SupabaseDataSource;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
@@ -27,11 +27,11 @@ import javax.annotation.processing.Generated;
     "nullness:initialization.field.uninitialized"
 })
 public final class InstalledAppsViewModel_Factory implements Factory<InstalledAppsViewModel> {
-  private final Provider<FirestoreDataSource> firestoreProvider;
+  private final Provider<SupabaseDataSource> firestoreProvider;
 
   private final Provider<ParentDataStore> dataStoreProvider;
 
-  public InstalledAppsViewModel_Factory(Provider<FirestoreDataSource> firestoreProvider,
+  public InstalledAppsViewModel_Factory(Provider<SupabaseDataSource> firestoreProvider,
       Provider<ParentDataStore> dataStoreProvider) {
     this.firestoreProvider = firestoreProvider;
     this.dataStoreProvider = dataStoreProvider;
@@ -43,18 +43,17 @@ public final class InstalledAppsViewModel_Factory implements Factory<InstalledAp
   }
 
   public static InstalledAppsViewModel_Factory create(
-      javax.inject.Provider<FirestoreDataSource> firestoreProvider,
+      javax.inject.Provider<SupabaseDataSource> firestoreProvider,
       javax.inject.Provider<ParentDataStore> dataStoreProvider) {
     return new InstalledAppsViewModel_Factory(Providers.asDaggerProvider(firestoreProvider), Providers.asDaggerProvider(dataStoreProvider));
   }
 
   public static InstalledAppsViewModel_Factory create(
-      Provider<FirestoreDataSource> firestoreProvider,
-      Provider<ParentDataStore> dataStoreProvider) {
+      Provider<SupabaseDataSource> firestoreProvider, Provider<ParentDataStore> dataStoreProvider) {
     return new InstalledAppsViewModel_Factory(firestoreProvider, dataStoreProvider);
   }
 
-  public static InstalledAppsViewModel newInstance(FirestoreDataSource firestore,
+  public static InstalledAppsViewModel newInstance(SupabaseDataSource firestore,
       ParentDataStore dataStore) {
     return new InstalledAppsViewModel(firestore, dataStore);
   }

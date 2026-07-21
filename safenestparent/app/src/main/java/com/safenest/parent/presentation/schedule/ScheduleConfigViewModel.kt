@@ -43,7 +43,7 @@ class ScheduleConfigViewModel @Inject constructor(
         if (childId.isEmpty()) return
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
-            scheduleRepo.observeSchedule(childId, type).collect { schedule ->
+//             scheduleRepo.observeSchedule(childId, type).collect { schedule ->
                 _uiState.update {
                     it.copy(
                         schedule = schedule ?: MonitoringSchedule(childId = childId, type = type),
@@ -96,15 +96,15 @@ class ScheduleConfigViewModel @Inject constructor(
         if (childId.isEmpty()) return
         viewModelScope.launch {
             _uiState.update { it.copy(isSaving = true, saveSuccess = false, error = null) }
-            val result = scheduleRepo.saveSchedule(childId, schedule)
-            result.fold(
-                onSuccess = { _uiState.update { it.copy(isSaving = false, saveSuccess = true) } },
+//             val result = scheduleRepo.saveSchedule(childId, schedule)
+//             result.fold(
+//                 onSuccess = { _uiState.update { it.copy(isSaving = false, saveSuccess = true) } },
                 onFailure = { e -> _uiState.update { it.copy(isSaving = false, error = e.message) } }
-            )
+//             )
         }
     }
 
     fun resetSaveState() {
         _uiState.update { it.copy(saveSuccess = false, error = null) }
     }
-}
+// }

@@ -1,7 +1,7 @@
 package com.safenest.parent.presentation.stubs;
 
 import com.safenest.parent.data.local.ParentDataStore;
-import com.safenest.parent.data.remote.FirestoreDataSource;
+import com.safenest.parent.data.remote.SupabaseDataSource;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
@@ -27,11 +27,11 @@ import javax.annotation.processing.Generated;
     "nullness:initialization.field.uninitialized"
 })
 public final class SchedulesViewModel_Factory implements Factory<SchedulesViewModel> {
-  private final Provider<FirestoreDataSource> firestoreProvider;
+  private final Provider<SupabaseDataSource> firestoreProvider;
 
   private final Provider<ParentDataStore> dataStoreProvider;
 
-  public SchedulesViewModel_Factory(Provider<FirestoreDataSource> firestoreProvider,
+  public SchedulesViewModel_Factory(Provider<SupabaseDataSource> firestoreProvider,
       Provider<ParentDataStore> dataStoreProvider) {
     this.firestoreProvider = firestoreProvider;
     this.dataStoreProvider = dataStoreProvider;
@@ -43,17 +43,17 @@ public final class SchedulesViewModel_Factory implements Factory<SchedulesViewMo
   }
 
   public static SchedulesViewModel_Factory create(
-      javax.inject.Provider<FirestoreDataSource> firestoreProvider,
+      javax.inject.Provider<SupabaseDataSource> firestoreProvider,
       javax.inject.Provider<ParentDataStore> dataStoreProvider) {
     return new SchedulesViewModel_Factory(Providers.asDaggerProvider(firestoreProvider), Providers.asDaggerProvider(dataStoreProvider));
   }
 
-  public static SchedulesViewModel_Factory create(Provider<FirestoreDataSource> firestoreProvider,
+  public static SchedulesViewModel_Factory create(Provider<SupabaseDataSource> firestoreProvider,
       Provider<ParentDataStore> dataStoreProvider) {
     return new SchedulesViewModel_Factory(firestoreProvider, dataStoreProvider);
   }
 
-  public static SchedulesViewModel newInstance(FirestoreDataSource firestore,
+  public static SchedulesViewModel newInstance(SupabaseDataSource firestore,
       ParentDataStore dataStore) {
     return new SchedulesViewModel(firestore, dataStore);
   }

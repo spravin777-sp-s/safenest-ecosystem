@@ -1126,7 +1126,7 @@ fun CommandHistoryItemCard(cmd: Command, accentColor: Color) {
         Text(dateText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         
         // Show parameters if exists
-        val msg = cmd.params["message"] as? String
+//         val msg = cmd.params["message"] as? String
         if (!msg.isNullOrBlank()) {
           Spacer(modifier = Modifier.height(4.dp))
           Text(
@@ -1725,7 +1725,7 @@ fun SyncSubscreen(
                     Icon(Icons.Default.Info, contentDescription = null, tint = GreenSuccess, modifier = Modifier.size(24.dp))
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
-                        Text(text = (log.params["action"] as? String)?.uppercase() ?: "ACTION", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+//                         Text(text = (log.params["action"] as? String)?.uppercase() ?: "ACTION", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
                         Text(log.status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }

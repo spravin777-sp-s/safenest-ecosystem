@@ -19,7 +19,10 @@ import okhttp3.OkHttpClient;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class AppModule_ProvideOkHttpClientFactory implements Factory<OkHttpClient> {
   @Override
@@ -36,6 +39,6 @@ public final class AppModule_ProvideOkHttpClientFactory implements Factory<OkHtt
   }
 
   private static final class InstanceHolder {
-    private static final AppModule_ProvideOkHttpClientFactory INSTANCE = new AppModule_ProvideOkHttpClientFactory();
+    static final AppModule_ProvideOkHttpClientFactory INSTANCE = new AppModule_ProvideOkHttpClientFactory();
   }
 }

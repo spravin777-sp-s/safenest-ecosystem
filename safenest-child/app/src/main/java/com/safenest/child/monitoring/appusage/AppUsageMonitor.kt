@@ -118,38 +118,38 @@ class AppUsageMonitor @Inject constructor(
                     childId = childId,
                     packageName = packageName,
                     appName = appName,
-                    startTime = startTime,
-                    endTime = endTime,
-                    durationSeconds = durationSeconds,
-                    isUploaded = false
-                )
-            )
-        } catch (e: Exception) {
-            Log.e(TAG, "Error saving session", e)
-        }
-    }
+//                     startTime = startTime,
+//                     endTime = endTime,
+//                     durationSeconds = durationSeconds,
+//                     isUploaded = false
+//                 )
+//             )
+//         } catch (e: Exception) {
+//             Log.e(TAG, "Error saving session", e)
+//         }
+//     }
 
-    private fun getAppName(packageName: String): String {
-        return try {
-            val pm = context.packageManager
-            val appInfo = pm.getApplicationInfo(packageName, 0)
-            pm.getApplicationLabel(appInfo).toString()
-        } catch (e: Exception) {
-            packageName
-        }
-    }
+//     private fun getAppName(packageName: String): String {
+//         return try {
+//             val pm = context.packageManager
+//             val appInfo = pm.getApplicationInfo(packageName, 0)
+//             pm.getApplicationLabel(appInfo).toString()
+//         } catch (e: Exception) {
+//             packageName
+//         }
+//     }
 
-    private fun getAppCategory(packageName: String): String {
-        return when {
-            packageName.contains("youtube") || packageName.contains("tiktok") || 
-            packageName.contains("instagram") || packageName.contains("snapchat") ||
-            packageName.contains("facebook") || packageName.contains("twitter") ||
-            packageName.contains("reddit") || packageName.contains("netflix") ||
-            packageName.contains("spotify") || packageName.contains("primevideo") -> "social"
-            packageName.contains("chrome") || packageName.contains("firefox") ||
-            packageName.contains("browser") || packageName.contains("sbrowser") ||
-            packageName.contains("opera") || packageName.contains("edge") -> "browser"
-            packageName.contains("whatsapp") || packageName.contains("telegram") ||
+//     private fun getAppCategory(packageName: String): String {
+//         return when {
+//             packageName.contains("youtube") || packageName.contains("tiktok") || 
+//             packageName.contains("instagram") || packageName.contains("snapchat") ||
+//             packageName.contains("facebook") || packageName.contains("twitter") ||
+//             packageName.contains("reddit") || packageName.contains("netflix") ||
+//             packageName.contains("spotify") || packageName.contains("primevideo") -> "social"
+//             packageName.contains("chrome") || packageName.contains("firefox") ||
+//             packageName.contains("browser") || packageName.contains("sbrowser") ||
+//             packageName.contains("opera") || packageName.contains("edge") -> "browser"
+//             packageName.contains("whatsapp") || packageName.contains("telegram") ||
 //             packageName.contains("messenger") || packageName.contains("discord") ||
 //             packageName.contains("signal") || packageName.contains("viber") ||
 //             packageName.contains("slack") -> "messaging"

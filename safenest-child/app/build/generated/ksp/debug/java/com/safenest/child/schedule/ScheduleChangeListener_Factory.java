@@ -3,10 +3,11 @@ package com.safenest.child.schedule;
 import com.safenest.child.data.repository.schedule.ScheduleRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata("javax.inject.Singleton")
 @QualifierMetadata
@@ -19,7 +20,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class ScheduleChangeListener_Factory implements Factory<ScheduleChangeListener> {
   private final Provider<ScheduleRepository> repoProvider;
@@ -31,6 +35,11 @@ public final class ScheduleChangeListener_Factory implements Factory<ScheduleCha
   @Override
   public ScheduleChangeListener get() {
     return newInstance(repoProvider.get());
+  }
+
+  public static ScheduleChangeListener_Factory create(
+      javax.inject.Provider<ScheduleRepository> repoProvider) {
+    return new ScheduleChangeListener_Factory(Providers.asDaggerProvider(repoProvider));
   }
 
   public static ScheduleChangeListener_Factory create(Provider<ScheduleRepository> repoProvider) {

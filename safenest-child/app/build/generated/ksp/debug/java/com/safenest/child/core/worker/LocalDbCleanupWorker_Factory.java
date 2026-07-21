@@ -4,10 +4,11 @@ import android.content.Context;
 import androidx.work.WorkerParameters;
 import com.safenest.child.core.data.local.SafeNestDatabase;
 import dagger.internal.DaggerGenerated;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata
@@ -20,7 +21,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class LocalDbCleanupWorker_Factory {
   private final Provider<SafeNestDatabase> dbProvider;
@@ -31,6 +35,11 @@ public final class LocalDbCleanupWorker_Factory {
 
   public LocalDbCleanupWorker get(Context context, WorkerParameters params) {
     return newInstance(context, params, dbProvider.get());
+  }
+
+  public static LocalDbCleanupWorker_Factory create(
+      javax.inject.Provider<SafeNestDatabase> dbProvider) {
+    return new LocalDbCleanupWorker_Factory(Providers.asDaggerProvider(dbProvider));
   }
 
   public static LocalDbCleanupWorker_Factory create(Provider<SafeNestDatabase> dbProvider) {

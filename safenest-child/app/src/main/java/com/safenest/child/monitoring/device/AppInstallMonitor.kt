@@ -82,12 +82,12 @@ class AppInstallMonitor @Inject constructor(
 //         }
 //     }
 
-    fun handlePackageRemoved(packageName: String, scope: CoroutineScope) {
-        scope.launch(Dispatchers.IO) {
-            try {
-                supabaseRepo.markAppUninstalled(packageName)
-                supabaseRepo.saveDeviceEvent(
-                    "app_uninstalled",
+//     fun handlePackageRemoved(packageName: String, scope: CoroutineScope) {
+//         scope.launch(Dispatchers.IO) {
+//             try {
+//                 supabaseRepo.markAppUninstalled(packageName)
+//                 supabaseRepo.saveDeviceEvent(
+//                     "app_uninstalled",
 //                     mapOf("packageName" to packageName)
 //                 )
 //             } catch (e: Exception) {
@@ -96,32 +96,32 @@ class AppInstallMonitor @Inject constructor(
 //         }
 //     }
 
-    private suspend fun syncAppInfo(
-        packageName: String,
-        appName: String,
-        version: String,
-        permissions: List<String>
-    ) {
-        try {
-            var iconUrl = ""
-            val bitmap = getAppIconBitmap(packageName)
-            if (bitmap != null) {
-                iconUrl = try {
-                    storageManager.uploadAppIcon(packageName, bitmap)
-                } catch (e: Exception) {
-                    ""
-                }
-            }
+//     private suspend fun syncAppInfo(
+//         packageName: String,
+//         appName: String,
+//         version: String,
+//         permissions: List<String>
+//     ) {
+//         try {
+//             var iconUrl = ""
+//             val bitmap = getAppIconBitmap(packageName)
+//             if (bitmap != null) {
+//                 iconUrl = try {
+//                     storageManager.uploadAppIcon(packageName, bitmap)
+//                 } catch (e: Exception) {
+//                     ""
+//                 }
+//             }
 
-            supabaseRepo.saveInstalledApp(
-                packageName = packageName,
-                appName = appName,
+//             supabaseRepo.saveInstalledApp(
+//                 packageName = packageName,
+//                 appName = appName,
 //                 iconUrl = iconUrl,
-                version = version,
-                permissions = permissions
-            )
-        } catch (e: Exception) {
-            Log.e(TAG, "Error syncing single app: $packageName", e)
+//                 version = version,
+//                 permissions = permissions
+//             )
+//         } catch (e: Exception) {
+//             Log.e(TAG, "Error syncing single app: $packageName", e)
 //         }
 //     }
 

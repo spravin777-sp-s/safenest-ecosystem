@@ -1,13 +1,14 @@
 package com.safenest.child.monitoring.contacts;
 
 import android.content.Context;
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata("javax.inject.Singleton")
 @QualifierMetadata("dagger.hilt.android.qualifiers.ApplicationContext")
@@ -20,30 +21,38 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class ContactsSync_Factory implements Factory<ContactsSync> {
   private final Provider<Context> contextProvider;
 
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
   public ContactsSync_Factory(Provider<Context> contextProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
+      Provider<SupabaseRepository> supabaseRepoProvider) {
     this.contextProvider = contextProvider;
-    this.firebaseRepoProvider = firebaseRepoProvider;
+    this.supabaseRepoProvider = supabaseRepoProvider;
   }
 
   @Override
   public ContactsSync get() {
-    return newInstance(contextProvider.get(), firebaseRepoProvider.get());
+    return newInstance(contextProvider.get(), supabaseRepoProvider.get());
+  }
+
+  public static ContactsSync_Factory create(javax.inject.Provider<Context> contextProvider,
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new ContactsSync_Factory(Providers.asDaggerProvider(contextProvider), Providers.asDaggerProvider(supabaseRepoProvider));
   }
 
   public static ContactsSync_Factory create(Provider<Context> contextProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
-    return new ContactsSync_Factory(contextProvider, firebaseRepoProvider);
+      Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new ContactsSync_Factory(contextProvider, supabaseRepoProvider);
   }
 
-  public static ContactsSync newInstance(Context context, FirebaseRepository firebaseRepo) {
-    return new ContactsSync(context, firebaseRepo);
+  public static ContactsSync newInstance(Context context, SupabaseRepository supabaseRepo) {
+    return new ContactsSync(context, supabaseRepo);
   }
 }

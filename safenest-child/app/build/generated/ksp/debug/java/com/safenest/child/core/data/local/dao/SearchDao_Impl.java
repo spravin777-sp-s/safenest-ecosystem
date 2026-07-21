@@ -7,7 +7,6 @@ import androidx.room.CoroutinesRoom;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
-import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.room.util.StringUtil;
@@ -36,15 +35,13 @@ public final class SearchDao_Impl implements SearchDao {
 
   private final EntityInsertionAdapter<SearchEntity> __insertionAdapterOfSearchEntity;
 
-  private final SharedSQLiteStatement __preparedStmtOfDeleteOldUploaded;
-
   public SearchDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
     this.__insertionAdapterOfSearchEntity = new EntityInsertionAdapter<SearchEntity>(__db) {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `searches` (`id`,`childId`,`query`,`platform`,`isFlagged`,`flagReason`,`timestamp`,`isUploaded`) VALUES (nullif(?, 0),?,?,?,?,?,?,?)";
+        return "INSERT OR IGNORE INTO `searches` (`id`,`childId`,`query`,`platform`,`isFlagged`,`flagReason`,`timestamp`,`isUploaded`) VALUES (nullif(?, 0),?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -62,14 +59,6 @@ public final class SearchDao_Impl implements SearchDao {
         statement.bindLong(8, _tmp_1);
       }
     };
-    this.__preparedStmtOfDeleteOldUploaded = new SharedSQLiteStatement(__db) {
-      @Override
-      @NonNull
-      public String createQuery() {
-        final String _query = "DELETE FROM searches WHERE isUploaded = 1 AND timestamp < ?";
-        return _query;
-      }
-    };
   }
 
   @Override
@@ -85,31 +74,6 @@ public final class SearchDao_Impl implements SearchDao {
           return _result;
         } finally {
           __db.endTransaction();
-        }
-      }
-    }, $completion);
-  }
-
-  @Override
-  public Object deleteOldUploaded(final long cutoff, final Continuation<? super Unit> $completion) {
-    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
-      @Override
-      @NonNull
-      public Unit call() throws Exception {
-        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldUploaded.acquire();
-        int _argIndex = 1;
-        _stmt.bindLong(_argIndex, cutoff);
-        try {
-          __db.beginTransaction();
-          try {
-            _stmt.executeUpdateDelete();
-            __db.setTransactionSuccessful();
-            return Unit.INSTANCE;
-          } finally {
-            __db.endTransaction();
-          }
-        } finally {
-          __preparedStmtOfDeleteOldUploaded.release(_stmt);
         }
       }
     }, $completion);

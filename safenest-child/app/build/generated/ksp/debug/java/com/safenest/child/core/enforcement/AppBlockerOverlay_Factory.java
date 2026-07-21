@@ -3,10 +3,11 @@ package com.safenest.child.core.enforcement;
 import android.content.Context;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata("javax.inject.Singleton")
 @QualifierMetadata("dagger.hilt.android.qualifiers.ApplicationContext")
@@ -19,7 +20,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class AppBlockerOverlay_Factory implements Factory<AppBlockerOverlay> {
   private final Provider<Context> contextProvider;
@@ -31,6 +35,10 @@ public final class AppBlockerOverlay_Factory implements Factory<AppBlockerOverla
   @Override
   public AppBlockerOverlay get() {
     return newInstance(contextProvider.get());
+  }
+
+  public static AppBlockerOverlay_Factory create(javax.inject.Provider<Context> contextProvider) {
+    return new AppBlockerOverlay_Factory(Providers.asDaggerProvider(contextProvider));
   }
 
   public static AppBlockerOverlay_Factory create(Provider<Context> contextProvider) {

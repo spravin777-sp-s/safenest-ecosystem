@@ -5,10 +5,11 @@ import com.safenest.child.core.data.local.dao.CallDao;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Preconditions;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata
@@ -21,7 +22,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class AppModule_ProvideCallDaoFactory implements Factory<CallDao> {
   private final Provider<SafeNestDatabase> dbProvider;
@@ -33,6 +37,11 @@ public final class AppModule_ProvideCallDaoFactory implements Factory<CallDao> {
   @Override
   public CallDao get() {
     return provideCallDao(dbProvider.get());
+  }
+
+  public static AppModule_ProvideCallDaoFactory create(
+      javax.inject.Provider<SafeNestDatabase> dbProvider) {
+    return new AppModule_ProvideCallDaoFactory(Providers.asDaggerProvider(dbProvider));
   }
 
   public static AppModule_ProvideCallDaoFactory create(Provider<SafeNestDatabase> dbProvider) {

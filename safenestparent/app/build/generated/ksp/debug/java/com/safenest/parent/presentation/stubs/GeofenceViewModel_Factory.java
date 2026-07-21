@@ -1,7 +1,7 @@
 package com.safenest.parent.presentation.stubs;
 
 import com.safenest.parent.data.local.ParentDataStore;
-import com.safenest.parent.data.remote.FirestoreDataSource;
+import com.safenest.parent.data.remote.SupabaseDataSource;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
@@ -27,11 +27,11 @@ import javax.annotation.processing.Generated;
     "nullness:initialization.field.uninitialized"
 })
 public final class GeofenceViewModel_Factory implements Factory<GeofenceViewModel> {
-  private final Provider<FirestoreDataSource> firestoreProvider;
+  private final Provider<SupabaseDataSource> firestoreProvider;
 
   private final Provider<ParentDataStore> dataStoreProvider;
 
-  public GeofenceViewModel_Factory(Provider<FirestoreDataSource> firestoreProvider,
+  public GeofenceViewModel_Factory(Provider<SupabaseDataSource> firestoreProvider,
       Provider<ParentDataStore> dataStoreProvider) {
     this.firestoreProvider = firestoreProvider;
     this.dataStoreProvider = dataStoreProvider;
@@ -43,17 +43,17 @@ public final class GeofenceViewModel_Factory implements Factory<GeofenceViewMode
   }
 
   public static GeofenceViewModel_Factory create(
-      javax.inject.Provider<FirestoreDataSource> firestoreProvider,
+      javax.inject.Provider<SupabaseDataSource> firestoreProvider,
       javax.inject.Provider<ParentDataStore> dataStoreProvider) {
     return new GeofenceViewModel_Factory(Providers.asDaggerProvider(firestoreProvider), Providers.asDaggerProvider(dataStoreProvider));
   }
 
-  public static GeofenceViewModel_Factory create(Provider<FirestoreDataSource> firestoreProvider,
+  public static GeofenceViewModel_Factory create(Provider<SupabaseDataSource> firestoreProvider,
       Provider<ParentDataStore> dataStoreProvider) {
     return new GeofenceViewModel_Factory(firestoreProvider, dataStoreProvider);
   }
 
-  public static GeofenceViewModel newInstance(FirestoreDataSource firestore,
+  public static GeofenceViewModel newInstance(SupabaseDataSource firestore,
       ParentDataStore dataStore) {
     return new GeofenceViewModel(firestore, dataStore);
   }

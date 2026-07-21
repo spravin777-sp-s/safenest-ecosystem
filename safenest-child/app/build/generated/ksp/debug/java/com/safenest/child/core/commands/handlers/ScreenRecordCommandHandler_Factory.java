@@ -1,12 +1,13 @@
 package com.safenest.child.core.commands.handlers;
 
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata
@@ -19,26 +20,34 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class ScreenRecordCommandHandler_Factory implements Factory<ScreenRecordCommandHandler> {
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
-  public ScreenRecordCommandHandler_Factory(Provider<FirebaseRepository> firebaseRepoProvider) {
-    this.firebaseRepoProvider = firebaseRepoProvider;
+  public ScreenRecordCommandHandler_Factory(Provider<SupabaseRepository> supabaseRepoProvider) {
+    this.supabaseRepoProvider = supabaseRepoProvider;
   }
 
   @Override
   public ScreenRecordCommandHandler get() {
-    return newInstance(firebaseRepoProvider.get());
+    return newInstance(supabaseRepoProvider.get());
   }
 
   public static ScreenRecordCommandHandler_Factory create(
-      Provider<FirebaseRepository> firebaseRepoProvider) {
-    return new ScreenRecordCommandHandler_Factory(firebaseRepoProvider);
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new ScreenRecordCommandHandler_Factory(Providers.asDaggerProvider(supabaseRepoProvider));
   }
 
-  public static ScreenRecordCommandHandler newInstance(FirebaseRepository firebaseRepo) {
-    return new ScreenRecordCommandHandler(firebaseRepo);
+  public static ScreenRecordCommandHandler_Factory create(
+      Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new ScreenRecordCommandHandler_Factory(supabaseRepoProvider);
+  }
+
+  public static ScreenRecordCommandHandler newInstance(SupabaseRepository supabaseRepo) {
+    return new ScreenRecordCommandHandler(supabaseRepo);
   }
 }

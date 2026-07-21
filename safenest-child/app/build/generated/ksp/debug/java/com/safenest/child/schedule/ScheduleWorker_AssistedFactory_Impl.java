@@ -16,7 +16,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class ScheduleWorker_AssistedFactory_Impl implements ScheduleWorker_AssistedFactory {
   private final ScheduleWorker_Factory delegateFactory;

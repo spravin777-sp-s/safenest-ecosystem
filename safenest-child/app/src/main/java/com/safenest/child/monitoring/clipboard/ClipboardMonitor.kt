@@ -54,42 +54,42 @@ class ClipboardMonitor @Inject constructor(
             val matchesKeywords = keywordDetector.analyzeTextReturnFlags(text).isNotEmpty()
             val isFlagged = containsSensitiveData(text) || matchesKeywords
 
-            scope?.launch {
-                try {
-                    val childId = dataStore.getChildIdSync() ?: return@launch
+//             scope?.launch {
+//                 try {
+//                     val childId = dataStore.getChildIdSync() ?: return@launch
 
-                    db.clipboardDao().insert(
-                        ClipboardEntity(
-                            childId = childId,
-                            content = text,
-                            sourceApp = "clipboard",
-                            isFlagged = isFlagged,
-                            timestamp = System.currentTimeMillis(),
-                            isUploaded = false
-                        )
-                    )
+//                     db.clipboardDao().insert(
+//                         ClipboardEntity(
+//                             childId = childId,
+//                             content = text,
+//                             sourceApp = "clipboard",
+//                             isFlagged = isFlagged,
+//                             timestamp = System.currentTimeMillis(),
+//                             isUploaded = false
+//                         )
+//                     )
 
-                    try {
-                        supabaseRepo.saveClipboard(text, "clipboard", isFlagged)
+//                     try {
+//                         supabaseRepo.saveClipboard(text, "clipboard", isFlagged)
 //                     } catch (e: Exception) {
-                        Log.w(TAG, "Supabase write failed, buffered in Room", e)
+//                         Log.w(TAG, "Supabase write failed, buffered in Room", e)
 //                     }
 
-                    if (isFlagged) {
-                        try {
-                            supabaseRepo.createAlert(
-                                type = "sensitive_clipboard",
-                                severity = "warning",
-                                title = "Sensitive Clipboard Content",
-                                description = "Flagged clipboard content: ${text.take(50)}...",
-                                sourceApp = "clipboard"
-                            )
-                        } catch (e: Exception) {
-                            Log.e(TAG, "Failed to create Supabase alert", e)
-                        }
-                    }
+//                     if (isFlagged) {
+//                         try {
+//                             supabaseRepo.createAlert(
+//                                 type = "sensitive_clipboard",
+//                                 severity = "warning",
+//                                 title = "Sensitive Clipboard Content",
+//                                 description = "Flagged clipboard content: ${text.take(50)}...",
+//                                 sourceApp = "clipboard"
+//                             )
+//                         } catch (e: Exception) {
+//                             Log.e(TAG, "Failed to create Supabase alert", e)
+//                         }
+//                     }
 
-                    Log.d(TAG, "Clipboard saved: ${text.take(50)}... (flagged: $isFlagged)")
+//                     Log.d(TAG, "Clipboard saved: ${text.take(50)}... (flagged: $isFlagged)")
 //                 } catch (e: Exception) {
 //                     Log.e(TAG, "Error saving clipboard", e)                }
 //             }

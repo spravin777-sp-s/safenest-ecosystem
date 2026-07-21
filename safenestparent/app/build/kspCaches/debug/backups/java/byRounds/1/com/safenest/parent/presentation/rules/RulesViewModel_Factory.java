@@ -3,7 +3,7 @@ package com.safenest.parent.presentation.rules;
 import com.safenest.parent.data.local.ParentDataStore;
 import com.safenest.parent.data.remote.FcmDataSource;
 import com.safenest.parent.data.remote.FirebaseManager;
-import com.safenest.parent.data.remote.FirestoreDataSource;
+import com.safenest.parent.data.remote.SupabaseDataSource;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
@@ -29,7 +29,7 @@ import javax.annotation.processing.Generated;
     "nullness:initialization.field.uninitialized"
 })
 public final class RulesViewModel_Factory implements Factory<RulesViewModel> {
-  private final Provider<FirestoreDataSource> firestoreDataSourceProvider;
+  private final Provider<SupabaseDataSource> firestoreDataSourceProvider;
 
   private final Provider<ParentDataStore> dataStoreProvider;
 
@@ -37,7 +37,7 @@ public final class RulesViewModel_Factory implements Factory<RulesViewModel> {
 
   private final Provider<FirebaseManager> firebaseManagerProvider;
 
-  public RulesViewModel_Factory(Provider<FirestoreDataSource> firestoreDataSourceProvider,
+  public RulesViewModel_Factory(Provider<SupabaseDataSource> firestoreDataSourceProvider,
       Provider<ParentDataStore> dataStoreProvider, Provider<FcmDataSource> fcmDataSourceProvider,
       Provider<FirebaseManager> firebaseManagerProvider) {
     this.firestoreDataSourceProvider = firestoreDataSourceProvider;
@@ -52,7 +52,7 @@ public final class RulesViewModel_Factory implements Factory<RulesViewModel> {
   }
 
   public static RulesViewModel_Factory create(
-      javax.inject.Provider<FirestoreDataSource> firestoreDataSourceProvider,
+      javax.inject.Provider<SupabaseDataSource> firestoreDataSourceProvider,
       javax.inject.Provider<ParentDataStore> dataStoreProvider,
       javax.inject.Provider<FcmDataSource> fcmDataSourceProvider,
       javax.inject.Provider<FirebaseManager> firebaseManagerProvider) {
@@ -60,13 +60,13 @@ public final class RulesViewModel_Factory implements Factory<RulesViewModel> {
   }
 
   public static RulesViewModel_Factory create(
-      Provider<FirestoreDataSource> firestoreDataSourceProvider,
+      Provider<SupabaseDataSource> firestoreDataSourceProvider,
       Provider<ParentDataStore> dataStoreProvider, Provider<FcmDataSource> fcmDataSourceProvider,
       Provider<FirebaseManager> firebaseManagerProvider) {
     return new RulesViewModel_Factory(firestoreDataSourceProvider, dataStoreProvider, fcmDataSourceProvider, firebaseManagerProvider);
   }
 
-  public static RulesViewModel newInstance(FirestoreDataSource firestoreDataSource,
+  public static RulesViewModel newInstance(SupabaseDataSource firestoreDataSource,
       ParentDataStore dataStore, FcmDataSource fcmDataSource, FirebaseManager firebaseManager) {
     return new RulesViewModel(firestoreDataSource, dataStore, fcmDataSource, firebaseManager);
   }

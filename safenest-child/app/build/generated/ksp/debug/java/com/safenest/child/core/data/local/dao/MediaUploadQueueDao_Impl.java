@@ -8,7 +8,6 @@ import androidx.room.EntityDeletionOrUpdateAdapter;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
-import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.sqlite.db.SupportSQLiteStatement;
@@ -37,15 +36,13 @@ public final class MediaUploadQueueDao_Impl implements MediaUploadQueueDao {
 
   private final EntityDeletionOrUpdateAdapter<MediaUploadQueueEntity> __updateAdapterOfMediaUploadQueueEntity;
 
-  private final SharedSQLiteStatement __preparedStmtOfDeleteOldUploaded;
-
   public MediaUploadQueueDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
     this.__insertionAdapterOfMediaUploadQueueEntity = new EntityInsertionAdapter<MediaUploadQueueEntity>(__db) {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `media_upload_queue` (`id`,`childId`,`localFilePath`,`folder`,`resourceType`,`uploadedAt`,`cloudinaryUrl`,`retryCount`,`isUploaded`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?)";
+        return "INSERT OR IGNORE INTO `media_upload_queue` (`id`,`childId`,`localFilePath`,`folder`,`resourceType`,`uploadedAt`,`cloudinaryUrl`,`retryCount`,`isUploaded`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -102,14 +99,6 @@ public final class MediaUploadQueueDao_Impl implements MediaUploadQueueDao {
         statement.bindLong(10, entity.getId());
       }
     };
-    this.__preparedStmtOfDeleteOldUploaded = new SharedSQLiteStatement(__db) {
-      @Override
-      @NonNull
-      public String createQuery() {
-        final String _query = "DELETE FROM media_upload_queue WHERE isUploaded = 1 AND uploadedAt < ?";
-        return _query;
-      }
-    };
   }
 
   @Override
@@ -145,31 +134,6 @@ public final class MediaUploadQueueDao_Impl implements MediaUploadQueueDao {
           return Unit.INSTANCE;
         } finally {
           __db.endTransaction();
-        }
-      }
-    }, $completion);
-  }
-
-  @Override
-  public Object deleteOldUploaded(final long cutoff, final Continuation<? super Unit> $completion) {
-    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
-      @Override
-      @NonNull
-      public Unit call() throws Exception {
-        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldUploaded.acquire();
-        int _argIndex = 1;
-        _stmt.bindLong(_argIndex, cutoff);
-        try {
-          __db.beginTransaction();
-          try {
-            _stmt.executeUpdateDelete();
-            __db.setTransactionSuccessful();
-            return Unit.INSTANCE;
-          } finally {
-            __db.endTransaction();
-          }
-        } finally {
-          __preparedStmtOfDeleteOldUploaded.release(_stmt);
         }
       }
     }, $completion);

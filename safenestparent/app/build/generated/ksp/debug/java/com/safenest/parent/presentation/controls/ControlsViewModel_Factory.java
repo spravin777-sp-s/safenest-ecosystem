@@ -3,7 +3,7 @@ package com.safenest.parent.presentation.controls;
 import com.safenest.parent.data.local.ParentDataStore;
 import com.safenest.parent.data.remote.FcmDataSource;
 import com.safenest.parent.data.remote.FirebaseManager;
-import com.safenest.parent.data.remote.FirestoreDataSource;
+import com.safenest.parent.data.remote.SupabaseDataSource;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
@@ -29,7 +29,7 @@ import javax.annotation.processing.Generated;
     "nullness:initialization.field.uninitialized"
 })
 public final class ControlsViewModel_Factory implements Factory<ControlsViewModel> {
-  private final Provider<FirestoreDataSource> firestoreDataSourceProvider;
+  private final Provider<SupabaseDataSource> firestoreDataSourceProvider;
 
   private final Provider<FcmDataSource> fcmDataSourceProvider;
 
@@ -37,7 +37,7 @@ public final class ControlsViewModel_Factory implements Factory<ControlsViewMode
 
   private final Provider<FirebaseManager> firebaseProvider;
 
-  public ControlsViewModel_Factory(Provider<FirestoreDataSource> firestoreDataSourceProvider,
+  public ControlsViewModel_Factory(Provider<SupabaseDataSource> firestoreDataSourceProvider,
       Provider<FcmDataSource> fcmDataSourceProvider, Provider<ParentDataStore> dataStoreProvider,
       Provider<FirebaseManager> firebaseProvider) {
     this.firestoreDataSourceProvider = firestoreDataSourceProvider;
@@ -52,7 +52,7 @@ public final class ControlsViewModel_Factory implements Factory<ControlsViewMode
   }
 
   public static ControlsViewModel_Factory create(
-      javax.inject.Provider<FirestoreDataSource> firestoreDataSourceProvider,
+      javax.inject.Provider<SupabaseDataSource> firestoreDataSourceProvider,
       javax.inject.Provider<FcmDataSource> fcmDataSourceProvider,
       javax.inject.Provider<ParentDataStore> dataStoreProvider,
       javax.inject.Provider<FirebaseManager> firebaseProvider) {
@@ -60,13 +60,13 @@ public final class ControlsViewModel_Factory implements Factory<ControlsViewMode
   }
 
   public static ControlsViewModel_Factory create(
-      Provider<FirestoreDataSource> firestoreDataSourceProvider,
+      Provider<SupabaseDataSource> firestoreDataSourceProvider,
       Provider<FcmDataSource> fcmDataSourceProvider, Provider<ParentDataStore> dataStoreProvider,
       Provider<FirebaseManager> firebaseProvider) {
     return new ControlsViewModel_Factory(firestoreDataSourceProvider, fcmDataSourceProvider, dataStoreProvider, firebaseProvider);
   }
 
-  public static ControlsViewModel newInstance(FirestoreDataSource firestoreDataSource,
+  public static ControlsViewModel newInstance(SupabaseDataSource firestoreDataSource,
       FcmDataSource fcmDataSource, ParentDataStore dataStore, FirebaseManager firebase) {
     return new ControlsViewModel(firestoreDataSource, fcmDataSource, dataStore, firebase);
   }

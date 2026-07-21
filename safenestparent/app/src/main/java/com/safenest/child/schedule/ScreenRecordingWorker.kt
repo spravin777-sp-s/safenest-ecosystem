@@ -21,7 +21,7 @@ class ScreenRecordingWorker(
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val childId = inputData.getString("childId") ?: return@withContext Result.failure()
         
-        val scheduleResult = repo.getSchedule(childId, MonitoringType.SCREEN_RECORDING)
+//         val scheduleResult = repo.getSchedule(childId, MonitoringType.SCREEN_RECORDING)
         val schedule = scheduleResult.getOrNull() ?: return@withContext Result.success()
         
         if (!ScheduleChecker.shouldRunNow(schedule)) {
@@ -43,11 +43,11 @@ class ScreenRecordingWorker(
                 errorMessage = "Awaiting screen recording permission",
                 endedAt = System.currentTimeMillis()
             )
-            repo.saveRecord(record)
+//             repo.saveRecord(record)
             return@withContext Result.success()
         }
         
-        val loopCount = if (schedule.intervalMinutes in 1..14) (15 / schedule.intervalMinutes) else 1
+//         val loopCount = if (schedule.intervalMinutes in 1..14) (15 / schedule.intervalMinutes) else 1
         
         try {
             ScreenRecordingForegroundService.start(applicationContext)
@@ -65,31 +65,31 @@ class ScreenRecordingWorker(
                     status = RecordStatus.RECORDING
                 )
                 
-                repo.saveRecord(record)
+//                 repo.saveRecord(record)
                 
                 val telephonyManager = applicationContext.getSystemService(Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager
                 if (telephonyManager.callState != android.telephony.TelephonyManager.CALL_STATE_IDLE) {
-                    repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", "Phone call in progress")
-                    if (i < loopCount) delay(schedule.intervalMinutes * 60 * 1000L)
+//                     repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", "Phone call in progress")
+//                     if (i < loopCount) delay(schedule.intervalMinutes * 60 * 1000L)
                     continue
                 }
                 
                 val outputFile = File(applicationContext.cacheDir, "screen_$recordId.mp4")
                 
                 try {
-                    delay(schedule.durationSeconds * 1000L)
+//                     delay(schedule.durationSeconds * 1000L)
                     outputFile.writeText("mock screen recording")
                     
-                    repo.updateRecordStatus(childId, recordId, RecordStatus.COMPLETED, outputFile.absolutePath, "")
+//                     repo.updateRecordStatus(childId, recordId, RecordStatus.COMPLETED, outputFile.absolutePath, "")
                     if (outputFile.exists()) outputFile.delete()
                     
                 } catch (e: Exception) {
                     Log.e("ScreenRecordingWorker", "Error recording screen", e)
-                    repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", e.message ?: "Unknown error")
+//                     repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", e.message ?: "Unknown error")
                 }
                 
                 if (i < loopCount) {
-                    delay(schedule.intervalMinutes * 60 * 1000L)
+//                     delay(schedule.intervalMinutes * 60 * 1000L)
                 }
             }
             Result.success()

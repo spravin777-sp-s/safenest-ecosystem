@@ -2,13 +2,14 @@ package com.safenest.child.core.services;
 
 import com.safenest.child.core.commands.CommandExecutor;
 import com.safenest.child.core.data.DataStoreManager;
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import dagger.MembersInjector;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.InjectedFieldSignature;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @QualifierMetadata
 @DaggerGenerated
@@ -20,34 +21,44 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class SafeNestFCMService_MembersInjector implements MembersInjector<SafeNestFCMService> {
   private final Provider<CommandExecutor> commandExecutorProvider;
 
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
   private final Provider<DataStoreManager> dataStoreProvider;
 
   public SafeNestFCMService_MembersInjector(Provider<CommandExecutor> commandExecutorProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider,
+      Provider<SupabaseRepository> supabaseRepoProvider,
       Provider<DataStoreManager> dataStoreProvider) {
     this.commandExecutorProvider = commandExecutorProvider;
-    this.firebaseRepoProvider = firebaseRepoProvider;
+    this.supabaseRepoProvider = supabaseRepoProvider;
     this.dataStoreProvider = dataStoreProvider;
   }
 
   public static MembersInjector<SafeNestFCMService> create(
       Provider<CommandExecutor> commandExecutorProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider,
+      Provider<SupabaseRepository> supabaseRepoProvider,
       Provider<DataStoreManager> dataStoreProvider) {
-    return new SafeNestFCMService_MembersInjector(commandExecutorProvider, firebaseRepoProvider, dataStoreProvider);
+    return new SafeNestFCMService_MembersInjector(commandExecutorProvider, supabaseRepoProvider, dataStoreProvider);
+  }
+
+  public static MembersInjector<SafeNestFCMService> create(
+      javax.inject.Provider<CommandExecutor> commandExecutorProvider,
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider,
+      javax.inject.Provider<DataStoreManager> dataStoreProvider) {
+    return new SafeNestFCMService_MembersInjector(Providers.asDaggerProvider(commandExecutorProvider), Providers.asDaggerProvider(supabaseRepoProvider), Providers.asDaggerProvider(dataStoreProvider));
   }
 
   @Override
   public void injectMembers(SafeNestFCMService instance) {
     injectCommandExecutor(instance, commandExecutorProvider.get());
-    injectFirebaseRepo(instance, firebaseRepoProvider.get());
+    injectSupabaseRepo(instance, supabaseRepoProvider.get());
     injectDataStore(instance, dataStoreProvider.get());
   }
 
@@ -57,10 +68,10 @@ public final class SafeNestFCMService_MembersInjector implements MembersInjector
     instance.commandExecutor = commandExecutor;
   }
 
-  @InjectedFieldSignature("com.safenest.child.core.services.SafeNestFCMService.firebaseRepo")
-  public static void injectFirebaseRepo(SafeNestFCMService instance,
-      FirebaseRepository firebaseRepo) {
-    instance.firebaseRepo = firebaseRepo;
+  @InjectedFieldSignature("com.safenest.child.core.services.SafeNestFCMService.supabaseRepo")
+  public static void injectSupabaseRepo(SafeNestFCMService instance,
+      SupabaseRepository supabaseRepo) {
+    instance.supabaseRepo = supabaseRepo;
   }
 
   @InjectedFieldSignature("com.safenest.child.core.services.SafeNestFCMService.dataStore")

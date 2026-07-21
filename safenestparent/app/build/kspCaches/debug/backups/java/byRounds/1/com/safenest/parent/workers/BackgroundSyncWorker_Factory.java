@@ -3,7 +3,7 @@ package com.safenest.parent.workers;
 import android.content.Context;
 import androidx.work.WorkerParameters;
 import com.safenest.parent.data.local.ParentDataStore;
-import com.safenest.parent.data.remote.FirestoreDataSource;
+import com.safenest.parent.data.remote.SupabaseDataSource;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Provider;
 import dagger.internal.Providers;
@@ -30,10 +30,10 @@ import javax.annotation.processing.Generated;
 public final class BackgroundSyncWorker_Factory {
   private final Provider<ParentDataStore> dataStoreProvider;
 
-  private final Provider<FirestoreDataSource> firestoreDataSourceProvider;
+  private final Provider<SupabaseDataSource> firestoreDataSourceProvider;
 
   public BackgroundSyncWorker_Factory(Provider<ParentDataStore> dataStoreProvider,
-      Provider<FirestoreDataSource> firestoreDataSourceProvider) {
+      Provider<SupabaseDataSource> firestoreDataSourceProvider) {
     this.dataStoreProvider = dataStoreProvider;
     this.firestoreDataSourceProvider = firestoreDataSourceProvider;
   }
@@ -44,17 +44,17 @@ public final class BackgroundSyncWorker_Factory {
 
   public static BackgroundSyncWorker_Factory create(
       javax.inject.Provider<ParentDataStore> dataStoreProvider,
-      javax.inject.Provider<FirestoreDataSource> firestoreDataSourceProvider) {
+      javax.inject.Provider<SupabaseDataSource> firestoreDataSourceProvider) {
     return new BackgroundSyncWorker_Factory(Providers.asDaggerProvider(dataStoreProvider), Providers.asDaggerProvider(firestoreDataSourceProvider));
   }
 
   public static BackgroundSyncWorker_Factory create(Provider<ParentDataStore> dataStoreProvider,
-      Provider<FirestoreDataSource> firestoreDataSourceProvider) {
+      Provider<SupabaseDataSource> firestoreDataSourceProvider) {
     return new BackgroundSyncWorker_Factory(dataStoreProvider, firestoreDataSourceProvider);
   }
 
   public static BackgroundSyncWorker newInstance(Context context, WorkerParameters params,
-      ParentDataStore dataStore, FirestoreDataSource firestoreDataSource) {
+      ParentDataStore dataStore, SupabaseDataSource firestoreDataSource) {
     return new BackgroundSyncWorker(context, params, dataStore, firestoreDataSource);
   }
 }

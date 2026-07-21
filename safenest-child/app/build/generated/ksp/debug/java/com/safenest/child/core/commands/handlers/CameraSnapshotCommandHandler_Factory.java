@@ -2,14 +2,15 @@ package com.safenest.child.core.commands.handlers;
 
 import android.content.Context;
 import com.safenest.child.core.capture.CameraCaptureManager;
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import com.safenest.child.data.remote.CloudinaryManager;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata("dagger.hilt.android.qualifiers.ApplicationContext")
@@ -22,7 +23,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class CameraSnapshotCommandHandler_Factory implements Factory<CameraSnapshotCommandHandler> {
   private final Provider<Context> contextProvider;
@@ -31,33 +35,41 @@ public final class CameraSnapshotCommandHandler_Factory implements Factory<Camer
 
   private final Provider<CloudinaryManager> cloudinaryManagerProvider;
 
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
   public CameraSnapshotCommandHandler_Factory(Provider<Context> contextProvider,
       Provider<CameraCaptureManager> cameraCaptureManagerProvider,
       Provider<CloudinaryManager> cloudinaryManagerProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
+      Provider<SupabaseRepository> supabaseRepoProvider) {
     this.contextProvider = contextProvider;
     this.cameraCaptureManagerProvider = cameraCaptureManagerProvider;
     this.cloudinaryManagerProvider = cloudinaryManagerProvider;
-    this.firebaseRepoProvider = firebaseRepoProvider;
+    this.supabaseRepoProvider = supabaseRepoProvider;
   }
 
   @Override
   public CameraSnapshotCommandHandler get() {
-    return newInstance(contextProvider.get(), cameraCaptureManagerProvider.get(), cloudinaryManagerProvider.get(), firebaseRepoProvider.get());
+    return newInstance(contextProvider.get(), cameraCaptureManagerProvider.get(), cloudinaryManagerProvider.get(), supabaseRepoProvider.get());
+  }
+
+  public static CameraSnapshotCommandHandler_Factory create(
+      javax.inject.Provider<Context> contextProvider,
+      javax.inject.Provider<CameraCaptureManager> cameraCaptureManagerProvider,
+      javax.inject.Provider<CloudinaryManager> cloudinaryManagerProvider,
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new CameraSnapshotCommandHandler_Factory(Providers.asDaggerProvider(contextProvider), Providers.asDaggerProvider(cameraCaptureManagerProvider), Providers.asDaggerProvider(cloudinaryManagerProvider), Providers.asDaggerProvider(supabaseRepoProvider));
   }
 
   public static CameraSnapshotCommandHandler_Factory create(Provider<Context> contextProvider,
       Provider<CameraCaptureManager> cameraCaptureManagerProvider,
       Provider<CloudinaryManager> cloudinaryManagerProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
-    return new CameraSnapshotCommandHandler_Factory(contextProvider, cameraCaptureManagerProvider, cloudinaryManagerProvider, firebaseRepoProvider);
+      Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new CameraSnapshotCommandHandler_Factory(contextProvider, cameraCaptureManagerProvider, cloudinaryManagerProvider, supabaseRepoProvider);
   }
 
   public static CameraSnapshotCommandHandler newInstance(Context context,
       CameraCaptureManager cameraCaptureManager, CloudinaryManager cloudinaryManager,
-      FirebaseRepository firebaseRepo) {
-    return new CameraSnapshotCommandHandler(context, cameraCaptureManager, cloudinaryManager, firebaseRepo);
+      SupabaseRepository supabaseRepo) {
+    return new CameraSnapshotCommandHandler(context, cameraCaptureManager, cloudinaryManager, supabaseRepo);
   }
 }

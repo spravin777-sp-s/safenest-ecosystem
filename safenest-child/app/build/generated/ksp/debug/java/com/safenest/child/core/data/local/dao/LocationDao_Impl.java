@@ -37,8 +37,6 @@ public final class LocationDao_Impl implements LocationDao {
 
   private final EntityInsertionAdapter<LocationEntity> __insertionAdapterOfLocationEntity;
 
-  private final SharedSQLiteStatement __preparedStmtOfDeleteOldUploaded;
-
   private final SharedSQLiteStatement __preparedStmtOfUpdateAddress;
 
   public LocationDao_Impl(@NonNull final RoomDatabase __db) {
@@ -47,7 +45,7 @@ public final class LocationDao_Impl implements LocationDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `locations` (`id`,`childId`,`latitude`,`longitude`,`accuracy`,`speed`,`altitude`,`address`,`placeName`,`zoneId`,`zoneName`,`networkType`,`wifiName`,`timestamp`,`isUploaded`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR IGNORE INTO `locations` (`id`,`childId`,`latitude`,`longitude`,`accuracy`,`speed`,`altitude`,`address`,`placeName`,`zoneId`,`zoneName`,`networkType`,`wifiName`,`timestamp`,`isUploaded`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -69,14 +67,6 @@ public final class LocationDao_Impl implements LocationDao {
         statement.bindLong(14, entity.getTimestamp());
         final int _tmp = entity.isUploaded() ? 1 : 0;
         statement.bindLong(15, _tmp);
-      }
-    };
-    this.__preparedStmtOfDeleteOldUploaded = new SharedSQLiteStatement(__db) {
-      @Override
-      @NonNull
-      public String createQuery() {
-        final String _query = "DELETE FROM locations WHERE isUploaded = 1 AND timestamp < ?";
-        return _query;
       }
     };
     this.__preparedStmtOfUpdateAddress = new SharedSQLiteStatement(__db) {
@@ -103,31 +93,6 @@ public final class LocationDao_Impl implements LocationDao {
           return _result;
         } finally {
           __db.endTransaction();
-        }
-      }
-    }, $completion);
-  }
-
-  @Override
-  public Object deleteOldUploaded(final long cutoff, final Continuation<? super Unit> $completion) {
-    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
-      @Override
-      @NonNull
-      public Unit call() throws Exception {
-        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldUploaded.acquire();
-        int _argIndex = 1;
-        _stmt.bindLong(_argIndex, cutoff);
-        try {
-          __db.beginTransaction();
-          try {
-            _stmt.executeUpdateDelete();
-            __db.setTransactionSuccessful();
-            return Unit.INSTANCE;
-          } finally {
-            __db.endTransaction();
-          }
-        } finally {
-          __preparedStmtOfDeleteOldUploaded.release(_stmt);
         }
       }
     }, $completion);

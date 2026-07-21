@@ -4,9 +4,10 @@ import com.safenest.child.core.data.DataStoreManager;
 import dagger.MembersInjector;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.InjectedFieldSignature;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @QualifierMetadata
 @DaggerGenerated
@@ -18,7 +19,10 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class SafeNestVpnService_MembersInjector implements MembersInjector<SafeNestVpnService> {
   private final Provider<RulesManager> rulesManagerProvider;
@@ -34,6 +38,12 @@ public final class SafeNestVpnService_MembersInjector implements MembersInjector
   public static MembersInjector<SafeNestVpnService> create(
       Provider<RulesManager> rulesManagerProvider, Provider<DataStoreManager> dataStoreProvider) {
     return new SafeNestVpnService_MembersInjector(rulesManagerProvider, dataStoreProvider);
+  }
+
+  public static MembersInjector<SafeNestVpnService> create(
+      javax.inject.Provider<RulesManager> rulesManagerProvider,
+      javax.inject.Provider<DataStoreManager> dataStoreProvider) {
+    return new SafeNestVpnService_MembersInjector(Providers.asDaggerProvider(rulesManagerProvider), Providers.asDaggerProvider(dataStoreProvider));
   }
 
   @Override

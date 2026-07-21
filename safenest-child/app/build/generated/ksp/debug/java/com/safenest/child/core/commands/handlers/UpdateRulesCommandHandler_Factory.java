@@ -1,13 +1,14 @@
 package com.safenest.child.core.commands.handlers;
 
 import com.safenest.child.core.enforcement.RulesManager;
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata
@@ -20,32 +21,41 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class UpdateRulesCommandHandler_Factory implements Factory<UpdateRulesCommandHandler> {
   private final Provider<RulesManager> rulesManagerProvider;
 
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
   public UpdateRulesCommandHandler_Factory(Provider<RulesManager> rulesManagerProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
+      Provider<SupabaseRepository> supabaseRepoProvider) {
     this.rulesManagerProvider = rulesManagerProvider;
-    this.firebaseRepoProvider = firebaseRepoProvider;
+    this.supabaseRepoProvider = supabaseRepoProvider;
   }
 
   @Override
   public UpdateRulesCommandHandler get() {
-    return newInstance(rulesManagerProvider.get(), firebaseRepoProvider.get());
+    return newInstance(rulesManagerProvider.get(), supabaseRepoProvider.get());
+  }
+
+  public static UpdateRulesCommandHandler_Factory create(
+      javax.inject.Provider<RulesManager> rulesManagerProvider,
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new UpdateRulesCommandHandler_Factory(Providers.asDaggerProvider(rulesManagerProvider), Providers.asDaggerProvider(supabaseRepoProvider));
   }
 
   public static UpdateRulesCommandHandler_Factory create(
       Provider<RulesManager> rulesManagerProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
-    return new UpdateRulesCommandHandler_Factory(rulesManagerProvider, firebaseRepoProvider);
+      Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new UpdateRulesCommandHandler_Factory(rulesManagerProvider, supabaseRepoProvider);
   }
 
   public static UpdateRulesCommandHandler newInstance(RulesManager rulesManager,
-      FirebaseRepository firebaseRepo) {
-    return new UpdateRulesCommandHandler(rulesManager, firebaseRepo);
+      SupabaseRepository supabaseRepo) {
+    return new UpdateRulesCommandHandler(rulesManager, supabaseRepo);
   }
 }

@@ -20,10 +20,6 @@ public abstract class Hilt_SafeNestFCMService extends FirebaseMessagingService i
 
   private boolean injected = false;
 
-  Hilt_SafeNestFCMService() {
-    super();
-  }
-
   @CallSuper
   @Override
   public void onCreate() {

@@ -1,13 +1,14 @@
 package com.safenest.child.core.commands.handlers;
 
 import android.content.Context;
-import com.safenest.child.core.firebase.FirebaseRepository;
+import com.safenest.child.core.supabase.SupabaseRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
+import dagger.internal.Provider;
+import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @ScopeMetadata
 @QualifierMetadata("dagger.hilt.android.qualifiers.ApplicationContext")
@@ -20,31 +21,40 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast",
+    "deprecation",
+    "nullness:initialization.field.uninitialized"
 })
 public final class LockDeviceCommandHandler_Factory implements Factory<LockDeviceCommandHandler> {
   private final Provider<Context> contextProvider;
 
-  private final Provider<FirebaseRepository> firebaseRepoProvider;
+  private final Provider<SupabaseRepository> supabaseRepoProvider;
 
   public LockDeviceCommandHandler_Factory(Provider<Context> contextProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
+      Provider<SupabaseRepository> supabaseRepoProvider) {
     this.contextProvider = contextProvider;
-    this.firebaseRepoProvider = firebaseRepoProvider;
+    this.supabaseRepoProvider = supabaseRepoProvider;
   }
 
   @Override
   public LockDeviceCommandHandler get() {
-    return newInstance(contextProvider.get(), firebaseRepoProvider.get());
+    return newInstance(contextProvider.get(), supabaseRepoProvider.get());
+  }
+
+  public static LockDeviceCommandHandler_Factory create(
+      javax.inject.Provider<Context> contextProvider,
+      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new LockDeviceCommandHandler_Factory(Providers.asDaggerProvider(contextProvider), Providers.asDaggerProvider(supabaseRepoProvider));
   }
 
   public static LockDeviceCommandHandler_Factory create(Provider<Context> contextProvider,
-      Provider<FirebaseRepository> firebaseRepoProvider) {
-    return new LockDeviceCommandHandler_Factory(contextProvider, firebaseRepoProvider);
+      Provider<SupabaseRepository> supabaseRepoProvider) {
+    return new LockDeviceCommandHandler_Factory(contextProvider, supabaseRepoProvider);
   }
 
   public static LockDeviceCommandHandler newInstance(Context context,
-      FirebaseRepository firebaseRepo) {
-    return new LockDeviceCommandHandler(context, firebaseRepo);
+      SupabaseRepository supabaseRepo) {
+    return new LockDeviceCommandHandler(context, supabaseRepo);
   }
 }
