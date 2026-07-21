@@ -1,0 +1,35 @@
+name: Auto-Heal Purge
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auto-heal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Grant execute permission for gradlew
+        run: |
+          chmod +x safenestparent/gradlew
+          chmod +x safenest-child/gradlew
+      - name: Run Mass Purge Script
+        run: python mass_purge.py
+      - name: Commit and Push Fixes
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -m "Auto-Heal: Forcefully purged legacy Phase 1 dependencies" || echo "No changes to commit"
+          git push
