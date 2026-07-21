@@ -27,12 +27,12 @@ class LiveViewModel @Inject constructor(
         currentCommandId = commandId
         
         viewModelScope.launch {
-//             liveKitManager.connect(
-//                 channelId = commandId,
-//                 identity = "parent_viewer_${System.currentTimeMillis()}",
-//                 onConnected = { },
+            liveKitManager.connect(
+                channelId = commandId,
+                identity = "parent_viewer_${System.currentTimeMillis()}",
+                onConnected = { },
                 onDisconnected = { }
-//             )
+            )
         }
 
         viewModelScope.launch {
@@ -44,6 +44,6 @@ class LiveViewModel @Inject constructor(
 
     override fun onCleared() {
         super.onCleared()
-//         liveKitManager.disconnect()
+        liveKitManager.disconnect()
     }
 }

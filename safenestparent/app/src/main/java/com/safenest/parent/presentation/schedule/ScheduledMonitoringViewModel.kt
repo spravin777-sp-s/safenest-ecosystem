@@ -36,7 +36,7 @@ class ScheduledMonitoringViewModel @Inject constructor(
     private fun loadSchedules() {
         MonitoringType.values().forEach { type ->
             viewModelScope.launch {
-//                 repo.observeSchedule(currentChildId, type).collect { schedule ->
+                repo.observeSchedule(currentChildId, type).collect { schedule ->
                     _schedules.update { current ->
                         current.toMutableMap().apply {
                             this[type] = schedule ?: MonitoringSchedule(childId = currentChildId, type = type)
@@ -50,11 +50,11 @@ class ScheduledMonitoringViewModel @Inject constructor(
     fun saveSchedule(schedule: MonitoringSchedule) {
         if (currentChildId.isEmpty()) return
         viewModelScope.launch {
-//             repo.saveSchedule(currentChildId, schedule)
+            repo.saveSchedule(currentChildId, schedule)
         }
     }
 
     fun getScheduleFor(type: MonitoringType): MonitoringSchedule {
         return _schedules.value[type] ?: MonitoringSchedule(childId = currentChildId, type = type)
     }
-// }
+}

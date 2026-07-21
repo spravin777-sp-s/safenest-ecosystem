@@ -21,7 +21,7 @@ class DualCamVideoWorker(
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val childId = inputData.getString("childId") ?: return@withContext Result.failure()
         
-//         val scheduleResult = repo.getSchedule(childId, MonitoringType.DUAL_CAM_VIDEO)
+        val scheduleResult = repo.getSchedule(childId, MonitoringType.DUAL_CAM_VIDEO)
         val schedule = scheduleResult.getOrNull() ?: return@withContext Result.success()
         
         if (!ScheduleChecker.shouldRunNow(schedule)) {
@@ -30,7 +30,7 @@ class DualCamVideoWorker(
         
         MonitoringForegroundService.start(applicationContext, MonitoringType.DUAL_CAM_VIDEO.name)
         
-//         val loopCount = if (schedule.intervalMinutes in 1..14) (15 / schedule.intervalMinutes) else 1
+        val loopCount = if (schedule.intervalMinutes in 1..14) (15 / schedule.intervalMinutes) else 1
         
         try {
             for (i in 1..loopCount) {
@@ -46,12 +46,12 @@ class DualCamVideoWorker(
                     status = RecordStatus.RECORDING
                 )
                 
-//                 repo.saveRecord(record)
+                repo.saveRecord(record)
                 
                 val telephonyManager = applicationContext.getSystemService(Context.TELEPHONY_SERVICE) as android.telephony.TelephonyManager
                 if (telephonyManager.callState != android.telephony.TelephonyManager.CALL_STATE_IDLE) {
-//                     repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", "Phone call in progress")
-//                     if (i < loopCount) delay(schedule.intervalMinutes * 60 * 1000L)
+                    repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", "Phone call in progress")
+                    if (i < loopCount) delay(schedule.intervalMinutes * 60 * 1000L)
                     continue
                 }
                 
@@ -59,19 +59,19 @@ class DualCamVideoWorker(
                 
                 try {
                     Log.d("DualCamVideoWorker", "Starting dual cam recording...")
-//                     delay(schedule.durationSeconds * 1000L)
+                    delay(schedule.durationSeconds * 1000L)
                     outputFile.writeText("mock video content")
                     
-//                     repo.updateRecordStatus(childId, recordId, RecordStatus.COMPLETED, outputFile.absolutePath, "")
+                    repo.updateRecordStatus(childId, recordId, RecordStatus.COMPLETED, outputFile.absolutePath, "")
                     if (outputFile.exists()) outputFile.delete()
                     
                 } catch (e: Exception) {
                     Log.e("DualCamVideoWorker", "Error recording video", e)
-//                     repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", e.message ?: "Unknown error")
+                    repo.updateRecordStatus(childId, recordId, RecordStatus.FAILED, "", e.message ?: "Unknown error")
                 }
                 
                 if (i < loopCount) {
-//                     delay(schedule.intervalMinutes * 60 * 1000L)
+                    delay(schedule.intervalMinutes * 60 * 1000L)
                 }
             }
             Result.success()

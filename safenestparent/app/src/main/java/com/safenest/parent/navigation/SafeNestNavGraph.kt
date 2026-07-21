@@ -300,47 +300,47 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
             // Alerts
             composable(Screen.Alerts.route) {
                 AlertsScreen(
-//                     onNavigateToMessages = { platform, contactId ->
-//                         navController.navigate(Screen.Sms.route + "?platform=$platform&contactId=$contactId")
-//                     },
-//                     onNavigateToLocation = { lat, lng ->
-//                         navController.navigate(Screen.Location.route + "?lat=$lat&lng=$lng")
-//                     },
-//                     onNavigateToAppLimits = {
-//                         navController.navigate(Screen.AppLimits.route)
-//                     },
-//                     onNavigateToInstalledApps = {
-//                         navController.navigate(Screen.InstalledApps.route)
-//                     }
-//                 )
-//             }
-//             composable(Screen.Keywords.route) { KeywordsScreen() }
+                    onNavigateToMessages = { platform, contactId ->
+                        navController.navigate(Screen.Sms.route + "?platform=$platform&contactId=$contactId")
+                    },
+                    onNavigateToLocation = { lat, lng ->
+                        navController.navigate(Screen.Location.route + "?lat=$lat&lng=$lng")
+                    },
+                    onNavigateToAppLimits = {
+                        navController.navigate(Screen.AppLimits.route)
+                    },
+                    onNavigateToInstalledApps = {
+                        navController.navigate(Screen.InstalledApps.route)
+                    }
+                )
+            }
+            composable(Screen.Keywords.route) { KeywordsScreen() }
 
             // Reports
-//             composable(Screen.Reports.route) { ReportsScreen() }
-//             composable(Screen.ActivityLog.route) { MasterLogScreen() }
+            composable(Screen.Reports.route) { ReportsScreen() }
+            composable(Screen.ActivityLog.route) { MasterLogScreen() }
 
             // Device
-//             composable(Screen.DeviceInfo.route) { DeviceInfoScreen() }
+            composable(Screen.DeviceInfo.route) { DeviceInfoScreen() }
 
             // Family & Settings
-//             composable(Screen.Chat.route) { FamilyChatScreen() }
-//             composable(Screen.SOS.route) { SosCenterScreen() }
-//             composable(Screen.Settings.route) {
+            composable(Screen.Chat.route) { FamilyChatScreen() }
+            composable(Screen.SOS.route) { SosCenterScreen() }
+            composable(Screen.Settings.route) {
                 SettingsScreen(
                     onLogout = {
                         rootNavController.navigate(Screen.Login.route) {
                             popUpTo(0) { inclusive = true }
                         }
-//                     }
-//                 )
-//             }
-//         }
-//     }
+                    }
+                )
+            }
+        }
+    }
 
-//     val isFullScreenRoute = currentRoute == Screen.Controls.route || currentRoute.startsWith(Screen.LiveActivity.route.substringBefore("?"))
+    val isFullScreenRoute = currentRoute == Screen.Controls.route || currentRoute.startsWith(Screen.LiveActivity.route.substringBefore("?"))
 
-//     androidx.compose.foundation.layout.Box(modifier = Modifier.fillMaxSize()) {
+    androidx.compose.foundation.layout.Box(modifier = Modifier.fillMaxSize()) {
         if (isLandscape) {
             // macOS Landscape Desktop Layout
             Row(
@@ -446,62 +446,62 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
                     }
                 )
             }
-//         }
-//     }
-// }
+        }
+    }
+}
 
 // ── IMPLEMENTED SCREENS ──
 
 @Composable
 fun CallsScreen() {
     com.safenest.parent.presentation.stubs.ImplementedCallsScreen()
-// }
+}
 
 @Composable
 fun InstalledAppsScreen() {
     com.safenest.parent.presentation.stubs.ImplementedInstalledAppsScreen()
-// }
+}
 
 @Composable
 fun LocationHistoryScreen() {
     com.safenest.parent.presentation.locationhistory.LocationHistoryScreen()
-// }
+}
 
-// @Composable
-// fun GeofenceScreen() {
-//     com.safenest.parent.presentation.stubs.ImplementedGeofenceScreen()
-// }
+@Composable
+fun GeofenceScreen() {
+    com.safenest.parent.presentation.stubs.ImplementedGeofenceScreen()
+}
 
-// @Composable
-// fun AppLimitsScreen() {
-//     com.safenest.parent.presentation.limits.AppLimitsScreen()
-// }
+@Composable
+fun AppLimitsScreen() {
+    com.safenest.parent.presentation.limits.AppLimitsScreen()
+}
 
-// @Composable
-// fun SchedulesScreen() {
-//     com.safenest.parent.presentation.stubs.ImplementedSchedulesScreen()
-// }
+@Composable
+fun SchedulesScreen() {
+    com.safenest.parent.presentation.stubs.ImplementedSchedulesScreen()
+}
 
-// @Composable
-// fun DeviceInfoScreen() {
-//     com.safenest.parent.presentation.device.DeviceHealthScreen()
-// }
+@Composable
+fun DeviceInfoScreen() {
+    com.safenest.parent.presentation.device.DeviceHealthScreen()
+}
 
-// @Composable
-// fun SosCenterScreen() {
-//     com.safenest.parent.presentation.stubs.ImplementedSosCenterScreen()
-// }
+@Composable
+fun SosCenterScreen() {
+    com.safenest.parent.presentation.stubs.ImplementedSosCenterScreen()
+}
 
-// @Composable
-// fun ComingSoonScreen(title: String) {
-//     Box(
-//         modifier = Modifier.fillMaxSize(),
-//         contentAlignment = Alignment.Center
-//     ) {
-//         EmptyState(
-//             icon = Icons.Default.Construction,
-//             title = title,
-//             subtitle = "This section is coming soon. The features are being finalized for parental monitoring."
-//         )
-//     }
-// }
+@Composable
+fun ComingSoonScreen(title: String) {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        EmptyState(
+            icon = Icons.Default.Construction,
+            title = title,
+            subtitle = "This section is coming soon. The features are being finalized for parental monitoring."
+        )
+    }
+}

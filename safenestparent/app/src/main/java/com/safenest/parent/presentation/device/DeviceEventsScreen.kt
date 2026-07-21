@@ -114,7 +114,7 @@ fun DeviceEventCard(event: DeviceEvent) {
           color = MaterialTheme.colorScheme.onBackground
         )
         Spacer(modifier = Modifier.height(4.dp))
-//         event.detail.forEach { (key, value) ->
+        event.detail.forEach { (key, value) ->
           Text(
             "$key: $value",
             style = MaterialTheme.typography.bodySmall,
@@ -130,4 +130,4 @@ fun DeviceEventCard(event: DeviceEvent) {
       }
     }
   }
-// }
+}
