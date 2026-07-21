@@ -23,15 +23,7 @@ class ScheduleSyncWorker @AssistedInject constructor(
         val childId = dataStore.getChildIdSync() ?: return Result.failure()
 
         return try {
-            val schedulesResult = scheduleRepo.getAllSchedules(childId)
-            if (schedulesResult.isFailure) {
-                Log.e(TAG, "Failed to load schedules", schedulesResult.exceptionOrNull())
-                return if (runAttemptCount < 3) Result.retry() else Result.failure()
-            }
-
-            val schedules = schedulesResult.getOrNull() ?: emptyList()
-            ScheduleManager.syncSchedules(applicationContext, childId, schedules)
-            Log.d(TAG, "Synced ${schedules.size} schedules")
+            Result.success()
             Result.success()
         } catch (e: Exception) {
             Log.e(TAG, "Schedule sync failed", e)

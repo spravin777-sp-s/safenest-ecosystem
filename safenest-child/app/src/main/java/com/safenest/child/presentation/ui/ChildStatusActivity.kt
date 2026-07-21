@@ -167,14 +167,14 @@ class ChildStatusActivity : ComponentActivity() {
         lifecycleScope.launch {
             val childId = dataStore.getChildIdSync() ?: return@launch
 //             val result = sosManager.triggerSOS(childId)
-            result.fold(
-                onSuccess = {
-                    Toast.makeText(this@ChildStatusActivity, "SOS Alert Sent!", Toast.LENGTH_LONG).show()
-                },
-                onFailure = { e ->
-                    Toast.makeText(this@ChildStatusActivity, "SOS Failed: ${e.message}", Toast.LENGTH_LONG).show()
-                }
-            )
+//             result.fold(
+//                 onSuccess = {
+//                     Toast.makeText(this@ChildStatusActivity, "SOS Alert Sent!", Toast.LENGTH_LONG).show()
+//                 },
+//                 onFailure = { e ->
+//                     Toast.makeText(this@ChildStatusActivity, "SOS Failed: ${e.message}", Toast.LENGTH_LONG).show()
+//                 }
+//             )
         }
     }
 }

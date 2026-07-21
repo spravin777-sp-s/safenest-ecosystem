@@ -299,20 +299,7 @@ fun MainAppScreen(rootNavController: NavController, startScreen: String? = null)
 
             // Alerts
             composable(Screen.Alerts.route) {
-                AlertsScreen(
-                    onNavigateToMessages = { platform, contactId ->
-                        navController.navigate(Screen.Sms.route + "?platform=$platform&contactId=$contactId")
-                    },
-                    onNavigateToLocation = { lat, lng ->
-                        navController.navigate(Screen.Location.route + "?lat=$lat&lng=$lng")
-                    },
-                    onNavigateToAppLimits = {
-                        navController.navigate(Screen.AppLimits.route)
-                    },
-                    onNavigateToInstalledApps = {
-                        navController.navigate(Screen.InstalledApps.route)
-                    }
-                )
+                AlertsScreen()
             }
             composable(Screen.Keywords.route) { KeywordsScreen() }
 

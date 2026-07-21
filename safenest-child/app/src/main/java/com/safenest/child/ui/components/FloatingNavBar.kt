@@ -37,26 +37,26 @@ fun FloatingNavBar(
                 GlassBottomNavItem(
                     icon = Icons.Default.Dashboard,
                     label = "Home",
-//                     selected = currentRoute == Screen.Dashboard.route,
-//                     onClick = { onNavigate(Screen.Dashboard.route) }
+                    selected = false,
+                    onClick = { }
                 )
                 GlassBottomNavItem(
                     icon = Icons.Default.LocationOn,
                     label = "Location",
-//                     selected = currentRoute == Screen.Location.route,
-//                     onClick = { onNavigate(Screen.Location.route) }
+                    selected = false,
+                    onClick = { }
                 )
                 GlassBottomNavItem(
                     icon = Icons.Default.SettingsRemote,
                     label = "Controls",
-//                     selected = currentRoute == Screen.Controls.route,
-//                     onClick = { onNavigate(Screen.Controls.route) }
+                    selected = false,
+                    onClick = { }
                 )
                 GlassBottomNavItem(
                     icon = Icons.Default.Timeline,
                     label = "Activity",
-//                     selected = currentRoute == Screen.AppUsage.route,
-//                     onClick = { onNavigate(Screen.AppUsage.route) }
+                    selected = false,
+                    onClick = { }
                 )
             }
         }

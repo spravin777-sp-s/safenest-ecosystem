@@ -114,13 +114,11 @@ fun DeviceEventCard(event: DeviceEvent) {
           color = MaterialTheme.colorScheme.onBackground
         )
         Spacer(modifier = Modifier.height(4.dp))
-        event.detail.forEach { (key, value) ->
-          Text(
-            "$key: $value",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-          )
-        }
+        Text(
+          event.detail,
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
           format.format(Date(event.timestamp)),

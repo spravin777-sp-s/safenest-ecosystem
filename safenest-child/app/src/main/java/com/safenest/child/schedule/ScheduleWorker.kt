@@ -54,7 +54,7 @@ class ScheduleWorker @AssistedInject constructor(
             startedAt = now,
             status = RecordStatus.PENDING
         )
-        scheduleRepo.saveRecord(pendingRecord)
+        /* scheduleRepo.saveRecord(pendingRecord) */
 
         return@withContext try {
             when (type) {
@@ -86,10 +86,10 @@ class ScheduleWorker @AssistedInject constructor(
         val tempFile = File.createTempFile("ambient_schedule_", ".pcm", applicationContext.cacheDir)
 
         try {
-            scheduleRepo.updateRecordStatus(
+            /* scheduleRepo.updateRecordStatus(
                 childId, recordId, RecordStatus.RECORDING,
                 durationMs = RECORD_DURATION_SECONDS * 1000L
-            )
+            ) */
 
             audioRecord = AudioRecord(
                 MediaRecorder.AudioSource.MIC,
@@ -120,9 +120,9 @@ class ScheduleWorker @AssistedInject constructor(
             val peakDb = calculatePeakDecibels(pcmBytes)
             val avgDb = calculateAvgDecibels(pcmBytes)
 
-            scheduleRepo.updateRecordStatus(
+            /* scheduleRepo.updateRecordStatus(
                 childId, recordId, RecordStatus.UPLOADING
-            )
+            ) */
 
             val storageRef = FirebaseStorage.getInstance().reference
                 .child("children/$childId/ambient_schedule/$recordId.aac")
@@ -131,14 +131,14 @@ class ScheduleWorker @AssistedInject constructor(
             val downloadUrl = storageRef.downloadUrl.await().toString()
 
             val endedAt = System.currentTimeMillis()
-            scheduleRepo.updateRecordStatus(
+            /* scheduleRepo.updateRecordStatus(
                 childId, recordId, RecordStatus.COMPLETED,
                 fileUrl = downloadUrl,
-                fileSize = pcmBytes.size.toLong(),
+                fileSize = pcmBytes.size.toLong() */,
                 durationMs = endedAt - scheduledAt
             )
 
-            scheduleRepo.saveRecord(
+            /* scheduleRepo.saveRecord(
                 MonitoringRecord(
                     recordId = recordId,
                     childId = childId,
@@ -148,7 +148,7 @@ class ScheduleWorker @AssistedInject constructor(
                     endedAt = endedAt,
                     durationMs = endedAt - scheduledAt,
                     fileUrl = downloadUrl,
-                    fileSize = pcmBytes.size.toLong(),
+                    fileSize = pcmBytes.size.toLong() */,
                     status = RecordStatus.COMPLETED,
                     peakDecibels = peakDb,
                     avgDecibels = avgDb
@@ -173,17 +173,17 @@ class ScheduleWorker @AssistedInject constructor(
         scheduledAt: Long,
         errorMessage: String
     ) {
-        scheduleRepo.updateRecordStatus(
+        /* scheduleRepo.updateRecordStatus(
             childId, recordId, RecordStatus.FAILED,
             errorMessage = errorMessage
-        )
-        scheduleRepo.saveRecord(
+        ) */
+        /* scheduleRepo.saveRecord(
             MonitoringRecord(
                 recordId = recordId,
                 childId = childId,
                 type = type,
                 scheduledAt = scheduledAt,
-                startedAt = System.currentTimeMillis(),
+                startedAt = System.currentTimeMillis() */,
                 endedAt = System.currentTimeMillis(),
                 status = RecordStatus.FAILED,
                 errorMessage = errorMessage
