@@ -2,7 +2,7 @@ package com.safenest.child.pairing
 
 import com.safenest.child.constants.FirebaseConstants
 import android.util.Log
-import com.google.firebase.auth.FirebaseAuth
+
 import com.google.firebase.messaging.FirebaseMessaging
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.tasks.await
@@ -10,21 +10,11 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class PairingManager @Inject constructor(
-    
-    private val auth: FirebaseAuth
-) {
+class PairingManager @Inject constructor() {
     data class PairResult(val childId: String, val parentId: String)
 
     suspend fun pairDevice(code: String, childName: String): Result<PairResult> {
         return try {
-            Log.d(TAG, "Attempting to pair device with code: $code")
-
-            val user = auth.currentUser
-            if (user == null) {
-                return Result.failure(Exception("Not logged in. Please sign in first."))
-            }
-            Log.d(TAG, "Authenticated as uid=${user.uid}, email=${user.email}")
 
             // firestore.enableNetwork().await()
             delay(500)
