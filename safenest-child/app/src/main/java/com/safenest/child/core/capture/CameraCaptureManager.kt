@@ -81,8 +81,9 @@ class CameraCaptureManager @Inject constructor(
                             buffer.get(bytes)
                             image.close()
                             val decoded = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                            val scaled = decoded?.let { scaleDown(it, 720f) }
                             cleanup()
-                            if (continuation.isActive) continuation.resume(decoded)
+                            if (continuation.isActive) continuation.resume(scaled)
                         } else {
                             cleanup()
                             if (continuation.isActive) continuation.resume(null)
@@ -170,6 +171,12 @@ class CameraCaptureManager @Inject constructor(
         return cameraManager.cameraIdList.firstOrNull { id ->
             cameraManager.getCameraCharacteristics(id).get(CameraCharacteristics.LENS_FACING) == facing
         }
+    }
+
+    private fun scaleDown(bitmap: Bitmap, maxDimension: Float): Bitmap {
+        val ratio = Math.min(maxDimension / bitmap.width.toFloat(), maxDimension / bitmap.height.toFloat())
+        if (ratio >= 1.0f) return bitmap
+        return Bitmap.createScaledBitmap(bitmap, Math.round(bitmap.width * ratio), Math.round(bitmap.height * ratio), true)
     }
 
     companion object {
