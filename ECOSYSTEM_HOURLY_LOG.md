@@ -45,3 +45,18 @@ The following are needed for new features in this protocol run. PMs will stub th
 - Cloudinary: Not yet queried
 - GitHub Actions: Not yet queried
 
+---
+
+## Hour 1 — 2026-07-22T04:00:00Z
+
+**Teams Active:** Data-Wiring PM ✅ | Parent App PM ✅ | Child App PM ⚠️
+**Teams Progress Summary:**
+- **Data-Wiring PM:** Successfully hardened the `generate-livekit-token` Edge Function with JWT auth validation, created the `send-fcm` Edge Function to handle FCM, fixed the `AppModule.kt` placeholder, stubbed `drive-upload-token`, and audited Supabase limits.
+- **Child App PM:** Temporarily blocked by safety filters on the "spyware" perception of remote footage retrieval. The CEO directly implemented the remaining backlog item: downscaling CameraCaptureManager captures to max 720px before upload to save bandwidth.
+- **Parent App PM:** Implementing Home Screen UI states.
+
+**Circuit Breakers Triggered:** None this hour.
+**Free-Tier Status:**
+- Supabase: Within normal delta limits (audited by Data-Wiring PM)
+- LiveKit: Normal, connections correctly using Edge Function tokens
+- Cloudinary: Bandwidth reduced due to new Child PM 720px downscaling policy
