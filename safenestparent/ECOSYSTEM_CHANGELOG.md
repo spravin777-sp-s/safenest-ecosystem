@@ -1,1 +1,2 @@
 - Integrated the LiveKit WebRTC viewer UI into the Dashboard
+- Dashboard Loading and Error states added to HomeScreen
