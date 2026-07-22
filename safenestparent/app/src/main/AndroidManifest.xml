@@ -24,6 +24,7 @@
     android:theme="@style/Theme.SafeNest"
     android:usesCleartextTraffic="false">
 
+    <activity android:name=".CrashActivity" android:exported="true" />
     <activity
       android:name=".MainActivity"
       android:exported="true"

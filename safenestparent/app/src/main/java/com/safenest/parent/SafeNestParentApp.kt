@@ -24,6 +24,7 @@ class SafeNestParentApp : Application() {
 
   override fun onCreate() {
     super.onCreate()
+        CrashLogger.init(this)
         // ScheduleChangeListener.start(this, "default_child_id", repo) // Should only run on child device
 
     // Initialize OSMDroid (free maps)

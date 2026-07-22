@@ -1,23 +1,31 @@
 package com.safenest.parent
 
-import android.os.Environment
-import java.io.File
+import android.content.Context
+import android.content.Intent
+import android.util.Log
 import java.io.PrintWriter
 import java.io.StringWriter
 
 object CrashLogger {
-    fun init() {
+    fun init(context: Context) {
         val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, exception ->
             try {
                 val sw = StringWriter()
                 exception.printStackTrace(PrintWriter(sw))
-                val logFile = File(Environment.getExternalStorageDirectory(), "crash.txt")
-                logFile.writeText("CRASH on thread ${thread.name}:\n$sw")
+                val log = "CRASH on thread ${thread.name}:\n$sw"
+                Log.e("SafeNestCrash", log)
+                
+                val intent = Intent(context, CrashActivity::class.java).apply {
+                    putExtra("crash_log", log)
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                }
+                context.startActivity(intent)
             } catch (e: Exception) {
                 // Ignore
             }
-            defaultHandler?.uncaughtException(thread, exception)
+            android.os.Process.killProcess(android.os.Process.myPid())
+            System.exit(1)
         }
     }
 }
