@@ -2,10 +2,8 @@
   "rules": {
     "liveSessions": {
       "$sessionId": {
-        "agoraToken": {
-          ".read": "auth != null",
-          ".write": false
-        }
+        ".read": "auth != null",
+        ".write": "auth != null"
       }
     }
   }

@@ -18,7 +18,6 @@ object CertificatePinning {
         //     .add("*.googleapis.com", GOOGLE_PIN)
         //     .add("*.firebaseapp.com", FIREBASE_PIN)
         //     .add("*.cloudinary.com", CLOUDINARY_PIN)
-        //     .add("*.agora.io", AGORA_PIN)
         //     .build()
 
         val versionInterceptor = Interceptor { chain ->

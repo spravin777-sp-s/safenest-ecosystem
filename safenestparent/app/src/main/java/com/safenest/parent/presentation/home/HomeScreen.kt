@@ -27,6 +27,7 @@ import androidx.compose.foundation.background
 import com.safenest.parent.data.remote.MasterLogEntry
 import java.text.SimpleDateFormat
 import java.util.Locale
+import com.safenest.parent.presentation.live.LiveStreamScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,6 +45,7 @@ fun HomeScreen(
   val currentAddress by viewModel.currentAddress.collectAsState()
   val unreadAlerts by viewModel.unreadAlertCount.collectAsState()
   val pairingCode by viewModel.pairingCode.collectAsState()
+  val liveKitToken by viewModel.liveKitToken.collectAsState()
 
   fun formatTimestamp(timestamp: Long): String {
     if (timestamp == 0L) return ""
@@ -91,6 +93,29 @@ fun HomeScreen(
             currentApp = liveStatus.currentApp,
             onTap = onNavigateToLocation
           )
+        }
+
+        if (liveKitToken != null) {
+            item {
+              GlassCard(padding = 0.dp) {
+                  Column(modifier = Modifier.fillMaxWidth()) {
+                      Text(
+                          "Live WebRTC Monitor",
+                          style = MaterialTheme.typography.titleMedium,
+                          fontWeight = FontWeight.Bold,
+                          color = MaterialTheme.colorScheme.onBackground,
+                          modifier = Modifier.padding(20.dp)
+                      )
+                      Box(modifier = Modifier.fillMaxWidth().height(250.dp).clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))) {
+                          LiveStreamScreen(
+                              url = viewModel.liveKitUrl,
+                              token = liveKitToken!!,
+                              modifier = Modifier.fillMaxSize()
+                          )
+                      }
+                  }
+              }
+            }
         }
 
         item {

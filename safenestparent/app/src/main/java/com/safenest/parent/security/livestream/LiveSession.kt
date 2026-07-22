@@ -7,7 +7,6 @@ data class LiveSession(
     val childId: String,
     val mode: LiveStreamMode,
     val encryptionKey: String,
-    val agoraToken: String = "",
     val createdAt: Long,
     val expiresAt: Long
 )

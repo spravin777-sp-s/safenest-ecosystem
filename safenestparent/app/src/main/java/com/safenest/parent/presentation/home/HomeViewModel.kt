@@ -13,6 +13,7 @@ import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.data.remote.NominatimGeocoder
 import com.safenest.parent.presentation.models.TimelineItem
 import com.safenest.parent.presentation.models.TodayStats
+import com.safenest.parent.services.LiveKitManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -26,7 +27,8 @@ class HomeViewModel @Inject constructor(
   private val firestoreDataSource: SupabaseDataSource,
   private val logRepository: com.safenest.parent.data.remote.LogRepository,
   private val dataStore: ParentDataStore,
-  private val geocoder: NominatimGeocoder
+  private val geocoder: NominatimGeocoder,
+  private val liveKitManager: LiveKitManager
 ) : ViewModel() {
 
   private val _childId = MutableStateFlow("")
@@ -71,10 +73,18 @@ class HomeViewModel @Inject constructor(
   val pairingCode: StateFlow<String> = dataStore.pairingCodeFlow
     .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
 
+  private val _liveKitToken = MutableStateFlow<String?>(null)
+  val liveKitToken: StateFlow<String?> = _liveKitToken.asStateFlow()
+
+  val liveKitUrl = liveKitManager.liveKitUrl
+
   init {
     viewModelScope.launch {
       val id = dataStore.getActiveChildId()
       _childId.value = id
+      
+      _liveKitToken.value = liveKitManager.getLiveKitToken(id, "parent_dashboard_${System.currentTimeMillis()}")
+      
       loadTodayStats(id)
       loadTodayTimeline(id)
 
