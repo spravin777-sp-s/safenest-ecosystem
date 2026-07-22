@@ -654,6 +654,7 @@ fun GlassBottomNavItem(
           indication = null,
           onClick = onClick
       )
+      .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
       .padding(horizontal = 6.dp, vertical = 4.dp)
   ) {
     Box {

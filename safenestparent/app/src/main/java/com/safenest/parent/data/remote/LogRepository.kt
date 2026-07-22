@@ -53,7 +53,11 @@ class LogRepository @Inject constructor(
     fun Query.applyCursorAndLimit(timestampField: String): Query {
       var q = this.orderBy(timestampField, Query.Direction.DESCENDING)
       if (cursor != null && cursor.lastTimestamp > 0L) {
-        q = q.whereLessThan(timestampField, cursor.lastTimestamp)
+        q = if (cursor.lastDocId.isNotEmpty()) {
+          q.startAfter(cursor.lastTimestamp, cursor.lastDocId)
+        } else {
+          q.startAfter(cursor.lastTimestamp)
+        }
       }
       return q.limit(limitPerCollection.toLong())
     }

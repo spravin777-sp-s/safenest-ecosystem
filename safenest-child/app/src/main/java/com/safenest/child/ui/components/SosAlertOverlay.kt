@@ -182,7 +182,7 @@ fun SosAlertOverlay(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.LocationOn,
-                            contentDescription = null,
+                            contentDescription = "Location Icon",
                             tint = DangerRed,
                             modifier = Modifier.size(18.dp)
                         )
@@ -239,13 +239,14 @@ fun SosAlertOverlay(
                             isAudioPlaying = !isAudioPlaying
                         },
                         modifier = Modifier
-                            .size(40.dp)
+                            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(DangerRed.copy(alpha = 0.2f))
                     ) {
                         Icon(
                             imageVector = if (isAudioPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                            contentDescription = if (isAudioPlaying) "Stop" else "Play",
+                            contentDescription = if (isAudioPlaying) "Stop Audio" else "Play Audio",
                             tint = DangerRed,
                             modifier = Modifier.size(24.dp)
                         )
@@ -279,7 +280,7 @@ fun SosAlertOverlay(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.Call,
-                            contentDescription = null,
+                            contentDescription = "Call Icon",
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -304,7 +305,7 @@ fun SosAlertOverlay(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.LocationOn,
-                            contentDescription = null,
+                            contentDescription = "Open Map Icon",
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -332,7 +333,7 @@ fun SosAlertOverlay(
             ) {
                 Icon(
                     imageVector = Icons.Filled.CheckCircle,
-                    contentDescription = null,
+                    contentDescription = "Resolve SOS Icon",
                     modifier = Modifier.size(20.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))

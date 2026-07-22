@@ -48,10 +48,7 @@ class SupabaseDataSource @Inject constructor(
             }
             order("timestamp", Order.DESCENDING)
             range(startAfter.toLong(), (startAfter + limit - 1).toLong())
-        
-            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
-            limit(50)
-    }.decodeList<Message>()
+        }.decodeList<Message>()
         return Pair(result, startAfter + result.size)
     }
 
@@ -63,10 +60,7 @@ class SupabaseDataSource @Inject constructor(
                 lt("startTime", endOfDay)
             }
             order("startTime", Order.ASCENDING)
-        
-            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
-            limit(50)
-    }.decodeList<AppSession>()
+        }.decodeList<AppSession>()
     }
 
     suspend fun getDailyUsage(childId: String, date: String): Map<String, UsageDaily> {
@@ -101,10 +95,7 @@ class SupabaseDataSource @Inject constructor(
                 lte("timestamp", endDate)
             }
             order("timestamp", Order.ASCENDING)
-        
-            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
-            limit(50)
-    }.decodeList<LocationPoint>()
+        }.decodeList<LocationPoint>()
     }
 
     fun observeGeofences(childId: String): Flow<List<GeofenceData>> = flow {
@@ -152,10 +143,7 @@ class SupabaseDataSource @Inject constructor(
             }
             order("startTime", Order.DESCENDING)
             range(startAfter.toLong(), (startAfter + limit - 1).toLong())
-        
-            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
-            limit(50)
-    }.decodeList<Call>()
+        }.decodeList<Call>()
         return Pair(result, startAfter + result.size)
     }
 
@@ -174,10 +162,7 @@ class SupabaseDataSource @Inject constructor(
             }
             order("timestamp", Order.DESCENDING)
             range(startAfter.toLong(), (startAfter + limit - 1).toLong())
-        
-            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
-            limit(50)
-    }.decodeList<WebHistory>()
+        }.decodeList<WebHistory>()
         return Pair(result, startAfter + result.size)
     }
 
@@ -194,10 +179,7 @@ class SupabaseDataSource @Inject constructor(
             }
             order("timestamp", Order.DESCENDING)
             range(startAfter.toLong(), (startAfter + limit - 1).toLong())
-        
-            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
-            limit(50)
-    }.decodeList<MediaCapture>()
+        }.decodeList<MediaCapture>()
         return Pair(result, startAfter + result.size)
     }
 
@@ -229,10 +211,7 @@ class SupabaseDataSource @Inject constructor(
         val result = client.postgrest["chat"].select {
             filter { eq("childId", childId) }
             order("timestamp", Order.ASCENDING)
-        
-            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
-            limit(50)
-    }.decodeList<ChatMessage>()
+        }.decodeList<ChatMessage>()
         emit(result)
     }
 
@@ -315,10 +294,7 @@ class SupabaseDataSource @Inject constructor(
         return client.postgrest["installedApps"].select {
             filter { eq("childId", childId) }
             order("installedAt", Order.DESCENDING)
-        
-            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
-            limit(50)
-    }.decodeList<InstalledApp>()
+        }.decodeList<InstalledApp>()
     }
 
     suspend fun approveApp(childId: String, packageName: String) {

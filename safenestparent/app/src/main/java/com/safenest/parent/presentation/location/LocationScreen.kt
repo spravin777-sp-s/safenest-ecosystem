@@ -4,6 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import com.safenest.parent.ui.components.minimumTouchTarget
+import com.safenest.parent.ui.components.scalePressEffect
+import com.safenest.parent.ui.components.automatedSemantics
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.*
@@ -148,7 +152,13 @@ fun LocationBottomSheetContent(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text("Location History", style = MaterialTheme.typography.titleLarge)
-            IconButton(onClick = onAddGeofence) {
+            IconButton(
+                onClick = onAddGeofence,
+                modifier = Modifier
+                    .minimumTouchTarget()
+                    .scalePressEffect(onClick = onAddGeofence)
+                    .automatedSemantics(label = "Add new geofence zone", role = androidx.compose.ui.semantics.Role.Button, onClick = onAddGeofence)
+            ) {
                 Icon(Icons.Default.Add, "Add Geofence")
             }
         }
@@ -157,14 +167,24 @@ fun LocationBottomSheetContent(
         Spacer(modifier = Modifier.height(16.dp))
         
         if (stops.isEmpty()) {
-            Text("No major stops detected today.", style = MaterialTheme.typography.bodyMedium)
+            com.safenest.parent.ui.components.EmptyGeofencesState(
+                onAddGeofence = onAddGeofence
+            )
         } else {
             LazyColumn {
-                items(stops) { stop ->
-                    com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), padding = 12.dp) {
-                        Column {
-                            Text(stop.address.ifEmpty { "Unknown Location" }, style = MaterialTheme.typography.titleMedium, color = com.safenest.parent.ui.theme.PrimaryText)
-                            Text("Stopped for ${stop.durationMinutes} mins", style = MaterialTheme.typography.bodySmall, color = com.safenest.parent.ui.theme.SecondaryText)
+                itemsIndexed(stops, key = { index, _ -> index }) { index, stop ->
+                    com.safenest.parent.ui.components.AnimatedListItem(index = index) {
+                        com.safenest.parent.ui.components.GlassCard(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp)
+                                .scalePressEffect(),
+                            padding = 12.dp
+                        ) {
+                            Column {
+                                Text(stop.address.ifEmpty { "Unknown Location" }, style = MaterialTheme.typography.titleMedium, color = com.safenest.parent.ui.theme.PrimaryText)
+                                Text("Stopped for ${stop.durationMinutes} mins", style = MaterialTheme.typography.bodySmall, color = com.safenest.parent.ui.theme.SecondaryText)
+                            }
                         }
                     }
                 }

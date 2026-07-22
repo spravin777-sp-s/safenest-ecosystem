@@ -56,6 +56,10 @@ class BatteryOptimizationManager @Inject constructor(
         }, filter)
     }
 
+    private var lastReportedPct: Int = -1
+    private var lastCharging: Boolean? = null
+    private var lastSystemSaver: Boolean? = null
+
     private fun updateState(intent: Intent?) {
         val batteryStatus: Intent? = intent ?: IntentFilter(Intent.ACTION_BATTERY_CHANGED).let {
             context.registerReceiver(null, it)
@@ -69,7 +73,13 @@ class BatteryOptimizationManager @Inject constructor(
         val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
         val isSystemSaver = powerManager?.isPowerSaveMode ?: false
 
-        _samplingPolicy.value = determinePolicy(pct, isCharging, isSystemSaver)
+        val isStateChanged = lastCharging != isCharging || lastSystemSaver != isSystemSaver
+        if (lastReportedPct == -1 || isStateChanged || Math.abs(pct - lastReportedPct) >= 5) {
+            lastReportedPct = pct
+            lastCharging = isCharging
+            lastSystemSaver = isSystemSaver
+            _samplingPolicy.value = determinePolicy(pct, isCharging, isSystemSaver)
+        }
     }
 
     private fun determinePolicy(pct: Int, isCharging: Boolean, isSystemSaver: Boolean): SamplingPolicy {

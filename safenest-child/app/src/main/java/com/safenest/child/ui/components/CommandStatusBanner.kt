@@ -131,7 +131,7 @@ fun CommandStatusBanner(
                 } else if (icon != null) {
                     Icon(
                         imageVector = icon,
-                        contentDescription = null,
+                        contentDescription = "Status icon",
                         tint = statusColor,
                         modifier = Modifier.size(18.dp)
                     )
@@ -162,7 +162,7 @@ fun CommandStatusBanner(
             if (state is CommandState.Done || state is CommandState.Failed) {
                 IconButton(
                     onClick = onDismiss,
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Close,

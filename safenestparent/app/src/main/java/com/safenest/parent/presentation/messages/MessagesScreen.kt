@@ -189,11 +189,7 @@ fun AllPlatformView(
     onContactTap: (String) -> Unit
 ) {
     if (messages.isEmpty()) {
-        EmptyState(
-            icon = Icons.Default.Message,
-            title = "No messages",
-            subtitle = "Social messages will appear here as your child chats."
-        )
+        com.safenest.parent.ui.components.EmptyMessagesState()
         return
     }
 
@@ -299,7 +295,18 @@ fun ConversationTile(
     val hasFlags = messages.any { it.aiFlags.isNotEmpty() }
     val platColor = platformColor(platform)
 
-    GlassCard(padding = 0.dp, onClick = onTap) {
+    GlassCard(
+        padding = 0.dp,
+        onClick = onTap,
+        modifier = Modifier
+            .minimumTouchTarget()
+            .scalePressEffect(onClick = onTap)
+            .com.safenest.parent.ui.components.automatedSemantics(
+                label = "Conversation with $contactName, ${messages.size} messages",
+                role = androidx.compose.ui.semantics.Role.Button,
+                onClick = onTap
+            )
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             verticalAlignment = Alignment.CenterVertically

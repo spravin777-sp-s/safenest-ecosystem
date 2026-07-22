@@ -14,6 +14,8 @@ import com.safenest.child.core.data.DataStoreManager
 import com.safenest.child.core.services.MainMonitoringService
 import com.safenest.child.core.worker.DataUploadWorker
 import com.safenest.child.core.worker.WatchdogWorker
+import com.safenest.child.sync.SyncManager
+import com.safenest.child.workers.SyncWorker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -53,7 +55,18 @@ class BootReceiver : BroadcastReceiver() {
             Log.e(TAG, "Failed to start service on boot", e)
         }
 
+        val syncManager = SyncManager(context.applicationContext)
+        syncManager.schedulePeriodicSync()
+
         val wm = WorkManager.getInstance(context)
+        wm.enqueueUniquePeriodicWork(
+            "sync_worker",
+            ExistingPeriodicWorkPolicy.UPDATE,
+            PeriodicWorkRequestBuilder<SyncWorker>(15, TimeUnit.MINUTES)
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .setBackoffCriteria(androidx.work.BackoffPolicy.EXPONENTIAL, 1, TimeUnit.MINUTES)
+                .build()
+        )
         wm.enqueueUniquePeriodicWork(
             "data_upload",
             ExistingPeriodicWorkPolicy.UPDATE,
@@ -68,7 +81,7 @@ class BootReceiver : BroadcastReceiver() {
             PeriodicWorkRequestBuilder<WatchdogWorker>(15, TimeUnit.MINUTES).build()
         )
 
-        Log.d(TAG, "WorkManager tasks scheduled")
+        Log.d(TAG, "WorkManager tasks scheduled including SyncWorker")
     }
 
     companion object {

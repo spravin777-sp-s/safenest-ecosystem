@@ -10,6 +10,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
+import io.github.jan.supabase.functions.functions
+import io.github.jan.supabase.functions.invoke
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -22,11 +28,17 @@ class LiveKitManager @Inject constructor(
     val room: StateFlow<Room?> = _room
 
     val liveKitUrl = "wss://safenest-y8gf7mhd.livekit.cloud"
-    val liveKitApiKey = "APIAk6RXutt3er4"
-    val liveKitApiSecret = "AjaRlhGRJncfj4K6Qfa9yChE4JyevfWrefXuCZM2abyE"
 
     suspend fun getLiveKitToken(channelId: String, identity: String): String {
-        return LiveKitTokenGenerator.generateToken(liveKitApiKey, liveKitApiSecret, channelId, identity, isPublisher = false)
+        val response = supabaseManager.primaryClient.functions.invoke("generate-livekit-token") {
+            body = buildJsonObject {
+                put("roomName", channelId)
+                put("participantName", identity)
+            }
+        }
+        val token = response.data<JsonObject>()["token"]?.jsonPrimitive?.content
+            ?: throw IllegalStateException("Failed to retrieve LiveKit token from Edge Function")
+        return token
     }
 
     suspend fun connect(

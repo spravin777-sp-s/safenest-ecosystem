@@ -331,15 +331,13 @@ fun HomeScreen(
 
         if (masterLogs.isEmpty()) {
           item {
-            EmptyState(
-              icon = Icons.Default.Timeline,
-              title = "No activity yet",
-              subtitle = "Master logs will appear here as your child uses their phone"
+            EmptyLogsState(
+              onRefresh = { viewModel.refresh() }
             )
           }
         } else {
-          items(masterLogs.take(15), key = { it.id }) { entry ->
-            AnimateFadeInUp(index = 0) {
+          itemsIndexed(masterLogs.take(15), key = { _, it -> it.id }) { index, entry ->
+            AnimatedListItem(index = index) {
               GlassLogEntry(
                 category = entry.category,
                 title = entry.title,

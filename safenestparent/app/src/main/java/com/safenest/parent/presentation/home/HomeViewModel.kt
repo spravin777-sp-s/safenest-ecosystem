@@ -22,11 +22,22 @@ import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 
+import com.safenest.parent.presentation.common.UiState
+
 sealed class HomeUiState {
     object Loading : HomeUiState()
     data class Success(val isOffline: Boolean = false) : HomeUiState()
     data class Error(val message: String) : HomeUiState()
+    object Empty : HomeUiState()
 }
+
+data class DashboardData(
+    val child: Child = Child(),
+    val status: ChildStatus = ChildStatus(),
+    val todayStats: TodayStats = TodayStats(),
+    val timeline: List<TimelineItem> = emptyList(),
+    val address: String = ""
+)
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -58,6 +69,9 @@ class HomeViewModel @Inject constructor(
 
   private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
   val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
+
+  private val _unifiedUiState = MutableStateFlow<UiState<DashboardData>>(UiState.Loading)
+  val unifiedUiState: StateFlow<UiState<DashboardData>> = _unifiedUiState.asStateFlow()
 
   // Today's quick stats
   private val _todayStats = MutableStateFlow(TodayStats())

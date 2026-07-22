@@ -37,7 +37,7 @@ fun EmptyState(
     ) {
         Icon(
             imageVector = icon,
-            contentDescription = null,
+            contentDescription = "$title empty state",
             tint = iconTint.copy(alpha = 0.5f),
             modifier = Modifier.size(64.dp)
         )

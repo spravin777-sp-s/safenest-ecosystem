@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import com.safenest.parent.presentation.common.UiState
+
 @HiltViewModel
 class AlertsViewModel @Inject constructor(
   private val firestoreDataSource: SupabaseDataSource,
@@ -22,6 +24,8 @@ class AlertsViewModel @Inject constructor(
 
   // All active alerts (realtime)
   private val _alerts = MutableStateFlow<List<Alert>>(emptyList())
+  private val _isLoading = MutableStateFlow(true)
+  private val _errorMessage = MutableStateFlow<String?>(null)
 
   // Severity filter
   private val _severityFilter = MutableStateFlow<String?>(null)
@@ -35,6 +39,16 @@ class AlertsViewModel @Inject constructor(
     if (filter == null) active
     else active.filter { it.severity == filter }
   }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+  // Clean unidirectional UI State
+  val uiState: StateFlow<UiState<List<Alert>>> = combine(filteredAlerts, _isLoading, _errorMessage) { list, loading, err ->
+    when {
+      err != null -> UiState.Error(err)
+      loading && list.isEmpty() -> UiState.Loading
+      list.isEmpty() -> UiState.Empty
+      else -> UiState.Success(list)
+    }
+  }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), UiState.Loading)
 
   val criticalCount = _alerts.map { it.count { a -> a.severity == "critical" && !a.isRead } }
     .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)

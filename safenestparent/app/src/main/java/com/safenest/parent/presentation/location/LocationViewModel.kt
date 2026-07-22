@@ -17,6 +17,16 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import com.safenest.parent.presentation.common.UiState
+
+data class LocationUiStateData(
+    val liveStatus: ChildStatus = ChildStatus(),
+    val geofences: List<GeofenceData> = emptyList(),
+    val locationHistory: List<LocationPoint> = emptyList(),
+    val stops: List<LocationStop> = emptyList(),
+    val totalDistanceKm: Double = 0.0
+)
+
 @HiltViewModel
 class LocationViewModel @Inject constructor(
   private val firestoreDataSource: SupabaseDataSource,
@@ -26,6 +36,10 @@ class LocationViewModel @Inject constructor(
 
   private val _childId = MutableStateFlow("")
   private val childId: String get() = _childId.value
+
+  // UI State Flow
+  private val _uiState = MutableStateFlow<UiState<LocationUiStateData>>(UiState.Loading)
+  val uiState: StateFlow<UiState<LocationUiStateData>> = _uiState.asStateFlow()
 
   // Live location from Realtime DB
   private val _liveStatus = MutableStateFlow(ChildStatus())

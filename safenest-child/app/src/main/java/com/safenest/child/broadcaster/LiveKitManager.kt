@@ -100,6 +100,10 @@ class LiveKitManager @Inject constructor(
                 } catch (e: Exception) {
                     retryAttempt++
                     Log.w("LiveKitManager", "Connection attempt $retryAttempt failed: ${e.message}")
+                    try {
+                        room?.disconnect()
+                    } catch (_: Exception) {}
+                    room = null // Re-instantiate fresh Room instance on socket error / failed connection
                     if (retryAttempt >= maxRetries) {
                         _connectionState.value = LiveKitState.FAILED
                         Log.e("LiveKitManager", "Max retries reached. LiveKit connection failed.", e)
@@ -108,7 +112,7 @@ class LiveKitManager @Inject constructor(
 
                     val exponentialDelay = (baseDelayMs * 2.0.pow(retryAttempt.toDouble())).toLong()
                     val jitter = Random.nextLong(0, 1000L)
-                    val backoffDelay = min(maxDelayMs, exponentialDelay) + jitter
+                    val backoffDelay = min(maxDelayMs, exponentialDelay + jitter) // Clamped backoff delay + jitter to max 60,000ms
 
                     delay(backoffDelay)
                 }
@@ -163,6 +167,12 @@ class LiveKitManager @Inject constructor(
         if (activeToken != null && _connectionState.value == LiveKitState.CONNECTED) {
             _connectionState.value = LiveKitState.RECONNECTING
             stopHeartbeat()
+            try {
+                room?.disconnect()
+            } catch (e: Exception) {
+                Log.w("LiveKitManager", "Error disconnecting room on handleDisconnection: ${e.message}")
+            }
+            room = null
             connectWithBackoff()
         }
     }

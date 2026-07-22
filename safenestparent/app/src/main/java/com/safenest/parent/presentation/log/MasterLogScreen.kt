@@ -5,6 +5,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -153,22 +154,22 @@ fun MasterLogScreen(
         }
       } else if (filteredLogs.isEmpty()) {
         item {
-          EmptyState(
-            icon = Icons.Default.List,
-            title = "No logs found",
-            subtitle = if (searchQuery.isNotEmpty()) "No results for '$searchQuery'" else "Events will appear here"
+          EmptyLogsState(
+            onRefresh = { viewModel.selectDate(selectedDate) }
           )
         }
       } else {
-        items(filteredLogs, key = { it.id }) { entry ->
-          GlassLogEntry(
-            category = entry.category,
-            title = entry.title,
-            description = entry.description,
-            severity = entry.severity,
-            timestamp = formatTimestamp(entry.timestamp),
-            sourceApp = entry.sourceApp
-          )
+        itemsIndexed(filteredLogs, key = { _, entry -> entry.id }) { index, entry ->
+          AnimatedListItem(index = index) {
+            GlassLogEntry(
+              category = entry.category,
+              title = entry.title,
+              description = entry.description,
+              severity = entry.severity,
+              timestamp = formatTimestamp(entry.timestamp),
+              sourceApp = entry.sourceApp
+            )
+          }
         }
       }
 
@@ -191,6 +192,10 @@ fun CategoryChip(
     selected = isSelected,
     onClick = onClick,
     label = { Text(label) },
+    modifier = Modifier
+      .minimumTouchTarget()
+      .scalePressEffect(onClick = onClick)
+      .automatedSemantics(label = "Filter by $label", role = androidx.compose.ui.semantics.Role.Tab),
     colors = FilterChipDefaults.filterChipColors(
       selectedContainerColor = color.copy(alpha = 0.2f),
       selectedLabelColor = color

@@ -26,7 +26,14 @@ class DataViewerDashboardActivity : ComponentActivity() {
                     color = DeepNavy
                 ) {
                     val navController = rememberNavController()
-                    NavHost(navController = navController, startDestination = "dashboard") {
+                    NavHost(
+                        navController = navController,
+                        startDestination = "dashboard",
+                        enterTransition = com.safenest.child.ui.components.NavTransitions.enterTransition,
+                        exitTransition = com.safenest.child.ui.components.NavTransitions.exitTransition,
+                        popEnterTransition = com.safenest.child.ui.components.NavTransitions.popEnterTransition,
+                        popExitTransition = com.safenest.child.ui.components.NavTransitions.popExitTransition
+                    ) {
                         composable("dashboard") {
                             DataViewerDashboard(onNavigateToScreen = { screen ->
                                 navController.navigate(screen)
