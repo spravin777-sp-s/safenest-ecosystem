@@ -29,13 +29,16 @@ class SyncWorker @AssistedInject constructor(
 
             // 1. Messages
             db.messageDao().getPendingUploads(100).takeIf { it.isNotEmpty() }?.let { rows ->
-                rows.forEach { msg ->
+                rows.chunked(50).forEach { chunk ->
                     try {
-                        client.from("messages").upsert(mapOf(
-                            "child_id" to msg.childId, "platform" to msg.platform,
+                        val payload = chunk.map { msg ->
+                            mapOf(
+                                "child_id" to msg.childId, "platform" to msg.platform,
                             "direction" to msg.direction, "contact_name" to msg.contactName,
                             "message_text" to msg.messageText, "timestamp" to msg.timestamp
-                        ))
+                            )
+                        }
+                        client.from("messages").upsert(payload)
                     } catch (e: Exception) { Log.w("SyncWorker", "msg upload fail: ${e.message}") }
                 }
                 db.messageDao().markUploaded(rows.map { it.id })
@@ -44,13 +47,16 @@ class SyncWorker @AssistedInject constructor(
 
             // 2. App Sessions
             db.sessionDao().getPendingUploads(100).takeIf { it.isNotEmpty() }?.let { rows ->
-                rows.forEach { s ->
+                rows.chunked(50).forEach { chunk ->
                     try {
-                        client.from("app_sessions").upsert(mapOf(
-                            "child_id" to s.childId, "package_name" to s.packageName,
+                        val payload = chunk.map { s ->
+                            mapOf(
+                                "child_id" to s.childId, "package_name" to s.packageName,
                             "app_name" to s.appName, "duration_seconds" to s.durationSeconds,
                             "start_time" to s.startTime, "end_time" to s.endTime
-                        ))
+                            )
+                        }
+                        client.from("app_sessions").upsert(payload)
                     } catch (e: Exception) { Log.w("SyncWorker", "session upload fail: ${e.message}") }
                 }
                 db.sessionDao().markUploaded(rows.map { it.id })
@@ -59,14 +65,17 @@ class SyncWorker @AssistedInject constructor(
 
             // 3. Locations
             db.locationDao().getPendingUploads(100).takeIf { it.isNotEmpty() }?.let { rows ->
-                rows.forEach { loc ->
+                rows.chunked(50).forEach { chunk ->
                     try {
-                        client.from("locations").upsert(mapOf(
-                            "child_id" to loc.childId, "latitude" to loc.latitude,
+                        val payload = chunk.map { loc ->
+                            mapOf(
+                                "child_id" to loc.childId, "latitude" to loc.latitude,
                             "longitude" to loc.longitude, "accuracy" to loc.accuracy,
                             "speed" to loc.speed, "address" to loc.address,
                             "timestamp" to loc.timestamp
-                        ))
+                            )
+                        }
+                        client.from("locations").upsert(payload)
                     } catch (e: Exception) { Log.w("SyncWorker", "location upload fail: ${e.message}") }
                 }
                 db.locationDao().markUploaded(rows.map { it.id })
@@ -75,13 +84,16 @@ class SyncWorker @AssistedInject constructor(
 
             // 4. Calls
             db.callDao().getPendingUploads(100).takeIf { it.isNotEmpty() }?.let { rows ->
-                rows.forEach { c ->
+                rows.chunked(50).forEach { chunk ->
                     try {
-                        client.from("calls").upsert(mapOf(
-                            "child_id" to c.childId, "contact_name" to c.contactName,
+                        val payload = chunk.map { c ->
+                            mapOf(
+                                "child_id" to c.childId, "contact_name" to c.contactName,
                             "contact_number" to c.contactNumber, "direction" to c.direction,
                             "duration_seconds" to c.durationSeconds, "start_time" to c.startTime
-                        ))
+                            )
+                        }
+                        client.from("calls").upsert(payload)
                     } catch (e: Exception) { Log.w("SyncWorker", "call upload fail: ${e.message}") }
                 }
                 db.callDao().markUploaded(rows.map { it.id })
@@ -90,12 +102,15 @@ class SyncWorker @AssistedInject constructor(
 
             // 5. Web History
             db.webHistoryDao().getPendingUploads(100).takeIf { it.isNotEmpty() }?.let { rows ->
-                rows.forEach { w ->
+                rows.chunked(50).forEach { chunk ->
                     try {
-                        client.from("web_history").upsert(mapOf(
-                            "child_id" to w.childId, "url" to w.url, "domain" to w.domain,
+                        val payload = chunk.map { w ->
+                            mapOf(
+                                "child_id" to w.childId, "url" to w.url, "domain" to w.domain,
                             "is_blocked" to w.isBlocked, "browser" to w.browser, "timestamp" to w.timestamp
-                        ))
+                            )
+                        }
+                        client.from("web_history").upsert(payload)
                     } catch (e: Exception) { Log.w("SyncWorker", "web upload fail: ${e.message}") }
                 }
                 db.webHistoryDao().markUploaded(rows.map { it.id })
@@ -104,12 +119,15 @@ class SyncWorker @AssistedInject constructor(
 
             // 6. Searches
             db.searchDao().getPendingUploads(100).takeIf { it.isNotEmpty() }?.let { rows ->
-                rows.forEach { s ->
+                rows.chunked(50).forEach { chunk ->
                     try {
-                        client.from("searches").upsert(mapOf(
-                            "child_id" to s.childId, "query" to s.query,
+                        val payload = chunk.map { s ->
+                            mapOf(
+                                "child_id" to s.childId, "query" to s.query,
                             "platform" to s.platform, "is_flagged" to s.isFlagged, "timestamp" to s.timestamp
-                        ))
+                            )
+                        }
+                        client.from("searches").upsert(payload)
                     } catch (e: Exception) { Log.w("SyncWorker", "search upload fail: ${e.message}") }
                 }
                 db.searchDao().markUploaded(rows.map { it.id })
@@ -118,12 +136,15 @@ class SyncWorker @AssistedInject constructor(
 
             // 7. Device Events
             db.eventDao().getPendingUploads(100).takeIf { it.isNotEmpty() }?.let { rows ->
-                rows.forEach { e ->
+                rows.chunked(50).forEach { chunk ->
                     try {
-                        client.from("device_events").upsert(mapOf(
-                            "child_id" to e.childId, "type" to e.type,
+                        val payload = chunk.map { e ->
+                            mapOf(
+                                "child_id" to e.childId, "type" to e.type,
                             "detail" to e.detail, "timestamp" to e.timestamp
-                        ))
+                            )
+                        }
+                        client.from("device_events").upsert(payload)
                     } catch (e2: Exception) { Log.w("SyncWorker", "event upload fail: ${e2.message}") }
                 }
                 db.eventDao().markUploaded(rows.map { it.id })
@@ -132,12 +153,15 @@ class SyncWorker @AssistedInject constructor(
 
             // 8. Clipboard
             db.clipboardDao().getPendingUploads(100).takeIf { it.isNotEmpty() }?.let { rows ->
-                rows.forEach { c ->
+                rows.chunked(50).forEach { chunk ->
                     try {
-                        client.from("clipboard").upsert(mapOf(
-                            "child_id" to c.childId, "content" to c.content,
+                        val payload = chunk.map { c ->
+                            mapOf(
+                                "child_id" to c.childId, "content" to c.content,
                             "source_app" to c.sourceApp, "is_flagged" to c.isFlagged, "timestamp" to c.timestamp
-                        ))
+                            )
+                        }
+                        client.from("clipboard").upsert(payload)
                     } catch (e: Exception) { Log.w("SyncWorker", "clipboard upload fail: ${e.message}") }
                 }
                 db.clipboardDao().markUploaded(rows.map { it.id })
@@ -146,12 +170,15 @@ class SyncWorker @AssistedInject constructor(
 
             // 9. SOS Events
             db.sosEventDao().getPendingUploads(100).takeIf { it.isNotEmpty() }?.let { rows ->
-                rows.forEach { s ->
+                rows.chunked(50).forEach { chunk ->
                     try {
-                        client.from("sos_events").upsert(mapOf(
-                            "child_id" to s.childId, "latitude" to s.latitude,
+                        val payload = chunk.map { s ->
+                            mapOf(
+                                "child_id" to s.childId, "latitude" to s.latitude,
                             "longitude" to s.longitude, "address" to s.address, "timestamp" to s.timestamp
-                        ))
+                            )
+                        }
+                        client.from("sos_events").upsert(payload)
                     } catch (e: Exception) { Log.w("SyncWorker", "sos upload fail: ${e.message}") }
                 }
                 db.sosEventDao().markUploaded(rows.map { it.id })
