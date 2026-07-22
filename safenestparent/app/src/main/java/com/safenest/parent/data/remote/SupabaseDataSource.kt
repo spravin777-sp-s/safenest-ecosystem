@@ -48,7 +48,10 @@ class SupabaseDataSource @Inject constructor(
             }
             order("timestamp", Order.DESCENDING)
             range(startAfter.toLong(), (startAfter + limit - 1).toLong())
-        }.decodeList<Message>()
+        
+            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
+            limit(50)
+    }.decodeList<Message>()
         return Pair(result, startAfter + result.size)
     }
 
@@ -60,11 +63,14 @@ class SupabaseDataSource @Inject constructor(
                 lt("startTime", endOfDay)
             }
             order("startTime", Order.ASCENDING)
-        }.decodeList<AppSession>()
+        
+            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
+            limit(50)
+    }.decodeList<AppSession>()
     }
 
     suspend fun getDailyUsage(childId: String, date: String): Map<String, UsageDaily> {
-        val list = client.postgrest["usageDaily"].select { filter { eq("childId", childId); eq("date", date) } }.decodeList<UsageDaily>()
+        val list = client.postgrest["usageDaily"].select { filter { eq("childId", childId); eq("date", date) }; order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING); limit(50) }.decodeList<UsageDaily>()
         return list.associateBy { it.packageName }
     }
 
@@ -95,11 +101,14 @@ class SupabaseDataSource @Inject constructor(
                 lte("timestamp", endDate)
             }
             order("timestamp", Order.ASCENDING)
-        }.decodeList<LocationPoint>()
+        
+            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
+            limit(50)
+    }.decodeList<LocationPoint>()
     }
 
     fun observeGeofences(childId: String): Flow<List<GeofenceData>> = flow {
-        val res = client.postgrest["geofences"].select { filter { eq("childId", childId) } }.decodeList<GeofenceData>()
+        val res = client.postgrest["geofences"].select { filter { eq("childId", childId) }; order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING); limit(50) }.decodeList<GeofenceData>()
         emit(res)
     }
 
@@ -118,7 +127,7 @@ class SupabaseDataSource @Inject constructor(
     }
 
     fun observeAlerts(childId: String): Flow<List<Alert>> = flow {
-        val res = client.postgrest["alerts"].select { filter { eq("childId", childId) } }.decodeList<Alert>()
+        val res = client.postgrest["alerts"].select { filter { eq("childId", childId) }; order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING); limit(50) }.decodeList<Alert>()
         emit(res)
     }
 
@@ -143,7 +152,10 @@ class SupabaseDataSource @Inject constructor(
             }
             order("startTime", Order.DESCENDING)
             range(startAfter.toLong(), (startAfter + limit - 1).toLong())
-        }.decodeList<Call>()
+        
+            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
+            limit(50)
+    }.decodeList<Call>()
         return Pair(result, startAfter + result.size)
     }
 
@@ -162,7 +174,10 @@ class SupabaseDataSource @Inject constructor(
             }
             order("timestamp", Order.DESCENDING)
             range(startAfter.toLong(), (startAfter + limit - 1).toLong())
-        }.decodeList<WebHistory>()
+        
+            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
+            limit(50)
+    }.decodeList<WebHistory>()
         return Pair(result, startAfter + result.size)
     }
 
@@ -179,7 +194,10 @@ class SupabaseDataSource @Inject constructor(
             }
             order("timestamp", Order.DESCENDING)
             range(startAfter.toLong(), (startAfter + limit - 1).toLong())
-        }.decodeList<MediaCapture>()
+        
+            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
+            limit(50)
+    }.decodeList<MediaCapture>()
         return Pair(result, startAfter + result.size)
     }
 
@@ -211,7 +229,10 @@ class SupabaseDataSource @Inject constructor(
         val result = client.postgrest["chat"].select {
             filter { eq("childId", childId) }
             order("timestamp", Order.ASCENDING)
-        }.decodeList<ChatMessage>()
+        
+            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
+            limit(50)
+    }.decodeList<ChatMessage>()
         emit(result)
     }
 
@@ -225,7 +246,7 @@ class SupabaseDataSource @Inject constructor(
     }
 
     fun observeSosEvents(childId: String): Flow<List<SosEvent>> = flow {
-        val res = client.postgrest["sosEvents"].select { filter { eq("childId", childId) } }.decodeList<SosEvent>()
+        val res = client.postgrest["sosEvents"].select { filter { eq("childId", childId) }; order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING); limit(50) }.decodeList<SosEvent>()
         emit(res)
     }
 
@@ -252,7 +273,7 @@ class SupabaseDataSource @Inject constructor(
     }
 
     suspend fun getContacts(childId: String): List<Contact> {
-        return client.postgrest["contacts"].select { filter { eq("childId", childId) } }.decodeList<Contact>()
+        return client.postgrest["contacts"].select { filter { eq("childId", childId) }; order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING); limit(50) }.decodeList<Contact>()
     }
 
     suspend fun blockContact(childId: String, contactId: String) {
@@ -294,7 +315,10 @@ class SupabaseDataSource @Inject constructor(
         return client.postgrest["installedApps"].select {
             filter { eq("childId", childId) }
             order("installedAt", Order.DESCENDING)
-        }.decodeList<InstalledApp>()
+        
+            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
+            limit(50)
+    }.decodeList<InstalledApp>()
     }
 
     suspend fun approveApp(childId: String, packageName: String) {
@@ -316,7 +340,7 @@ class SupabaseDataSource @Inject constructor(
     }
 
     fun getMonitoringSchedules(childId: String): Flow<List<MonitoringSchedule>> = flow {
-        val res = client.postgrest["monitoringSchedules"].select { filter { eq("childId", childId) } }.decodeList<MonitoringSchedule>()
+        val res = client.postgrest["monitoringSchedules"].select { filter { eq("childId", childId) }; order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING); limit(50) }.decodeList<MonitoringSchedule>()
         emit(res)
     }
 

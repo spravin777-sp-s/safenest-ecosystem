@@ -10,6 +10,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -62,6 +64,17 @@ fun HomeScreen(
         format.format(java.util.Date(timestamp))
       }
     }
+  }
+
+  val snackbarHostState = remember { SnackbarHostState() }
+
+  LaunchedEffect(uiState) {
+      if (uiState is HomeUiState.Success && (uiState as HomeUiState.Success).isOffline) {
+          snackbarHostState.showSnackbar(
+              message = "You're offline — showing cached data",
+              duration = SnackbarDuration.Indefinite
+          )
+      }
   }
 
   when (val state = uiState) {
@@ -338,6 +351,11 @@ fun HomeScreen(
             }
           }
         }
+        
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 80.dp)
+        )
       }
     }
   }

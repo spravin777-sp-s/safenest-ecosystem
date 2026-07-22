@@ -45,6 +45,8 @@ fun MediaVaultScreen(
   var selectedTab by remember { mutableStateOf(0) }
   val tabs = listOf("All", "Photos", "Videos", "Audio")
   var activeMediaItem by remember { mutableStateOf<MediaCapture?>(null) }
+  val liveKitToken by viewModel.liveKitToken.collectAsState()
+  val liveKitUrl by viewModel.liveKitUrl.collectAsState()
 
   val filtered = when (selectedTab) {
     1 -> mediaCaptures.filter { it.type == "screenshot" || it.type == "photo" || it.type == "camera" }
@@ -145,7 +147,11 @@ fun MediaVaultScreen(
   if (activeMediaItem != null) {
     MediaDetailDialog(
       media = activeMediaItem!!,
-      onDismiss = { activeMediaItem = null }
+      onDismiss = { activeMediaItem = null },
+      onRequestFootage = { viewModel.requestFootage(activeMediaItem!!) },
+      liveKitToken = liveKitToken,
+      liveKitUrl = liveKitUrl,
+      onCloseFootage = { viewModel.closeFootage() }
     )
   }
 }
@@ -230,10 +236,20 @@ fun MediaCard(media: MediaCapture, onClick: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MediaDetailDialog(media: MediaCapture, onDismiss: () -> Unit) {
+fun MediaDetailDialog(
+  media: MediaCapture, 
+  onDismiss: () -> Unit,
+  onRequestFootage: () -> Unit,
+  liveKitToken: String?,
+  liveKitUrl: String?,
+  onCloseFootage: () -> Unit
+) {
   val context = LocalContext.current
   AlertDialog(
-    onDismissRequest = onDismiss,
+    onDismissRequest = {
+        onCloseFootage()
+        onDismiss()
+    },
     properties = DialogProperties(usePlatformDefaultWidth = false),
     modifier = Modifier.fillMaxWidth().padding(16.dp),
     content = {
@@ -381,6 +397,33 @@ fun MediaDetailDialog(media: MediaCapture, onDismiss: () -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
           )
+          Spacer(modifier = Modifier.height(16.dp))
+          
+          if (liveKitToken != null && liveKitUrl != null) {
+              Box(modifier = Modifier.fillMaxWidth().height(200.dp)) {
+                  com.safenest.parent.presentation.live.LiveStreamScreen(
+                      url = liveKitUrl,
+                      token = liveKitToken,
+                      modifier = Modifier.fillMaxSize()
+                  )
+                  IconButton(
+                      onClick = onCloseFootage,
+                      modifier = Modifier.align(Alignment.TopEnd)
+                  ) {
+                      Icon(Icons.Default.Close, contentDescription = "Close stream", tint = Color.White)
+                  }
+              }
+          } else {
+              Button(
+                  onClick = onRequestFootage,
+                  modifier = Modifier.fillMaxWidth(),
+                  colors = ButtonDefaults.buttonColors(containerColor = BluePrimary)
+              ) {
+                  Icon(Icons.Default.VideoCall, contentDescription = null)
+                  Spacer(Modifier.width(8.dp))
+                  Text("Request Footage")
+              }
+          }
         }
       }
     }

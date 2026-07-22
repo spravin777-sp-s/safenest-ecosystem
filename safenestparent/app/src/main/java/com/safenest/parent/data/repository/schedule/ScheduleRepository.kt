@@ -39,7 +39,10 @@ class ScheduleRepository @Inject constructor(
     fun observeSchedules(childId: String): Flow<List<MonitoringSchedule>> = flow {
         val result = supabaseClient.postgrest["monitoring_schedules"].select {
             filter { eq("childId", childId) }
-        }.decodeList<MonitoringSchedule>()
+        
+            order("created_at", io.github.jan.supabase.postgrest.query.Order.DESCENDING)
+            limit(50)
+    }.decodeList<MonitoringSchedule>()
         emit(result)
     }
 

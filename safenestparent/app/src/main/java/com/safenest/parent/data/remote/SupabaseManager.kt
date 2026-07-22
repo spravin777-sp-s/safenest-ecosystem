@@ -8,6 +8,7 @@ import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.realtime.Realtime
+import io.github.jan.supabase.functions.Functions
 import kotlinx.serialization.json.JsonElement
 import android.util.LruCache
 
@@ -25,6 +26,7 @@ class SupabaseManager @Inject constructor() {
     ) {
         install(Postgrest)
         install(Realtime)
+        install(Functions)
     }
 
     val backupClient: SupabaseClient = createSupabaseClient(
@@ -33,6 +35,7 @@ class SupabaseManager @Inject constructor() {
     ) {
         install(Postgrest)
         install(Realtime)
+        install(Functions)
     }
 
     @PublishedApi internal val syncCache = LruCache<String, Int>(100)

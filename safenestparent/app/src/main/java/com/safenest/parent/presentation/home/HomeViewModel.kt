@@ -202,10 +202,10 @@ class HomeViewModel @Inject constructor(
         callsCount = calls.size,
         topApps = usage.values.sortedByDescending { it.totalSeconds }.take(3)
       )
-      _uiState.value = HomeUiState.Success()
+      _uiState.value = HomeUiState.Success(isOffline = false)
     } catch (e: Exception) {
       FirebaseCrashlytics.getInstance().recordException(e)
-      _uiState.value = HomeUiState.Error("We're having trouble updating the dashboard right now. Please check your connection.")
+      _uiState.value = HomeUiState.Success(isOffline = true)
     } finally {
       _isLoading.value = false
     }
