@@ -82,7 +82,7 @@ class MediaViewModel @Inject constructor(
             launch {
                 delay(5 * 60 * 1000L)
                 closeFootage()
-            })
+            }
         }
       } catch (e: Exception) {
         FirebaseCrashlytics.getInstance().recordException(e)

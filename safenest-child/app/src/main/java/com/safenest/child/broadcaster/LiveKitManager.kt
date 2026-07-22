@@ -89,7 +89,7 @@ class LiveKitManager @Inject constructor(
                 try {
                     if (room == null) {
                         room = LiveKit.create(context, RoomOptions())
-                    })
+                    }
                     room?.connect(url, token)
                     _connectionState.value = LiveKitState.CONNECTED
                     retryAttempt = 0
@@ -97,26 +97,26 @@ class LiveKitManager @Inject constructor(
                     startHeartbeat()
                     Log.d("LiveKitManager", "Successfully connected to LiveKit room: $activeRoomId")
                     return@launch
-                }) catch (e: Exception) {
+                } catch (e: Exception) {
                     retryAttempt++
                     Log.w("LiveKitManager", "Connection attempt $retryAttempt failed: ${e.message}")
                     try {
                         room?.disconnect()
-                    }) catch (_: Exception) {}
+                    } catch (_: Exception) {}
                     room = null // Re-instantiate fresh Room instance on socket error / failed connection
                     if (retryAttempt >= maxRetries) {
                         _connectionState.value = LiveKitState.FAILED
                         Log.e("LiveKitManager", "Max retries reached. LiveKit connection failed.", e)
                         return@launch
-                    })
+                    }
 
                     val exponentialDelay = (baseDelayMs * 2.0.pow(retryAttempt.toDouble())).toLong()
                     val jitter = Random.nextLong(0, 1000L)
                     val backoffDelay = min(maxDelayMs, exponentialDelay + jitter) // Clamped backoff delay + jitter to max 60,000ms
 
                     delay(backoffDelay)
-                })
-            })
+                }
+            }
         }
     }
 
@@ -126,9 +126,9 @@ class LiveKitManager @Inject constructor(
             try {
                 localParticipant.setMicrophoneEnabled(true)
                 localParticipant.setCameraEnabled(true)
-            }) catch (e: Exception) {
+            } catch (e: Exception) {
                 Log.w("LiveKitManager", "Failed to enable local tracks: ${e.message}")
-            })
+            }
         }
     }
 
@@ -139,7 +139,7 @@ class LiveKitManager @Inject constructor(
                 val interval = batteryOptimizationManager.getCurrentPolicy().liveKitHeartbeatIntervalMs
                 delay(interval)
                 sendHeartbeatPing()
-            })
+            }
         }
     }
 
@@ -169,9 +169,9 @@ class LiveKitManager @Inject constructor(
             stopHeartbeat()
             try {
                 room?.disconnect()
-            }) catch (e: Exception) {
+            } catch (e: Exception) {
                 Log.w("LiveKitManager", "Error disconnecting room on handleDisconnection: ${e.message}")
-            })
+            }
             room = null
             connectWithBackoff()
         }
@@ -210,8 +210,8 @@ class LiveKitManager @Inject constructor(
                     Log.d("LiveKitManager", "Network restored. Triggering LiveKit reconnect.")
                     retryAttempt = 0
                     connectWithBackoff()
-                })
-            })
+                }
+            }
         })
     }
 }
