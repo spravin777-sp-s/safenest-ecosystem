@@ -1,5 +1,6 @@
 package com.safenest.parent.data.repository
 
+import com.safenest.parent.data.cache.ParentCacheEngine
 import com.safenest.parent.data.local.ParentDataStore
 import com.safenest.parent.data.local.dao.*
 import com.safenest.parent.data.local.entities.*
@@ -35,17 +36,23 @@ class MessageRepository @Inject constructor(
         }
     }
 }
+}
 
 @Singleton
 class AlertRepository @Inject constructor(
     private val alertDao: CachedAlertDao,
     private val remoteSource: SupabaseDataSource,
     private val dataStore: ParentDataStore,
-    private val retryManager: RetryManager
+    private val retryManager: RetryManager,
+    private val cacheEngine: ParentCacheEngine
 ) {
     fun getAlertsStream(childId: String, limit: Int = 100): Flow<List<Alert>> {
         return alertDao.observeAlerts(childId, limit)
             .map { entities -> entities.map { it.toDomainModel() } }
+    }
+
+    suspend fun getCachedAlerts(childId: String): List<Alert> {
+        return cacheEngine.getAlerts(childId)
     }
 
     suspend fun syncRemoteAlerts(childId: String): Result<Unit> = runCatching {
@@ -57,7 +64,7 @@ class AlertRepository @Inject constructor(
             list
         }
         if (remoteAlerts.isNotEmpty()) {
-            alertDao.insertAll(remoteAlerts.map { it.toEntity(childId) })
+            cacheEngine.putAlerts(childId, remoteAlerts)
         }
     }
 }
@@ -67,11 +74,16 @@ class LocationRepository @Inject constructor(
     private val locationDao: CachedLocationDao,
     private val remoteSource: SupabaseDataSource,
     private val dataStore: ParentDataStore,
-    private val retryManager: RetryManager
+    private val retryManager: RetryManager,
+    private val cacheEngine: ParentCacheEngine
 ) {
     fun getLocationsStream(childId: String, limit: Int = 100): Flow<List<LocationPoint>> {
         return locationDao.observeLocations(childId, limit)
             .map { entities -> entities.map { it.toDomainModel() } }
+    }
+
+    suspend fun getCachedLocations(childId: String): List<LocationPoint> {
+        return cacheEngine.getLocations(childId)
     }
 
     suspend fun syncRemoteLocations(childId: String): Result<Unit> = runCatching {
@@ -81,7 +93,7 @@ class LocationRepository @Inject constructor(
             remoteSource.getLocationHistory(childId, startTs, endTs)
         }
         if (remoteLocations.isNotEmpty()) {
-            locationDao.insertAll(remoteLocations.map { it.toEntity(childId) })
+            cacheEngine.putLocations(childId, remoteLocations)
         }
     }
 }

@@ -109,3 +109,39 @@ interface CachedReportDao {
     @Query("DELETE FROM reports")
     suspend fun deleteAll()
 }
+
+@Dao
+interface CachedGeofenceDao {
+    @Query("SELECT * FROM geofences WHERE childId = :childId OR childId = '' ORDER BY name ASC")
+    fun observeGeofences(childId: String): Flow<List<com.safenest.parent.data.local.entities.CachedGeofenceEntity>>
+
+    @Query("SELECT * FROM geofences WHERE childId = :childId OR childId = '' ORDER BY name ASC")
+    suspend fun getGeofencesForChild(childId: String): List<com.safenest.parent.data.local.entities.CachedGeofenceEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(geofences: List<com.safenest.parent.data.local.entities.CachedGeofenceEntity>)
+
+    @Query("DELETE FROM geofences WHERE childId = :childId")
+    suspend fun deleteForChild(childId: String)
+
+    @Query("DELETE FROM geofences")
+    suspend fun deleteAll()
+}
+
+@Dao
+interface QueuedMutationDao {
+    @Query("SELECT * FROM queued_mutations WHERE status = 'PENDING' ORDER BY timestamp ASC")
+    suspend fun getPendingMutations(): List<com.safenest.parent.data.local.entities.QueuedMutationEntity>
+
+    @Query("SELECT * FROM queued_mutations ORDER BY timestamp DESC")
+    fun observeAllMutations(): Flow<List<com.safenest.parent.data.local.entities.QueuedMutationEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(mutation: com.safenest.parent.data.local.entities.QueuedMutationEntity)
+
+    @Query("DELETE FROM queued_mutations WHERE id = :id")
+    suspend fun deleteById(id: String)
+
+    @Query("UPDATE queued_mutations SET status = :status, retryCount = :retryCount WHERE id = :id")
+    suspend fun updateStatus(id: String, status: String, retryCount: Int)
+}

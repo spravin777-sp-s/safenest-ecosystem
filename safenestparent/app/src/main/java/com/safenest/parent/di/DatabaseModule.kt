@@ -44,4 +44,10 @@ object DatabaseModule {
 
     @Provides
     fun provideChildStatusDao(db: SafeNestDatabase): com.safenest.parent.data.local.dao.CachedChildStatusDao = db.cachedChildStatusDao()
+
+    @Provides
+    fun provideGeofenceDao(db: SafeNestDatabase): CachedGeofenceDao = db.cachedGeofenceDao()
+
+    @Provides
+    fun provideQueuedMutationDao(db: SafeNestDatabase): QueuedMutationDao = db.queuedMutationDao()
 }

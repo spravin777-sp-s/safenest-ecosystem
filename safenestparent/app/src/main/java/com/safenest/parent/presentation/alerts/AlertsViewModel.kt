@@ -11,12 +11,14 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import com.safenest.parent.data.sync.ParentSyncQueue
 import com.safenest.parent.presentation.common.UiState
 
 @HiltViewModel
 class AlertsViewModel @Inject constructor(
   private val firestoreDataSource: SupabaseDataSource,
-  private val dataStore: ParentDataStore
+  private val dataStore: ParentDataStore,
+  private val syncQueue: ParentSyncQueue
 ) : ViewModel() {
 
   private val _childId = MutableStateFlow("")
@@ -59,7 +61,10 @@ class AlertsViewModel @Inject constructor(
     viewModelScope.launch {
       val id = dataStore.getActiveChildId()
       _childId.value = id
-      firestoreDataSource.observeAlerts(id).collect { _alerts.value = it }
+      firestoreDataSource.observeAlerts(id).collect { 
+        _alerts.value = it
+        _isLoading.value = false
+      }
     }
   }
 
@@ -72,6 +77,7 @@ class AlertsViewModel @Inject constructor(
         firestoreDataSource.dismissAlert(childId, alertId)
       } catch (e: Exception) {
         FirebaseCrashlytics.getInstance().recordException(e)
+        syncQueue.enqueueMutation(childId, "DISMISS_ALERT", alertId)
       }
     }
   }

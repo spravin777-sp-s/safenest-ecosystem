@@ -83,15 +83,46 @@ fun SafeNestMapView(
         map.setTileSource(MapTileManager.getTileSource(currentMode))
         map.overlays.clear()
         
-        // Render current child marker
+        // Render current child marker with smooth animation
         if (childLat != 0.0 && childLng != 0.0) {
+            val targetPoint = GeoPoint(childLat, childLng)
             val childMarker = Marker(map).apply {
-                position = GeoPoint(childLat, childLng)
+                position = targetPoint
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                 title = childName
             }
             map.overlays.add(childMarker)
-            map.controller.animateTo(GeoPoint(childLat, childLng), 16.0, 1000L)
+            AnimatedMapMarker(childMarker, map).animateTo(targetPoint, 800L)
+            map.controller.animateTo(targetPoint, 16.0, 1000L)
+        }
+
+        // Render clustered history markers within current viewport bounding box
+        if (locationHistory.isNotEmpty()) {
+            val visiblePoints = MapOptimizationHelper.filterByViewport(
+                points = locationHistory,
+                boundingBox = map.boundingBox
+            )
+            val clusters = MapOptimizationHelper.clusterMarkers(
+                points = visiblePoints,
+                zoomLevel = map.zoomLevelDouble
+            )
+            clusters.forEach { item ->
+                val marker = Marker(map).apply {
+                    position = item.position
+                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                    when (item) {
+                        is MapMarkerItem.SinglePoint -> {
+                            title = item.point.address.ifEmpty { "Location" }
+                            snippet = item.point.formattedTime
+                        }
+                        is MapMarkerItem.Cluster -> {
+                            title = "Cluster (${item.count} locations)"
+                            snippet = "Zoom in to expand"
+                        }
+                    }
+                }
+                map.overlays.add(marker)
+            }
         }
         map.invalidate()
       }

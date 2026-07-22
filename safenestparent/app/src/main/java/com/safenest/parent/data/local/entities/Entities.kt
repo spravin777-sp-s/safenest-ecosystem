@@ -64,6 +64,22 @@ data class CachedReportEntity(
     val lastSyncedAt: Long = System.currentTimeMillis()
 )
 
+@Entity(tableName = "geofences")
+data class CachedGeofenceEntity(
+    @PrimaryKey val id: String,
+    val childId: String = "",
+    val name: String = "",
+    val type: String = "",
+    val latitude: Double = 0.0,
+    val longitude: Double = 0.0,
+    val radiusMeters: Double = 0.0,
+    val color: String = "",
+    val alertOnEnter: Boolean = false,
+    val alertOnExit: Boolean = false,
+    val isActive: Boolean = true,
+    val lastSyncedAt: Long = System.currentTimeMillis()
+)
+
 // Extensions for mapping domain models to entities
 fun Message.toEntity(childId: String = "") = CachedMessageEntity(
     id = id,
@@ -184,4 +200,42 @@ fun CachedChildStatusEntity.toDomainModel() = ChildStatus(
     currentApp = currentApp,
     screenOn = screenOn,
     lastSync = lastSync
+)
+
+fun com.safenest.parent.data.models.GeofenceData.toEntity(childId: String = "") = CachedGeofenceEntity(
+    id = id,
+    childId = childId,
+    name = name,
+    type = type,
+    latitude = latitude,
+    longitude = longitude,
+    radiusMeters = radiusMeters,
+    color = color,
+    alertOnEnter = alertOnEnter,
+    alertOnExit = alertOnExit,
+    isActive = isActive
+)
+
+fun CachedGeofenceEntity.toDomainModel() = com.safenest.parent.data.models.GeofenceData(
+    id = id,
+    name = name,
+    type = type,
+    latitude = latitude,
+    longitude = longitude,
+    radiusMeters = radiusMeters,
+    color = color,
+    alertOnEnter = alertOnEnter,
+    alertOnExit = alertOnExit,
+    isActive = isActive
+)
+
+@Entity(tableName = "queued_mutations")
+data class QueuedMutationEntity(
+    @PrimaryKey val id: String,
+    val childId: String,
+    val actionType: String,
+    val payloadJson: String,
+    val timestamp: Long = System.currentTimeMillis(),
+    val status: String = "PENDING",
+    val retryCount: Int = 0
 )
