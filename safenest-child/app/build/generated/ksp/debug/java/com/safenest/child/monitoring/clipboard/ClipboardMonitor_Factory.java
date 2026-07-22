@@ -1,10 +1,7 @@
 package com.safenest.child.monitoring.clipboard;
 
 import android.content.Context;
-import com.safenest.child.core.data.DataStoreManager;
 import com.safenest.child.core.data.local.SafeNestDatabase;
-import com.safenest.child.core.enforcement.KeywordDetector;
-import com.safenest.child.core.supabase.SupabaseRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.Provider;
@@ -32,47 +29,30 @@ import javax.annotation.processing.Generated;
 public final class ClipboardMonitor_Factory implements Factory<ClipboardMonitor> {
   private final Provider<Context> contextProvider;
 
-  private final Provider<SupabaseRepository> supabaseRepoProvider;
-
   private final Provider<SafeNestDatabase> dbProvider;
 
-  private final Provider<DataStoreManager> dataStoreProvider;
-
-  private final Provider<KeywordDetector> keywordDetectorProvider;
-
   public ClipboardMonitor_Factory(Provider<Context> contextProvider,
-      Provider<SupabaseRepository> supabaseRepoProvider, Provider<SafeNestDatabase> dbProvider,
-      Provider<DataStoreManager> dataStoreProvider,
-      Provider<KeywordDetector> keywordDetectorProvider) {
+      Provider<SafeNestDatabase> dbProvider) {
     this.contextProvider = contextProvider;
-    this.supabaseRepoProvider = supabaseRepoProvider;
     this.dbProvider = dbProvider;
-    this.dataStoreProvider = dataStoreProvider;
-    this.keywordDetectorProvider = keywordDetectorProvider;
   }
 
   @Override
   public ClipboardMonitor get() {
-    return newInstance(contextProvider.get(), supabaseRepoProvider.get(), dbProvider.get(), dataStoreProvider.get(), keywordDetectorProvider.get());
+    return newInstance(contextProvider.get(), dbProvider.get());
   }
 
   public static ClipboardMonitor_Factory create(javax.inject.Provider<Context> contextProvider,
-      javax.inject.Provider<SupabaseRepository> supabaseRepoProvider,
-      javax.inject.Provider<SafeNestDatabase> dbProvider,
-      javax.inject.Provider<DataStoreManager> dataStoreProvider,
-      javax.inject.Provider<KeywordDetector> keywordDetectorProvider) {
-    return new ClipboardMonitor_Factory(Providers.asDaggerProvider(contextProvider), Providers.asDaggerProvider(supabaseRepoProvider), Providers.asDaggerProvider(dbProvider), Providers.asDaggerProvider(dataStoreProvider), Providers.asDaggerProvider(keywordDetectorProvider));
+      javax.inject.Provider<SafeNestDatabase> dbProvider) {
+    return new ClipboardMonitor_Factory(Providers.asDaggerProvider(contextProvider), Providers.asDaggerProvider(dbProvider));
   }
 
   public static ClipboardMonitor_Factory create(Provider<Context> contextProvider,
-      Provider<SupabaseRepository> supabaseRepoProvider, Provider<SafeNestDatabase> dbProvider,
-      Provider<DataStoreManager> dataStoreProvider,
-      Provider<KeywordDetector> keywordDetectorProvider) {
-    return new ClipboardMonitor_Factory(contextProvider, supabaseRepoProvider, dbProvider, dataStoreProvider, keywordDetectorProvider);
+      Provider<SafeNestDatabase> dbProvider) {
+    return new ClipboardMonitor_Factory(contextProvider, dbProvider);
   }
 
-  public static ClipboardMonitor newInstance(Context context, SupabaseRepository supabaseRepo,
-      SafeNestDatabase db, DataStoreManager dataStore, KeywordDetector keywordDetector) {
-    return new ClipboardMonitor(context, supabaseRepo, db, dataStore, keywordDetector);
+  public static ClipboardMonitor newInstance(Context context, SafeNestDatabase db) {
+    return new ClipboardMonitor(context, db);
   }
 }

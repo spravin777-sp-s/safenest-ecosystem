@@ -7,6 +7,7 @@ import androidx.room.CoroutinesRoom;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.room.util.StringUtil;
@@ -27,6 +28,7 @@ import java.util.concurrent.Callable;
 import javax.annotation.processing.Generated;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.Flow;
 
 @Generated("androidx.room.RoomProcessor")
 @SuppressWarnings({"unchecked", "deprecation"})
@@ -34,6 +36,8 @@ public final class WebHistoryDao_Impl implements WebHistoryDao {
   private final RoomDatabase __db;
 
   private final EntityInsertionAdapter<WebHistoryEntity> __insertionAdapterOfWebHistoryEntity;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteOldRecords;
 
   public WebHistoryDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
@@ -61,6 +65,14 @@ public final class WebHistoryDao_Impl implements WebHistoryDao {
         statement.bindLong(10, _tmp_1);
       }
     };
+    this.__preparedStmtOfDeleteOldRecords = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM web_history WHERE isUploaded = 1 AND timestamp < ?";
+        return _query;
+      }
+    };
   }
 
   @Override
@@ -76,6 +88,32 @@ public final class WebHistoryDao_Impl implements WebHistoryDao {
           return _result;
         } finally {
           __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteOldRecords(final long threshold,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldRecords.acquire();
+        int _argIndex = 1;
+        _stmt.bindLong(_argIndex, threshold);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteOldRecords.release(_stmt);
         }
       }
     }, $completion);
@@ -207,6 +245,69 @@ public final class WebHistoryDao_Impl implements WebHistoryDao {
         }
       }
     }, $completion);
+  }
+
+  @Override
+  public Flow<List<WebHistoryEntity>> getAllFlow() {
+    final String _sql = "SELECT * FROM web_history ORDER BY timestamp DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"web_history"}, new Callable<List<WebHistoryEntity>>() {
+      @Override
+      @NonNull
+      public List<WebHistoryEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
+          final int _cursorIndexOfUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "url");
+          final int _cursorIndexOfDomain = CursorUtil.getColumnIndexOrThrow(_cursor, "domain");
+          final int _cursorIndexOfTitle = CursorUtil.getColumnIndexOrThrow(_cursor, "title");
+          final int _cursorIndexOfCategory = CursorUtil.getColumnIndexOrThrow(_cursor, "category");
+          final int _cursorIndexOfIsBlocked = CursorUtil.getColumnIndexOrThrow(_cursor, "isBlocked");
+          final int _cursorIndexOfBrowser = CursorUtil.getColumnIndexOrThrow(_cursor, "browser");
+          final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
+          final int _cursorIndexOfIsUploaded = CursorUtil.getColumnIndexOrThrow(_cursor, "isUploaded");
+          final List<WebHistoryEntity> _result = new ArrayList<WebHistoryEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final WebHistoryEntity _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpChildId;
+            _tmpChildId = _cursor.getString(_cursorIndexOfChildId);
+            final String _tmpUrl;
+            _tmpUrl = _cursor.getString(_cursorIndexOfUrl);
+            final String _tmpDomain;
+            _tmpDomain = _cursor.getString(_cursorIndexOfDomain);
+            final String _tmpTitle;
+            _tmpTitle = _cursor.getString(_cursorIndexOfTitle);
+            final String _tmpCategory;
+            _tmpCategory = _cursor.getString(_cursorIndexOfCategory);
+            final boolean _tmpIsBlocked;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsBlocked);
+            _tmpIsBlocked = _tmp != 0;
+            final String _tmpBrowser;
+            _tmpBrowser = _cursor.getString(_cursorIndexOfBrowser);
+            final long _tmpTimestamp;
+            _tmpTimestamp = _cursor.getLong(_cursorIndexOfTimestamp);
+            final boolean _tmpIsUploaded;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsUploaded);
+            _tmpIsUploaded = _tmp_1 != 0;
+            _item = new WebHistoryEntity(_tmpId,_tmpChildId,_tmpUrl,_tmpDomain,_tmpTitle,_tmpCategory,_tmpIsBlocked,_tmpBrowser,_tmpTimestamp,_tmpIsUploaded);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
   }
 
   @Override

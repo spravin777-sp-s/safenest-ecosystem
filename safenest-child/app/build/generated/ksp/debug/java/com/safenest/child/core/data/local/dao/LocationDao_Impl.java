@@ -29,6 +29,7 @@ import java.util.concurrent.Callable;
 import javax.annotation.processing.Generated;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.Flow;
 
 @Generated("androidx.room.RoomProcessor")
 @SuppressWarnings({"unchecked", "deprecation"})
@@ -38,6 +39,8 @@ public final class LocationDao_Impl implements LocationDao {
   private final EntityInsertionAdapter<LocationEntity> __insertionAdapterOfLocationEntity;
 
   private final SharedSQLiteStatement __preparedStmtOfUpdateAddress;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteOldRecords;
 
   public LocationDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
@@ -74,6 +77,14 @@ public final class LocationDao_Impl implements LocationDao {
       @NonNull
       public String createQuery() {
         final String _query = "UPDATE locations SET address = ? WHERE id = ?";
+        return _query;
+      }
+    };
+    this.__preparedStmtOfDeleteOldRecords = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM locations WHERE isUploaded = 1 AND timestamp < ?";
         return _query;
       }
     };
@@ -121,6 +132,32 @@ public final class LocationDao_Impl implements LocationDao {
           }
         } finally {
           __preparedStmtOfUpdateAddress.release(_stmt);
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteOldRecords(final long threshold,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldRecords.acquire();
+        int _argIndex = 1;
+        _stmt.bindLong(_argIndex, threshold);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteOldRecords.release(_stmt);
         }
       }
     }, $completion);
@@ -377,6 +414,82 @@ public final class LocationDao_Impl implements LocationDao {
         }
       }
     }, $completion);
+  }
+
+  @Override
+  public Flow<List<LocationEntity>> getAllFlow() {
+    final String _sql = "SELECT * FROM locations ORDER BY timestamp DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"locations"}, new Callable<List<LocationEntity>>() {
+      @Override
+      @NonNull
+      public List<LocationEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
+          final int _cursorIndexOfLatitude = CursorUtil.getColumnIndexOrThrow(_cursor, "latitude");
+          final int _cursorIndexOfLongitude = CursorUtil.getColumnIndexOrThrow(_cursor, "longitude");
+          final int _cursorIndexOfAccuracy = CursorUtil.getColumnIndexOrThrow(_cursor, "accuracy");
+          final int _cursorIndexOfSpeed = CursorUtil.getColumnIndexOrThrow(_cursor, "speed");
+          final int _cursorIndexOfAltitude = CursorUtil.getColumnIndexOrThrow(_cursor, "altitude");
+          final int _cursorIndexOfAddress = CursorUtil.getColumnIndexOrThrow(_cursor, "address");
+          final int _cursorIndexOfPlaceName = CursorUtil.getColumnIndexOrThrow(_cursor, "placeName");
+          final int _cursorIndexOfZoneId = CursorUtil.getColumnIndexOrThrow(_cursor, "zoneId");
+          final int _cursorIndexOfZoneName = CursorUtil.getColumnIndexOrThrow(_cursor, "zoneName");
+          final int _cursorIndexOfNetworkType = CursorUtil.getColumnIndexOrThrow(_cursor, "networkType");
+          final int _cursorIndexOfWifiName = CursorUtil.getColumnIndexOrThrow(_cursor, "wifiName");
+          final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
+          final int _cursorIndexOfIsUploaded = CursorUtil.getColumnIndexOrThrow(_cursor, "isUploaded");
+          final List<LocationEntity> _result = new ArrayList<LocationEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final LocationEntity _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpChildId;
+            _tmpChildId = _cursor.getString(_cursorIndexOfChildId);
+            final double _tmpLatitude;
+            _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            final double _tmpLongitude;
+            _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            final double _tmpAccuracy;
+            _tmpAccuracy = _cursor.getDouble(_cursorIndexOfAccuracy);
+            final double _tmpSpeed;
+            _tmpSpeed = _cursor.getDouble(_cursorIndexOfSpeed);
+            final double _tmpAltitude;
+            _tmpAltitude = _cursor.getDouble(_cursorIndexOfAltitude);
+            final String _tmpAddress;
+            _tmpAddress = _cursor.getString(_cursorIndexOfAddress);
+            final String _tmpPlaceName;
+            _tmpPlaceName = _cursor.getString(_cursorIndexOfPlaceName);
+            final String _tmpZoneId;
+            _tmpZoneId = _cursor.getString(_cursorIndexOfZoneId);
+            final String _tmpZoneName;
+            _tmpZoneName = _cursor.getString(_cursorIndexOfZoneName);
+            final String _tmpNetworkType;
+            _tmpNetworkType = _cursor.getString(_cursorIndexOfNetworkType);
+            final String _tmpWifiName;
+            _tmpWifiName = _cursor.getString(_cursorIndexOfWifiName);
+            final long _tmpTimestamp;
+            _tmpTimestamp = _cursor.getLong(_cursorIndexOfTimestamp);
+            final boolean _tmpIsUploaded;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsUploaded);
+            _tmpIsUploaded = _tmp != 0;
+            _item = new LocationEntity(_tmpId,_tmpChildId,_tmpLatitude,_tmpLongitude,_tmpAccuracy,_tmpSpeed,_tmpAltitude,_tmpAddress,_tmpPlaceName,_tmpZoneId,_tmpZoneName,_tmpNetworkType,_tmpWifiName,_tmpTimestamp,_tmpIsUploaded);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
   }
 
   @Override

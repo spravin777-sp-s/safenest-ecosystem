@@ -22,7 +22,9 @@ object DatabaseModule {
             context,
             SafeNestDatabase::class.java,
             "safenest_parent_db"
-        ).build()
+        )
+        .fallbackToDestructiveMigration()
+        .build()
     }
 
     @Provides

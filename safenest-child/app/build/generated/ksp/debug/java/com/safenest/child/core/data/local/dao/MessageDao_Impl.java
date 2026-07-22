@@ -7,6 +7,7 @@ import androidx.room.CoroutinesRoom;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.room.util.StringUtil;
@@ -27,6 +28,7 @@ import java.util.concurrent.Callable;
 import javax.annotation.processing.Generated;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.Flow;
 
 @Generated("androidx.room.RoomProcessor")
 @SuppressWarnings({"unchecked", "deprecation"})
@@ -34,6 +36,8 @@ public final class MessageDao_Impl implements MessageDao {
   private final RoomDatabase __db;
 
   private final EntityInsertionAdapter<MessageEntity> __insertionAdapterOfMessageEntity;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteOldRecords;
 
   public MessageDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
@@ -64,6 +68,14 @@ public final class MessageDao_Impl implements MessageDao {
         statement.bindLong(13, _tmp_1);
       }
     };
+    this.__preparedStmtOfDeleteOldRecords = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM messages WHERE isUploaded = 1 AND timestamp < ?";
+        return _query;
+      }
+    };
   }
 
   @Override
@@ -79,6 +91,32 @@ public final class MessageDao_Impl implements MessageDao {
           return _result;
         } finally {
           __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteOldRecords(final long threshold,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldRecords.acquire();
+        int _argIndex = 1;
+        _stmt.bindLong(_argIndex, threshold);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteOldRecords.release(_stmt);
         }
       }
     }, $completion);
@@ -228,6 +266,78 @@ public final class MessageDao_Impl implements MessageDao {
         }
       }
     }, $completion);
+  }
+
+  @Override
+  public Flow<List<MessageEntity>> getAllFlow() {
+    final String _sql = "SELECT * FROM messages ORDER BY timestamp DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"messages"}, new Callable<List<MessageEntity>>() {
+      @Override
+      @NonNull
+      public List<MessageEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
+          final int _cursorIndexOfPlatform = CursorUtil.getColumnIndexOrThrow(_cursor, "platform");
+          final int _cursorIndexOfDirection = CursorUtil.getColumnIndexOrThrow(_cursor, "direction");
+          final int _cursorIndexOfContactName = CursorUtil.getColumnIndexOrThrow(_cursor, "contactName");
+          final int _cursorIndexOfContactId = CursorUtil.getColumnIndexOrThrow(_cursor, "contactId");
+          final int _cursorIndexOfIsKnownContact = CursorUtil.getColumnIndexOrThrow(_cursor, "isKnownContact");
+          final int _cursorIndexOfMessageText = CursorUtil.getColumnIndexOrThrow(_cursor, "messageText");
+          final int _cursorIndexOfMediaType = CursorUtil.getColumnIndexOrThrow(_cursor, "mediaType");
+          final int _cursorIndexOfMediaUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "mediaUrl");
+          final int _cursorIndexOfAiFlags = CursorUtil.getColumnIndexOrThrow(_cursor, "aiFlags");
+          final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
+          final int _cursorIndexOfIsUploaded = CursorUtil.getColumnIndexOrThrow(_cursor, "isUploaded");
+          final List<MessageEntity> _result = new ArrayList<MessageEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final MessageEntity _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpChildId;
+            _tmpChildId = _cursor.getString(_cursorIndexOfChildId);
+            final String _tmpPlatform;
+            _tmpPlatform = _cursor.getString(_cursorIndexOfPlatform);
+            final String _tmpDirection;
+            _tmpDirection = _cursor.getString(_cursorIndexOfDirection);
+            final String _tmpContactName;
+            _tmpContactName = _cursor.getString(_cursorIndexOfContactName);
+            final String _tmpContactId;
+            _tmpContactId = _cursor.getString(_cursorIndexOfContactId);
+            final boolean _tmpIsKnownContact;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsKnownContact);
+            _tmpIsKnownContact = _tmp != 0;
+            final String _tmpMessageText;
+            _tmpMessageText = _cursor.getString(_cursorIndexOfMessageText);
+            final String _tmpMediaType;
+            _tmpMediaType = _cursor.getString(_cursorIndexOfMediaType);
+            final String _tmpMediaUrl;
+            _tmpMediaUrl = _cursor.getString(_cursorIndexOfMediaUrl);
+            final String _tmpAiFlags;
+            _tmpAiFlags = _cursor.getString(_cursorIndexOfAiFlags);
+            final long _tmpTimestamp;
+            _tmpTimestamp = _cursor.getLong(_cursorIndexOfTimestamp);
+            final boolean _tmpIsUploaded;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsUploaded);
+            _tmpIsUploaded = _tmp_1 != 0;
+            _item = new MessageEntity(_tmpId,_tmpChildId,_tmpPlatform,_tmpDirection,_tmpContactName,_tmpContactId,_tmpIsKnownContact,_tmpMessageText,_tmpMediaType,_tmpMediaUrl,_tmpAiFlags,_tmpTimestamp,_tmpIsUploaded);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
   }
 
   @Override

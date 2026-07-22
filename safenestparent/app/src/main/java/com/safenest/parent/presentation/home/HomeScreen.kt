@@ -351,14 +351,15 @@ fun HomeScreen(
             }
           }
         }
-        
-        SnackbarHost(
-            hostState = snackbarHostState,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 80.dp)
-        )
       }
+
+      SnackbarHost(
+        hostState = snackbarHostState,
+        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 80.dp)
+      )
     }
   }
+}
 }
 
 @Composable

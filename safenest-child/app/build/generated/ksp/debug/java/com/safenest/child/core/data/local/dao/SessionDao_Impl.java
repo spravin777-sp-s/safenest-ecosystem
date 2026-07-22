@@ -8,6 +8,7 @@ import androidx.room.CoroutinesRoom;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.room.util.StringUtil;
@@ -28,6 +29,7 @@ import java.util.concurrent.Callable;
 import javax.annotation.processing.Generated;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.Flow;
 
 @Generated("androidx.room.RoomProcessor")
 @SuppressWarnings({"unchecked", "deprecation"})
@@ -35,6 +37,8 @@ public final class SessionDao_Impl implements SessionDao {
   private final RoomDatabase __db;
 
   private final EntityInsertionAdapter<SessionEntity> __insertionAdapterOfSessionEntity;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteOldRecords;
 
   public SessionDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
@@ -64,6 +68,14 @@ public final class SessionDao_Impl implements SessionDao {
         statement.bindLong(13, _tmp);
       }
     };
+    this.__preparedStmtOfDeleteOldRecords = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM app_sessions WHERE isUploaded = 1 AND startTime < ?";
+        return _query;
+      }
+    };
   }
 
   @Override
@@ -79,6 +91,32 @@ public final class SessionDao_Impl implements SessionDao {
           return _result;
         } finally {
           __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteOldRecords(final long threshold,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldRecords.acquire();
+        int _argIndex = 1;
+        _stmt.bindLong(_argIndex, threshold);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteOldRecords.release(_stmt);
         }
       }
     }, $completion);
@@ -304,6 +342,76 @@ public final class SessionDao_Impl implements SessionDao {
         }
       }
     }, $completion);
+  }
+
+  @Override
+  public Flow<List<SessionEntity>> getAllFlow() {
+    final String _sql = "SELECT * FROM app_sessions ORDER BY startTime DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"app_sessions"}, new Callable<List<SessionEntity>>() {
+      @Override
+      @NonNull
+      public List<SessionEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
+          final int _cursorIndexOfPackageName = CursorUtil.getColumnIndexOrThrow(_cursor, "packageName");
+          final int _cursorIndexOfAppName = CursorUtil.getColumnIndexOrThrow(_cursor, "appName");
+          final int _cursorIndexOfAppIconUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "appIconUrl");
+          final int _cursorIndexOfCategory = CursorUtil.getColumnIndexOrThrow(_cursor, "category");
+          final int _cursorIndexOfStartTime = CursorUtil.getColumnIndexOrThrow(_cursor, "startTime");
+          final int _cursorIndexOfEndTime = CursorUtil.getColumnIndexOrThrow(_cursor, "endTime");
+          final int _cursorIndexOfDurationSeconds = CursorUtil.getColumnIndexOrThrow(_cursor, "durationSeconds");
+          final int _cursorIndexOfLatitude = CursorUtil.getColumnIndexOrThrow(_cursor, "latitude");
+          final int _cursorIndexOfLongitude = CursorUtil.getColumnIndexOrThrow(_cursor, "longitude");
+          final int _cursorIndexOfAddress = CursorUtil.getColumnIndexOrThrow(_cursor, "address");
+          final int _cursorIndexOfIsUploaded = CursorUtil.getColumnIndexOrThrow(_cursor, "isUploaded");
+          final List<SessionEntity> _result = new ArrayList<SessionEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final SessionEntity _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpChildId;
+            _tmpChildId = _cursor.getString(_cursorIndexOfChildId);
+            final String _tmpPackageName;
+            _tmpPackageName = _cursor.getString(_cursorIndexOfPackageName);
+            final String _tmpAppName;
+            _tmpAppName = _cursor.getString(_cursorIndexOfAppName);
+            final String _tmpAppIconUrl;
+            _tmpAppIconUrl = _cursor.getString(_cursorIndexOfAppIconUrl);
+            final String _tmpCategory;
+            _tmpCategory = _cursor.getString(_cursorIndexOfCategory);
+            final long _tmpStartTime;
+            _tmpStartTime = _cursor.getLong(_cursorIndexOfStartTime);
+            final long _tmpEndTime;
+            _tmpEndTime = _cursor.getLong(_cursorIndexOfEndTime);
+            final long _tmpDurationSeconds;
+            _tmpDurationSeconds = _cursor.getLong(_cursorIndexOfDurationSeconds);
+            final double _tmpLatitude;
+            _tmpLatitude = _cursor.getDouble(_cursorIndexOfLatitude);
+            final double _tmpLongitude;
+            _tmpLongitude = _cursor.getDouble(_cursorIndexOfLongitude);
+            final String _tmpAddress;
+            _tmpAddress = _cursor.getString(_cursorIndexOfAddress);
+            final boolean _tmpIsUploaded;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsUploaded);
+            _tmpIsUploaded = _tmp != 0;
+            _item = new SessionEntity(_tmpId,_tmpChildId,_tmpPackageName,_tmpAppName,_tmpAppIconUrl,_tmpCategory,_tmpStartTime,_tmpEndTime,_tmpDurationSeconds,_tmpLatitude,_tmpLongitude,_tmpAddress,_tmpIsUploaded);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
   }
 
   @Override

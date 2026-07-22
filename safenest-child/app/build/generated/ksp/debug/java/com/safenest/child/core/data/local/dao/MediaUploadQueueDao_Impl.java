@@ -26,6 +26,7 @@ import java.util.concurrent.Callable;
 import javax.annotation.processing.Generated;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.Flow;
 
 @Generated("androidx.room.RoomProcessor")
 @SuppressWarnings({"unchecked", "deprecation"})
@@ -201,6 +202,72 @@ public final class MediaUploadQueueDao_Impl implements MediaUploadQueueDao {
         }
       }
     }, $completion);
+  }
+
+  @Override
+  public Flow<List<MediaUploadQueueEntity>> getAllFlow() {
+    final String _sql = "SELECT * FROM media_upload_queue ORDER BY id DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"media_upload_queue"}, new Callable<List<MediaUploadQueueEntity>>() {
+      @Override
+      @NonNull
+      public List<MediaUploadQueueEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
+          final int _cursorIndexOfLocalFilePath = CursorUtil.getColumnIndexOrThrow(_cursor, "localFilePath");
+          final int _cursorIndexOfFolder = CursorUtil.getColumnIndexOrThrow(_cursor, "folder");
+          final int _cursorIndexOfResourceType = CursorUtil.getColumnIndexOrThrow(_cursor, "resourceType");
+          final int _cursorIndexOfUploadedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "uploadedAt");
+          final int _cursorIndexOfCloudinaryUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "cloudinaryUrl");
+          final int _cursorIndexOfRetryCount = CursorUtil.getColumnIndexOrThrow(_cursor, "retryCount");
+          final int _cursorIndexOfIsUploaded = CursorUtil.getColumnIndexOrThrow(_cursor, "isUploaded");
+          final List<MediaUploadQueueEntity> _result = new ArrayList<MediaUploadQueueEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final MediaUploadQueueEntity _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpChildId;
+            _tmpChildId = _cursor.getString(_cursorIndexOfChildId);
+            final String _tmpLocalFilePath;
+            _tmpLocalFilePath = _cursor.getString(_cursorIndexOfLocalFilePath);
+            final String _tmpFolder;
+            _tmpFolder = _cursor.getString(_cursorIndexOfFolder);
+            final String _tmpResourceType;
+            _tmpResourceType = _cursor.getString(_cursorIndexOfResourceType);
+            final Long _tmpUploadedAt;
+            if (_cursor.isNull(_cursorIndexOfUploadedAt)) {
+              _tmpUploadedAt = null;
+            } else {
+              _tmpUploadedAt = _cursor.getLong(_cursorIndexOfUploadedAt);
+            }
+            final String _tmpCloudinaryUrl;
+            if (_cursor.isNull(_cursorIndexOfCloudinaryUrl)) {
+              _tmpCloudinaryUrl = null;
+            } else {
+              _tmpCloudinaryUrl = _cursor.getString(_cursorIndexOfCloudinaryUrl);
+            }
+            final int _tmpRetryCount;
+            _tmpRetryCount = _cursor.getInt(_cursorIndexOfRetryCount);
+            final boolean _tmpIsUploaded;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsUploaded);
+            _tmpIsUploaded = _tmp != 0;
+            _item = new MediaUploadQueueEntity(_tmpId,_tmpChildId,_tmpLocalFilePath,_tmpFolder,_tmpResourceType,_tmpUploadedAt,_tmpCloudinaryUrl,_tmpRetryCount,_tmpIsUploaded);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
   }
 
   @NonNull

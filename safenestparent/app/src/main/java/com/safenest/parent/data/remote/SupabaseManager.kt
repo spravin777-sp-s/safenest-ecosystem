@@ -1,19 +1,21 @@
 package com.safenest.parent.data.remote
 
 import android.util.Log
-import javax.inject.Inject
-import javax.inject.Singleton
+import android.util.LruCache
+import com.safenest.parent.data.network.RetryManager
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.createSupabaseClient
+import io.github.jan.supabase.functions.Functions
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.realtime.Realtime
-import io.github.jan.supabase.functions.Functions
-import kotlinx.serialization.json.JsonElement
-import android.util.LruCache
+import javax.inject.Inject
+import javax.inject.Singleton
 
 @Singleton
-class SupabaseManager @Inject constructor() {
+class SupabaseManager @Inject constructor(
+    @PublishedApi internal val retryManager: RetryManager
+) {
     private val primaryUrl = "https://aqwpueqonazrpvplmaoe.supabase.co"
     private val primaryAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFxd3B1ZXFvbmF6cnB2cGxtYW9lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMwODU2NzksImV4cCI6MjA5ODY2MTY3OX0.6i2jKyhsofRi8KNiUWkL9hxzVbwkgXJKMd1vy9wwQb4"
     
@@ -51,18 +53,22 @@ class SupabaseManager @Inject constructor() {
         }
 
         try {
-            primaryClient.postgrest[table].upsert(data)
+            retryManager.executeWithRetry {
+                primaryClient.postgrest[table].upsert(data)
+            }
             syncCache.put(cacheKey, dataHash)
             Log.d("Supabase", "Successfully synced to primary table: $table")
         } catch (e: Exception) {
-            Log.e("Supabase", "Failed to sync to primary: ${e.message}")
+            Log.e("Supabase", "Failed to sync to primary after retries: ${e.message}")
             syncBackup(table, data)
         }
     }
     
     suspend inline fun <reified T : Any> syncBackup(table: String, data: T) {
         try {
-            backupClient.postgrest[table].upsert(data)
+            retryManager.executeWithRetry {
+                backupClient.postgrest[table].upsert(data)
+            }
             Log.d("Supabase", "Successfully synced to backup table: $table")
         } catch (e: Exception) {
             Log.e("Supabase", "Failed to sync to backup: ${e.message}")

@@ -94,19 +94,21 @@ class SetupViewModel @Inject constructor(
   }
 
   private fun listenForCodeConsumption(code: String) {
-    firebase.firestore.collection(FirebaseConstants.Collections.PAIRING_CODES).document(code)
-      .addSnapshotListener { snapshot, _ ->
-        val consumed = snapshot?.getBoolean("consumed") ?: false
+    viewModelScope.launch {
+      try {
+        val snapshot = firebase.firestore.collection(FirebaseConstants.Collections.PAIRING_CODES).document(code).get().await()
+        val consumed = snapshot.getBoolean("consumed") ?: false
         if (consumed) {
-          val childId = snapshot?.getString("childId")
+          val childId = snapshot.getString("childId")
           if (!childId.isNullOrEmpty()) {
-            viewModelScope.launch {
-              dataStore.saveActiveChildId(childId)
-              _setupState.value = SetupState.PairingSuccess
-            }
+            dataStore.saveActiveChildId(childId)
+            _setupState.value = SetupState.PairingSuccess
           }
         }
+      } catch (e: Exception) {
+        FirebaseCrashlytics.getInstance().recordException(e)
       }
+    }
   }
 }
 

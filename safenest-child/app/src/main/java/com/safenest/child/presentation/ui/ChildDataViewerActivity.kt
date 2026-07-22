@@ -251,12 +251,10 @@ fun SmsLogFragment(db: SafeNestDatabase) {
 fun BatteryHistoryFragment(db: SafeNestDatabase) {
     val events by db.deviceEventDao().getAllFlow().collectAsState(initial = emptyList())
     
-    // In a real app we'd filter for type="battery" and parse detail to get %
-    // Assuming detail contains the battery level as integer string for simplicity
     val batteryEvents = events.filter { it.type == "battery" || it.type == "low_battery" }
-        .mapNotNull { 
-            val level = it.detail.toIntOrNull() ?: 50 // default fallback
-            it.timestamp to level
+        .mapNotNull { event ->
+            val level = event.detail.toIntOrNull() ?: 50 // default fallback
+            event.timestamp to level
         }
         .sortedBy { it.first }
         
@@ -268,6 +266,7 @@ fun BatteryHistoryFragment(db: SafeNestDatabase) {
     val minTime = batteryEvents.minOf { it.first }
     val maxTime = batteryEvents.maxOf { it.first }
     val timeRange = (maxTime - minTime).coerceAtLeast(1)
+    val eventCount = batteryEvents.size
 
     GlassCard(padding = 16.dp) {
         Column(modifier = Modifier.fillMaxWidth().height(200.dp)) {
@@ -277,8 +276,8 @@ fun BatteryHistoryFragment(db: SafeNestDatabase) {
                 val width = size.width
                 val height = size.height
                 
-                if (batteryEvents.size > 1) {
-                    for (i in 0 until batteryEvents.size - 1) {
+                if (eventCount > 1) {
+                    for (i in 0 until eventCount - 1) {
                         val p1 = batteryEvents[i]
                         val p2 = batteryEvents[i + 1]
                         
@@ -295,7 +294,7 @@ fun BatteryHistoryFragment(db: SafeNestDatabase) {
                             strokeWidth = 4f
                         )
                     }
-                } else if (batteryEvents.size == 1) {
+                } else if (eventCount == 1) {
                     val p = batteryEvents[0]
                     val x = width / 2f
                     val y = height - (p.second.toFloat() / 100f * height)

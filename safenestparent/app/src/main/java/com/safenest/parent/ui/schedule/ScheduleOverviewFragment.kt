@@ -46,13 +46,7 @@ fun ScheduleOverviewFragment(
                         val calendar = Calendar.getInstance()
                         val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
                         val currentMinute = calendar.get(Calendar.MINUTE)
-                        
-                        val nextRun = if (schedule.isActiveAt(currentHour, currentMinute)) {
-                            // Simple mock next run
-                            "Next: ${String.format("%02d:%02d", currentHour, currentMinute + schedule.intervalMinutes)}"
-                        } else {
-                            "Next: ${String.format("%02d:%02d", schedule.startHour, schedule.startMinute)}"
-                        }
+                        val nextRun = "Next: ${schedule.getNextExecutionFormatted(currentHour, currentMinute)}"
                         
                         Text(text = "Every ${schedule.intervalMinutes} min · ${nextRun}")
                         Spacer(modifier = Modifier.height(8.dp))

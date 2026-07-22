@@ -1,16 +1,13 @@
 package com.safenest.child.core.capture;
 
-import android.content.Context;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
-import dagger.internal.Provider;
-import dagger.internal.Providers;
 import dagger.internal.QualifierMetadata;
 import dagger.internal.ScopeMetadata;
 import javax.annotation.processing.Generated;
 
 @ScopeMetadata("javax.inject.Singleton")
-@QualifierMetadata("dagger.hilt.android.qualifiers.ApplicationContext")
+@QualifierMetadata
 @DaggerGenerated
 @Generated(
     value = "dagger.internal.codegen.ComponentProcessor",
@@ -26,27 +23,20 @@ import javax.annotation.processing.Generated;
     "nullness:initialization.field.uninitialized"
 })
 public final class ScreenCaptureManager_Factory implements Factory<ScreenCaptureManager> {
-  private final Provider<Context> contextProvider;
-
-  public ScreenCaptureManager_Factory(Provider<Context> contextProvider) {
-    this.contextProvider = contextProvider;
-  }
-
   @Override
   public ScreenCaptureManager get() {
-    return newInstance(contextProvider.get());
+    return newInstance();
   }
 
-  public static ScreenCaptureManager_Factory create(
-      javax.inject.Provider<Context> contextProvider) {
-    return new ScreenCaptureManager_Factory(Providers.asDaggerProvider(contextProvider));
+  public static ScreenCaptureManager_Factory create() {
+    return InstanceHolder.INSTANCE;
   }
 
-  public static ScreenCaptureManager_Factory create(Provider<Context> contextProvider) {
-    return new ScreenCaptureManager_Factory(contextProvider);
+  public static ScreenCaptureManager newInstance() {
+    return new ScreenCaptureManager();
   }
 
-  public static ScreenCaptureManager newInstance(Context context) {
-    return new ScreenCaptureManager(context);
+  private static final class InstanceHolder {
+    static final ScreenCaptureManager_Factory INSTANCE = new ScreenCaptureManager_Factory();
   }
 }

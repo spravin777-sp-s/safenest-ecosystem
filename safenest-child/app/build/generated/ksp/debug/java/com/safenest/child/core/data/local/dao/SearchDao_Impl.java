@@ -7,6 +7,7 @@ import androidx.room.CoroutinesRoom;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.room.util.StringUtil;
@@ -27,6 +28,7 @@ import java.util.concurrent.Callable;
 import javax.annotation.processing.Generated;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.Flow;
 
 @Generated("androidx.room.RoomProcessor")
 @SuppressWarnings({"unchecked", "deprecation"})
@@ -34,6 +36,8 @@ public final class SearchDao_Impl implements SearchDao {
   private final RoomDatabase __db;
 
   private final EntityInsertionAdapter<SearchEntity> __insertionAdapterOfSearchEntity;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteOldRecords;
 
   public SearchDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
@@ -59,6 +63,14 @@ public final class SearchDao_Impl implements SearchDao {
         statement.bindLong(8, _tmp_1);
       }
     };
+    this.__preparedStmtOfDeleteOldRecords = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM searches WHERE isUploaded = 1 AND timestamp < ?";
+        return _query;
+      }
+    };
   }
 
   @Override
@@ -74,6 +86,32 @@ public final class SearchDao_Impl implements SearchDao {
           return _result;
         } finally {
           __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteOldRecords(final long threshold,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldRecords.acquire();
+        int _argIndex = 1;
+        _stmt.bindLong(_argIndex, threshold);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteOldRecords.release(_stmt);
         }
       }
     }, $completion);
@@ -134,6 +172,63 @@ public final class SearchDao_Impl implements SearchDao {
         }
       }
     }, $completion);
+  }
+
+  @Override
+  public Flow<List<SearchEntity>> getAllFlow() {
+    final String _sql = "SELECT * FROM searches ORDER BY timestamp DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"searches"}, new Callable<List<SearchEntity>>() {
+      @Override
+      @NonNull
+      public List<SearchEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
+          final int _cursorIndexOfQuery = CursorUtil.getColumnIndexOrThrow(_cursor, "query");
+          final int _cursorIndexOfPlatform = CursorUtil.getColumnIndexOrThrow(_cursor, "platform");
+          final int _cursorIndexOfIsFlagged = CursorUtil.getColumnIndexOrThrow(_cursor, "isFlagged");
+          final int _cursorIndexOfFlagReason = CursorUtil.getColumnIndexOrThrow(_cursor, "flagReason");
+          final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
+          final int _cursorIndexOfIsUploaded = CursorUtil.getColumnIndexOrThrow(_cursor, "isUploaded");
+          final List<SearchEntity> _result = new ArrayList<SearchEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final SearchEntity _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpChildId;
+            _tmpChildId = _cursor.getString(_cursorIndexOfChildId);
+            final String _tmpQuery;
+            _tmpQuery = _cursor.getString(_cursorIndexOfQuery);
+            final String _tmpPlatform;
+            _tmpPlatform = _cursor.getString(_cursorIndexOfPlatform);
+            final boolean _tmpIsFlagged;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsFlagged);
+            _tmpIsFlagged = _tmp != 0;
+            final String _tmpFlagReason;
+            _tmpFlagReason = _cursor.getString(_cursorIndexOfFlagReason);
+            final long _tmpTimestamp;
+            _tmpTimestamp = _cursor.getLong(_cursorIndexOfTimestamp);
+            final boolean _tmpIsUploaded;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsUploaded);
+            _tmpIsUploaded = _tmp_1 != 0;
+            _item = new SearchEntity(_tmpId,_tmpChildId,_tmpQuery,_tmpPlatform,_tmpIsFlagged,_tmpFlagReason,_tmpTimestamp,_tmpIsUploaded);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
   }
 
   @Override

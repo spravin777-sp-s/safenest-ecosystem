@@ -7,6 +7,7 @@ import androidx.room.CoroutinesRoom;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.room.util.StringUtil;
@@ -27,6 +28,7 @@ import java.util.concurrent.Callable;
 import javax.annotation.processing.Generated;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.Flow;
 
 @Generated("androidx.room.RoomProcessor")
 @SuppressWarnings({"unchecked", "deprecation"})
@@ -34,6 +36,8 @@ public final class DeviceEventDao_Impl implements DeviceEventDao {
   private final RoomDatabase __db;
 
   private final EntityInsertionAdapter<DeviceEventEntity> __insertionAdapterOfDeviceEventEntity;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteOldRecords;
 
   public DeviceEventDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
@@ -56,6 +60,14 @@ public final class DeviceEventDao_Impl implements DeviceEventDao {
         statement.bindLong(6, _tmp);
       }
     };
+    this.__preparedStmtOfDeleteOldRecords = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM device_events WHERE isUploaded = 1 AND timestamp < ?";
+        return _query;
+      }
+    };
   }
 
   @Override
@@ -72,6 +84,32 @@ public final class DeviceEventDao_Impl implements DeviceEventDao {
           return _result;
         } finally {
           __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteOldRecords(final long threshold,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldRecords.acquire();
+        int _argIndex = 1;
+        _stmt.bindLong(_argIndex, threshold);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteOldRecords.release(_stmt);
         }
       }
     }, $completion);
@@ -124,6 +162,55 @@ public final class DeviceEventDao_Impl implements DeviceEventDao {
         }
       }
     }, $completion);
+  }
+
+  @Override
+  public Flow<List<DeviceEventEntity>> getAllFlow() {
+    final String _sql = "SELECT * FROM device_events ORDER BY timestamp DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"device_events"}, new Callable<List<DeviceEventEntity>>() {
+      @Override
+      @NonNull
+      public List<DeviceEventEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
+          final int _cursorIndexOfType = CursorUtil.getColumnIndexOrThrow(_cursor, "type");
+          final int _cursorIndexOfDetail = CursorUtil.getColumnIndexOrThrow(_cursor, "detail");
+          final int _cursorIndexOfTimestamp = CursorUtil.getColumnIndexOrThrow(_cursor, "timestamp");
+          final int _cursorIndexOfIsUploaded = CursorUtil.getColumnIndexOrThrow(_cursor, "isUploaded");
+          final List<DeviceEventEntity> _result = new ArrayList<DeviceEventEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final DeviceEventEntity _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpChildId;
+            _tmpChildId = _cursor.getString(_cursorIndexOfChildId);
+            final String _tmpType;
+            _tmpType = _cursor.getString(_cursorIndexOfType);
+            final String _tmpDetail;
+            _tmpDetail = _cursor.getString(_cursorIndexOfDetail);
+            final long _tmpTimestamp;
+            _tmpTimestamp = _cursor.getLong(_cursorIndexOfTimestamp);
+            final boolean _tmpIsUploaded;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsUploaded);
+            _tmpIsUploaded = _tmp != 0;
+            _item = new DeviceEventEntity(_tmpId,_tmpChildId,_tmpType,_tmpDetail,_tmpTimestamp,_tmpIsUploaded);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
   }
 
   @Override

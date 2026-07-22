@@ -3,13 +3,6 @@ package com.safenest.parent.presentation.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.crashlytics.FirebaseCrashlytics
-
-sealed class HomeUiState {
-    object Loading : HomeUiState()
-    data class Success(val isOffline: Boolean = false) : HomeUiState()
-    data class Error(val message: String) : HomeUiState()
-}
-
 import com.safenest.parent.data.local.ParentDataStore
 import com.safenest.parent.data.models.Child
 import com.safenest.parent.data.models.ChildStatus
@@ -28,6 +21,12 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
+
+sealed class HomeUiState {
+    object Loading : HomeUiState()
+    data class Success(val isOffline: Boolean = false) : HomeUiState()
+    data class Error(val message: String) : HomeUiState()
+}
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(

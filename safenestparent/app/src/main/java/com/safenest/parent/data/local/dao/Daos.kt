@@ -9,9 +9,13 @@ import com.safenest.parent.data.local.entities.CachedAppSessionEntity
 import com.safenest.parent.data.local.entities.CachedLocationEntity
 import com.safenest.parent.data.local.entities.CachedMessageEntity
 import com.safenest.parent.data.local.entities.CachedReportEntity
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface CachedMessageDao {
+    @Query("SELECT * FROM messages WHERE childId = :childId OR childId = '' ORDER BY timestamp DESC LIMIT :limit")
+    fun observeMessages(childId: String, limit: Int = 100): Flow<List<CachedMessageEntity>>
+
     @Query("SELECT * FROM messages ORDER BY timestamp DESC")
     suspend fun getAll(): List<CachedMessageEntity>
 
@@ -20,10 +24,19 @@ interface CachedMessageDao {
 
     @Query("DELETE FROM messages")
     suspend fun deleteAll()
+
+    @Query("DELETE FROM messages WHERE timestamp < :thresholdTimestamp")
+    suspend fun pruneOldMessages(thresholdTimestamp: Long)
+
+    @Query("DELETE FROM messages WHERE id NOT IN (SELECT id FROM messages ORDER BY timestamp DESC LIMIT :maxRecords)")
+    suspend fun pruneLru(maxRecords: Int = 1000)
 }
 
 @Dao
 interface CachedLocationDao {
+    @Query("SELECT * FROM locations WHERE childId = :childId OR childId = '' ORDER BY timestamp DESC LIMIT :limit")
+    fun observeLocations(childId: String, limit: Int = 100): Flow<List<CachedLocationEntity>>
+
     @Query("SELECT * FROM locations ORDER BY timestamp DESC")
     suspend fun getAll(): List<CachedLocationEntity>
 
@@ -32,10 +45,19 @@ interface CachedLocationDao {
 
     @Query("DELETE FROM locations")
     suspend fun deleteAll()
+
+    @Query("DELETE FROM locations WHERE timestamp < :thresholdTimestamp")
+    suspend fun pruneOldLocations(thresholdTimestamp: Long)
+
+    @Query("DELETE FROM locations WHERE id NOT IN (SELECT id FROM locations ORDER BY timestamp DESC LIMIT :maxRecords)")
+    suspend fun pruneLru(maxRecords: Int = 1000)
 }
 
 @Dao
 interface CachedAlertDao {
+    @Query("SELECT * FROM alerts WHERE childId = :childId OR childId = '' ORDER BY timestamp DESC LIMIT :limit")
+    fun observeAlerts(childId: String, limit: Int = 100): Flow<List<CachedAlertEntity>>
+
     @Query("SELECT * FROM alerts ORDER BY timestamp DESC")
     suspend fun getAll(): List<CachedAlertEntity>
 
@@ -44,10 +66,19 @@ interface CachedAlertDao {
 
     @Query("DELETE FROM alerts")
     suspend fun deleteAll()
+
+    @Query("DELETE FROM alerts WHERE timestamp < :thresholdTimestamp")
+    suspend fun pruneOldAlerts(thresholdTimestamp: Long)
+
+    @Query("DELETE FROM alerts WHERE id NOT IN (SELECT id FROM alerts ORDER BY timestamp DESC LIMIT :maxRecords)")
+    suspend fun pruneLru(maxRecords: Int = 1000)
 }
 
 @Dao
 interface CachedAppSessionDao {
+    @Query("SELECT * FROM app_sessions WHERE childId = :childId OR childId = '' ORDER BY startTime DESC LIMIT :limit")
+    fun observeAppSessions(childId: String, limit: Int = 100): Flow<List<CachedAppSessionEntity>>
+
     @Query("SELECT * FROM app_sessions ORDER BY startTime DESC")
     suspend fun getAll(): List<CachedAppSessionEntity>
 
@@ -56,10 +87,19 @@ interface CachedAppSessionDao {
 
     @Query("DELETE FROM app_sessions")
     suspend fun deleteAll()
+
+    @Query("DELETE FROM app_sessions WHERE startTime < :thresholdTimestamp")
+    suspend fun pruneOldAppSessions(thresholdTimestamp: Long)
+
+    @Query("DELETE FROM app_sessions WHERE id NOT IN (SELECT id FROM app_sessions ORDER BY startTime DESC LIMIT :maxRecords)")
+    suspend fun pruneLru(maxRecords: Int = 1000)
 }
 
 @Dao
 interface CachedReportDao {
+    @Query("SELECT * FROM reports WHERE childId = :childId OR childId = '' ORDER BY date DESC")
+    fun observeReports(childId: String): Flow<List<CachedReportEntity>>
+
     @Query("SELECT * FROM reports ORDER BY date DESC")
     suspend fun getAll(): List<CachedReportEntity>
 

@@ -48,3 +48,36 @@ val SecondaryText = Color(0xFF64748B)
 val SidebarActive = Color(0xFFE0E7FF)
 val SidebarBg = Color(0xFFF8FAFC)
 val SidebarText = Color(0xFF1E293B)
+
+// --- M3 Signature Color Palette (GitHub Dark / KidsGuard Pro Inspired) ---
+val ParentDarkBackground = Color(0xFF0D1117)
+val ParentDarkSurface = Color(0xFF161B22)
+val ParentDarkSurface2 = Color(0xFF21262D)
+val ParentDarkSurface3 = Color(0xFF30363D)
+val ParentDarkBorder = Color(0xFF30363D)
+val ParentDarkPrimary = Color(0xFF238636)
+val ParentDarkPrimaryVariant = Color(0xFF2EA043)
+val ParentDarkAccentTeal = Color(0xFF00B4AC)
+val ParentDarkAccentBlue = Color(0xFF1F6FEB)
+val ParentDarkPurpleAI = Color(0xFFBC8CFF)
+val ParentDarkTextPrimary = Color(0xFFE6EDF3)
+val ParentDarkTextSecondary = Color(0xFF8B949E)
+
+val ParentLightBackground = Color(0xFFF8FAFC)
+val ParentLightSurface = Color(0xFFFFFFFF)
+val ParentLightPrimary = Color(0xFF6366F1)
+val ParentLightPrimaryContainer = Color(0xFFE0E7FF)
+val ParentLightAccentTeal = Color(0xFF14B8A6)
+
+// --- Child Signature Color Palette (Electric Guard) ---
+val ChildDarkBackground = Color(0xFF111318)
+val ChildDarkSurface = Color(0xFF1E222A)
+val ChildDarkPrimary = Color(0xFF3B82F6)
+val ChildDarkSecondary = Color(0xFF00E676)
+val ChildDarkAccent = Color(0xFFFFAB40)
+
+val ChildLightBackground = Color(0xFFF0F4F8)
+val ChildLightSurface = Color(0xFFFFFFFF)
+val ChildLightPrimary = Color(0xFF2563EB)
+val ChildLightSecondary = Color(0xFF10B981)
+

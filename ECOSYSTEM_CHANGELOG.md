@@ -22,3 +22,7 @@
 | 2026-07-22T04:01:12Z | Data-Wiring PM | feature/dw-001 | Supabase limit audit and drive-upload-token stub | PASS |
 | 2026-07-22T04:02:00Z | Child App PM | master | Optimize CameraCaptureManager: Downscale images to max 720px before upload to save bandwidth | PASS |
 | 2026-07-22T04:59:00Z | Data-Wiring PM | master | Implement drive-upload-token edge function with Supabase JWT auth and Google OAuth token exchange | PASS |
+| 2026-07-22T05:20:00Z | Data-Wiring PM | master | Complete Supabase edge functions (drive-upload-token, generate-livekit-token, send-fcm) & SQL schema RLS policies | PASS |
+| 2026-07-22T05:22:00Z | Parent App PM | master | Refactor LogRepository & SetupViewModel to eliminate addSnapshotListener; configure native Termux ARM64 AAPT2 override | PASS |
+| 2026-07-22T05:24:00Z | Child App PM | master | Remediate SupabaseManager.kt by replacing service_role superuser JWTs with anon keys; configure native Termux ARM64 AAPT2 override | PASS — 0 service_role matches |
+

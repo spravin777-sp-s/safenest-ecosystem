@@ -1,0 +1,1 @@
+-keep,allowobfuscation,allowshrinking class com.safenest.child.vault.VaultViewModel

@@ -46,4 +46,19 @@ data class MonitoringSchedule(
         DayPattern.WEEKENDS -> dayOfWeek in 6..7
         DayPattern.CUSTOM -> customDays.contains(dayOfWeek)
     }
+
+    // Returns formatted next execution time HH:mm avoiding minute overflow
+    fun getNextExecutionFormatted(
+        currentHour: Int = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY),
+        currentMinute: Int = java.util.Calendar.getInstance().get(java.util.Calendar.MINUTE)
+    ): String {
+        return if (isActiveAt(currentHour, currentMinute)) {
+            val totalMins = currentHour * 60 + currentMinute + intervalMinutes
+            val nextHour = (totalMins / 60) % 24
+            val nextMin = totalMins % 60
+            String.format("%02d:%02d", nextHour, nextMin)
+        } else {
+            String.format("%02d:%02d", startHour, startMinute)
+        }
+    }
 }

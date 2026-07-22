@@ -7,6 +7,7 @@ import androidx.room.CoroutinesRoom;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
+import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
 import androidx.room.util.StringUtil;
@@ -27,6 +28,7 @@ import java.util.concurrent.Callable;
 import javax.annotation.processing.Generated;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlinx.coroutines.flow.Flow;
 
 @Generated("androidx.room.RoomProcessor")
 @SuppressWarnings({"unchecked", "deprecation"})
@@ -34,6 +36,8 @@ public final class CallDao_Impl implements CallDao {
   private final RoomDatabase __db;
 
   private final EntityInsertionAdapter<CallEntity> __insertionAdapterOfCallEntity;
+
+  private final SharedSQLiteStatement __preparedStmtOfDeleteOldRecords;
 
   public CallDao_Impl(@NonNull final RoomDatabase __db) {
     this.__db = __db;
@@ -63,6 +67,14 @@ public final class CallDao_Impl implements CallDao {
         statement.bindLong(12, _tmp_1);
       }
     };
+    this.__preparedStmtOfDeleteOldRecords = new SharedSQLiteStatement(__db) {
+      @Override
+      @NonNull
+      public String createQuery() {
+        final String _query = "DELETE FROM calls WHERE isUploaded = 1 AND startTime < ?";
+        return _query;
+      }
+    };
   }
 
   @Override
@@ -78,6 +90,32 @@ public final class CallDao_Impl implements CallDao {
           return _result;
         } finally {
           __db.endTransaction();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object deleteOldRecords(final long threshold,
+      final Continuation<? super Unit> $completion) {
+    return CoroutinesRoom.execute(__db, true, new Callable<Unit>() {
+      @Override
+      @NonNull
+      public Unit call() throws Exception {
+        final SupportSQLiteStatement _stmt = __preparedStmtOfDeleteOldRecords.acquire();
+        int _argIndex = 1;
+        _stmt.bindLong(_argIndex, threshold);
+        try {
+          __db.beginTransaction();
+          try {
+            _stmt.executeUpdateDelete();
+            __db.setTransactionSuccessful();
+            return Unit.INSTANCE;
+          } finally {
+            __db.endTransaction();
+          }
+        } finally {
+          __preparedStmtOfDeleteOldRecords.release(_stmt);
         }
       }
     }, $completion);
@@ -290,6 +328,75 @@ public final class CallDao_Impl implements CallDao {
         }
       }
     }, $completion);
+  }
+
+  @Override
+  public Flow<List<CallEntity>> getAllFlow() {
+    final String _sql = "SELECT * FROM calls ORDER BY startTime DESC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
+    return CoroutinesRoom.createFlow(__db, false, new String[] {"calls"}, new Callable<List<CallEntity>>() {
+      @Override
+      @NonNull
+      public List<CallEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfChildId = CursorUtil.getColumnIndexOrThrow(_cursor, "childId");
+          final int _cursorIndexOfContactName = CursorUtil.getColumnIndexOrThrow(_cursor, "contactName");
+          final int _cursorIndexOfContactNumber = CursorUtil.getColumnIndexOrThrow(_cursor, "contactNumber");
+          final int _cursorIndexOfIsKnownContact = CursorUtil.getColumnIndexOrThrow(_cursor, "isKnownContact");
+          final int _cursorIndexOfDirection = CursorUtil.getColumnIndexOrThrow(_cursor, "direction");
+          final int _cursorIndexOfDurationSeconds = CursorUtil.getColumnIndexOrThrow(_cursor, "durationSeconds");
+          final int _cursorIndexOfPlatform = CursorUtil.getColumnIndexOrThrow(_cursor, "platform");
+          final int _cursorIndexOfRecordingUrl = CursorUtil.getColumnIndexOrThrow(_cursor, "recordingUrl");
+          final int _cursorIndexOfStartTime = CursorUtil.getColumnIndexOrThrow(_cursor, "startTime");
+          final int _cursorIndexOfEndTime = CursorUtil.getColumnIndexOrThrow(_cursor, "endTime");
+          final int _cursorIndexOfIsUploaded = CursorUtil.getColumnIndexOrThrow(_cursor, "isUploaded");
+          final List<CallEntity> _result = new ArrayList<CallEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final CallEntity _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpChildId;
+            _tmpChildId = _cursor.getString(_cursorIndexOfChildId);
+            final String _tmpContactName;
+            _tmpContactName = _cursor.getString(_cursorIndexOfContactName);
+            final String _tmpContactNumber;
+            _tmpContactNumber = _cursor.getString(_cursorIndexOfContactNumber);
+            final boolean _tmpIsKnownContact;
+            final int _tmp;
+            _tmp = _cursor.getInt(_cursorIndexOfIsKnownContact);
+            _tmpIsKnownContact = _tmp != 0;
+            final String _tmpDirection;
+            _tmpDirection = _cursor.getString(_cursorIndexOfDirection);
+            final long _tmpDurationSeconds;
+            _tmpDurationSeconds = _cursor.getLong(_cursorIndexOfDurationSeconds);
+            final String _tmpPlatform;
+            _tmpPlatform = _cursor.getString(_cursorIndexOfPlatform);
+            final String _tmpRecordingUrl;
+            _tmpRecordingUrl = _cursor.getString(_cursorIndexOfRecordingUrl);
+            final long _tmpStartTime;
+            _tmpStartTime = _cursor.getLong(_cursorIndexOfStartTime);
+            final long _tmpEndTime;
+            _tmpEndTime = _cursor.getLong(_cursorIndexOfEndTime);
+            final boolean _tmpIsUploaded;
+            final int _tmp_1;
+            _tmp_1 = _cursor.getInt(_cursorIndexOfIsUploaded);
+            _tmpIsUploaded = _tmp_1 != 0;
+            _item = new CallEntity(_tmpId,_tmpChildId,_tmpContactName,_tmpContactNumber,_tmpIsKnownContact,_tmpDirection,_tmpDurationSeconds,_tmpPlatform,_tmpRecordingUrl,_tmpStartTime,_tmpEndTime,_tmpIsUploaded);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+        }
+      }
+
+      @Override
+      protected void finalize() {
+        _statement.release();
+      }
+    });
   }
 
   @Override
