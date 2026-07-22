@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import io.github.jan.supabase.functions.functions
-import io.github.jan.supabase.functions.invoke
 import io.ktor.client.request.setBody
 import io.ktor.client.call.body
 import kotlinx.serialization.json.JsonObject

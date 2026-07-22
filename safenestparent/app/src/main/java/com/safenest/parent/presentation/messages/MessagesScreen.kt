@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.safenest.parent.ui.components.scalePressEffect
 import com.safenest.parent.ui.components.minimumTouchTarget
+import com.safenest.parent.ui.components.automatedSemantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -303,7 +304,7 @@ fun ConversationTile(
         modifier = Modifier
             .minimumTouchTarget()
             .scalePressEffect(onClick = onTap)
-            .com.safenest.parent.ui.components.automatedSemantics(
+            .automatedSemantics(
                 label = "Conversation with $contactName, ${messages.size} messages",
                 role = androidx.compose.ui.semantics.Role.Button,
                 onClick = onTap
