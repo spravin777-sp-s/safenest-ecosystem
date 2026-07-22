@@ -6,12 +6,12 @@ on:
   pull_request:
     branches: [ "master", "main" ]
 
+permissions:
+  contents: write
+
 jobs:
   build-parent:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./safenestparent
     steps:
       - uses: actions/checkout@v4
       - name: set up JDK 17
@@ -21,20 +21,23 @@ jobs:
           distribution: 'temurin'
           cache: gradle
       - name: Grant execute permission for gradlew
+        working-directory: ./safenestparent
         run: chmod +x gradlew
       - name: Build with Gradle
+        working-directory: ./safenestparent
         run: ./gradlew assembleDebug --no-daemon
-      - name: Upload Parent APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: safenest-parent-apk
-          path: safenestparent/app/build/outputs/apk/debug/app-debug.apk
+      - name: Push Parent APK to branch
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B apks_parent
+          cp safenestparent/app/build/outputs/apk/debug/app-debug.apk safenest-parent.apk
+          git add -f safenest-parent.apk
+          git commit -m "Update Parent APK"
+          git push -f origin apks_parent
 
   build-child:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./safenest-child
     steps:
       - uses: actions/checkout@v4
       - name: set up JDK 17
@@ -44,11 +47,17 @@ jobs:
           distribution: 'temurin'
           cache: gradle
       - name: Grant execute permission for gradlew
+        working-directory: ./safenest-child
         run: chmod +x gradlew
       - name: Build with Gradle
+        working-directory: ./safenest-child
         run: ./gradlew assembleDebug --no-daemon
-      - name: Upload Child APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: safenest-child-apk
-          path: safenest-child/app/build/outputs/apk/debug/app-debug.apk
+      - name: Push Child APK to branch
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B apks_child
+          cp safenest-child/app/build/outputs/apk/debug/app-debug.apk safenest-child.apk
+          git add -f safenest-child.apk
+          git commit -m "Update Child APK"
+          git push -f origin apks_child
