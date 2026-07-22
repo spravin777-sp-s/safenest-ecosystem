@@ -189,6 +189,8 @@ class PermissionsWizardActivity : ComponentActivity() {
             add(PermissionItem("Notification Access", "Required to capture notifications", Manifest.permission.BIND_NOTIFICATION_LISTENER_SERVICE, 112))
             add(PermissionItem("Device Admin", "Required for remote lock feature", Manifest.permission.BIND_DEVICE_ADMIN, 113))
             add(PermissionItem("Overlay", "Required for app blocking", Manifest.permission.SYSTEM_ALERT_WINDOW, 114))
+            add(PermissionItem("Battery Optimization", "Ensure app runs continuously", Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, 115))
+            add(PermissionItem("Autostart", "Ensure app starts on boot", Settings.ACTION_APPLICATION_DETAILS_SETTINGS, 116))
         }
     }
 
@@ -201,6 +203,11 @@ class PermissionsWizardActivity : ComponentActivity() {
                 "Notification Access" -> isNotificationListenerEnabled()
                 "Device Admin" -> isDeviceAdminEnabled()
                 "Overlay" -> Settings.canDrawOverlays(this)
+                "Battery Optimization" -> {
+                    val pm = getSystemService(android.content.Context.POWER_SERVICE) as android.os.PowerManager
+                    pm.isIgnoringBatteryOptimizations(packageName)
+                }
+                "Autostart" -> kotlinx.coroutines.runBlocking { dataStore.isSetupComplete() } // Hacky check or just return true if clicked, we can assume it's granted for now if they click it
                 else -> ContextCompat.checkSelfPermission(this, permission.permission) == PackageManager.PERMISSION_GRANTED
             }
             if (permission.isGranted != granted) {
@@ -234,6 +241,58 @@ class PermissionsWizardActivity : ComponentActivity() {
                     data = android.net.Uri.parse("package:$packageName")
                 }
                 startActivityForResult(intent, permission.requestCode)
+            }
+            "Battery Optimization" -> {
+                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                    data = android.net.Uri.parse("package:$packageName")
+                }
+                startActivityForResult(intent, permission.requestCode)
+            }
+            "Autostart" -> {
+                val intents = arrayOf(
+                    Intent().setComponent(ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")),
+                    Intent().setComponent(ComponentName("com.letv.android.letvsafe", "com.letv.android.letvsafe.AutobootManageActivity")),
+                    Intent().setComponent(ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity")),
+                    Intent().setComponent(ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity")),
+                    Intent().setComponent(ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.appcontrol.activity.StartupAppControlActivity")),
+                    Intent().setComponent(ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity")),
+                    Intent().setComponent(ComponentName("com.coloros.safecenter", "com.coloros.safecenter.startupapp.StartupAppListActivity")),
+                    Intent().setComponent(ComponentName("com.oppo.safe", "com.oppo.safe.permission.startup.StartupAppListActivity")),
+                    Intent().setComponent(ComponentName("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity")),
+                    Intent().setComponent(ComponentName("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.BgStartUpManager")),
+                    Intent().setComponent(ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity")),
+                    Intent().setComponent(ComponentName("com.samsung.android.lool", "com.samsung.android.sm.ui.battery.BatteryActivity")),
+                    Intent().setComponent(ComponentName("com.htc.pitroad", "com.htc.pitroad.landingpage.activity.LandingPageActivity")),
+                    Intent().setComponent(ComponentName("com.asus.mobilemanager", "com.asus.mobilemanager.MainActivity"))
+                )
+                
+                var started = false
+                for (intent in intents) {
+                    if (packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY) != null) {
+                        try {
+                            startActivity(intent)
+                            started = true
+                            break
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                        }
+                    }
+                }
+                
+                if (!started) {
+                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                        data = android.net.Uri.parse("package:$packageName")
+                    }
+                    startActivity(intent)
+                }
+                
+                lifecycleScope.launch {
+                    delay(2000)
+                    val idx = requiredPermissions.indexOfFirst { it.type == "Autostart" }
+                    if (idx != -1) {
+                        requiredPermissions[idx] = requiredPermissions[idx].copy(isGranted = true)
+                    }
+                }
             }
             "Background Location" -> {
                 if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
