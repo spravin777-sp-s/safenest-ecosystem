@@ -39,6 +39,9 @@ interface MessageDao {
 
     @Query("SELECT * FROM messages ORDER BY timestamp DESC")
     fun getAllFlow(): Flow<List<MessageEntity>>
+
+    @Query("DELETE FROM messages WHERE isUploaded = 1 AND timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -64,6 +67,9 @@ interface SessionDao {
 
     @Query("SELECT * FROM app_sessions ORDER BY startTime DESC")
     fun getAllFlow(): Flow<List<SessionEntity>>
+
+    @Query("DELETE FROM app_sessions WHERE isUploaded = 1 AND startTime < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -92,6 +98,9 @@ interface LocationDao {
 
     @Query("SELECT * FROM locations ORDER BY timestamp DESC")
     fun getAllFlow(): Flow<List<LocationEntity>>
+
+    @Query("DELETE FROM locations WHERE isUploaded = 1 AND timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -114,6 +123,9 @@ interface CallDao {
 
     @Query("SELECT * FROM calls ORDER BY startTime DESC")
     fun getAllFlow(): Flow<List<CallEntity>>
+
+    @Query("DELETE FROM calls WHERE isUploaded = 1 AND startTime < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -133,6 +145,9 @@ interface WebHistoryDao {
 
     @Query("SELECT * FROM web_history ORDER BY timestamp DESC")
     fun getAllFlow(): Flow<List<WebHistoryEntity>>
+
+    @Query("DELETE FROM web_history WHERE isUploaded = 1 AND timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -149,6 +164,9 @@ interface SearchDao {
     
     @Query("SELECT * FROM searches ORDER BY timestamp DESC")
     fun getAllFlow(): Flow<List<SearchEntity>>
+
+    @Query("DELETE FROM searches WHERE isUploaded = 1 AND timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -165,6 +183,9 @@ interface DeviceEventDao {
     
     @Query("SELECT * FROM device_events ORDER BY timestamp DESC")
     fun getAllFlow(): Flow<List<DeviceEventEntity>>
+
+    @Query("DELETE FROM device_events WHERE isUploaded = 1 AND timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -181,6 +202,9 @@ interface ClipboardDao {
     
     @Query("SELECT * FROM clipboard ORDER BY timestamp DESC")
     fun getAllFlow(): Flow<List<ClipboardEntity>>
+
+    @Query("DELETE FROM clipboard WHERE isUploaded = 1 AND timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -212,6 +236,9 @@ interface SosEventDao {
 
     @Query("SELECT * FROM sos_events ORDER BY timestamp DESC")
     fun getAllFlow(): Flow<List<SosEventEntity>>
+
+    @Query("DELETE FROM sos_events WHERE isUploaded = 1 AND timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -237,6 +264,9 @@ interface MonitoringRecordDao {
 
     @Query("SELECT * FROM monitoring_records ORDER BY id DESC")
     fun getAllFlow(): Flow<List<MonitoringRecordEntity>>
+
+    @Query("DELETE FROM monitoring_records WHERE isUploaded = 1 AND scheduledAt < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -252,6 +282,9 @@ interface AlertDao {
 
     @Query("SELECT * FROM alerts ORDER BY timestamp DESC")
     fun getAllFlow(): Flow<List<AlertEntity>>
+
+    @Query("DELETE FROM alerts WHERE isUploaded = 1 AND timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -267,6 +300,9 @@ interface KeywordHitDao {
 
     @Query("SELECT * FROM keyword_hits ORDER BY timestamp DESC")
     fun getAllFlow(): Flow<List<KeywordHitEntity>>
+
+    @Query("DELETE FROM keyword_hits WHERE isUploaded = 1 AND timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao
@@ -282,6 +318,9 @@ interface GeofenceEventDao {
 
     @Query("SELECT * FROM geofence_events ORDER BY timestamp DESC")
     fun getAllFlow(): Flow<List<GeofenceEventEntity>>
+
+    @Query("DELETE FROM geofence_events WHERE isUploaded = 1 AND timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
 }
 
 @Dao

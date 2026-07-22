@@ -185,6 +185,24 @@ class SyncWorker @AssistedInject constructor(
                 Log.d("SyncWorker", "Synced ${rows.size} SOS events")
             }
 
+            
+            // --- CLEANUP ---
+            val sevenDaysAgo = System.currentTimeMillis() - 7L * 24 * 60 * 60 * 1000
+            try {
+                db.messageDao().deleteOldRecords(sevenDaysAgo)
+                db.sessionDao().deleteOldRecords(sevenDaysAgo)
+                db.locationDao().deleteOldRecords(sevenDaysAgo)
+                db.callDao().deleteOldRecords(sevenDaysAgo)
+                db.webHistoryDao().deleteOldRecords(sevenDaysAgo)
+                db.searchDao().deleteOldRecords(sevenDaysAgo)
+                db.eventDao().deleteOldRecords(sevenDaysAgo)
+                db.clipboardDao().deleteOldRecords(sevenDaysAgo)
+                db.sosEventDao().deleteOldRecords(sevenDaysAgo)
+                Log.d("SyncWorker", "Cleanup completed successfully")
+            } catch (e: Exception) {
+                Log.e("SyncWorker", "Cleanup failed: ${e.message}")
+            }
+
             Log.d("SyncWorker", "Full sync completed successfully")
             Result.success()
         } catch (e: Exception) {
