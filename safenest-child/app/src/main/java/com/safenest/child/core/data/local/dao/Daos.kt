@@ -335,3 +335,15 @@ interface DailyReportDao {
     suspend fun markUploaded(ids: List<Long>)
 
 }
+
+@Dao
+interface LiveKitMetadataDao {
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(metadata: com.safenest.child.core.data.local.entity.LiveKitMetadataEntity)
+
+    @Query("SELECT * FROM livekit_metadata ORDER BY timestamp DESC LIMIT 1")
+    suspend fun getLatest(): com.safenest.child.core.data.local.entity.LiveKitMetadataEntity?
+    
+    @Query("DELETE FROM livekit_metadata WHERE timestamp < :threshold")
+    suspend fun deleteOldRecords(threshold: Long)
+}

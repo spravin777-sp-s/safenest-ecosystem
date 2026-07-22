@@ -3,6 +3,13 @@ package com.safenest.parent.presentation.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.crashlytics.FirebaseCrashlytics
+
+sealed class HomeUiState {
+    object Loading : HomeUiState()
+    data class Success(val isOffline: Boolean = false) : HomeUiState()
+    data class Error(val message: String) : HomeUiState()
+}
+
 import com.safenest.parent.data.local.ParentDataStore
 import com.safenest.parent.data.models.Child
 import com.safenest.parent.data.models.ChildStatus
@@ -28,7 +35,8 @@ class HomeViewModel @Inject constructor(
   private val logRepository: com.safenest.parent.data.remote.LogRepository,
   private val dataStore: ParentDataStore,
   private val geocoder: NominatimGeocoder,
-  private val liveKitManager: LiveKitManager
+  private val liveKitManager: LiveKitManager,
+  private val childStatusDao: com.safenest.parent.data.local.dao.CachedChildStatusDao
 ) : ViewModel() {
 
   private val _childId = MutableStateFlow("")
@@ -48,6 +56,9 @@ class HomeViewModel @Inject constructor(
   // Loading state
   private val _isLoading = MutableStateFlow(true)
   val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
+
+  private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
+  val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
   // Today's quick stats
   private val _todayStats = MutableStateFlow(TodayStats())
@@ -88,10 +99,54 @@ class HomeViewModel @Inject constructor(
       loadTodayStats(id)
       loadTodayTimeline(id)
 
+      // 1. Observe from local cache for instant load
+      launch {
+        childStatusDao.observeChildStatus(id).collect { cached ->
+          if (cached != null) {
+             _liveStatus.value = ChildStatus(
+                online = cached.online,
+                lastSeen = cached.lastSeen,
+                batteryLevel = cached.batteryLevel,
+                batteryCharging = cached.batteryCharging,
+                networkType = cached.networkType,
+                wifiName = cached.wifiName,
+                latitude = cached.latitude,
+                longitude = cached.longitude,
+                accuracy = cached.accuracy,
+                speed = cached.speed,
+                locationUpdatedAt = cached.locationUpdatedAt,
+                currentApp = cached.currentApp,
+                screenOn = cached.screenOn,
+                lastSync = cached.lastSync
+             )
+          }
+        }
+      }
+
+      // 2. Observe remote and save to cache
       firestoreDataSource.observeLiveStatus(id)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ChildStatus())
         .collect { status ->
-          _liveStatus.value = status
+          // Save to cache
+          childStatusDao.insertChildStatus(
+             com.safenest.parent.data.local.entities.CachedChildStatusEntity(
+                childId = id,
+                online = status.online,
+                lastSeen = status.lastSeen,
+                batteryLevel = status.batteryLevel,
+                batteryCharging = status.batteryCharging,
+                networkType = status.networkType,
+                wifiName = status.wifiName,
+                latitude = status.latitude,
+                longitude = status.longitude,
+                accuracy = status.accuracy,
+                speed = status.speed,
+                locationUpdatedAt = status.locationUpdatedAt,
+                currentApp = status.currentApp,
+                screenOn = status.screenOn,
+                lastSync = status.lastSync
+             )
+          )
+          
           if (status.latitude != 0.0 && status.longitude != 0.0) {
             val address = geocoder.reverseGeocode(status.latitude, status.longitude)
             _currentAddress.value = address
@@ -147,8 +202,10 @@ class HomeViewModel @Inject constructor(
         callsCount = calls.size,
         topApps = usage.values.sortedByDescending { it.totalSeconds }.take(3)
       )
+      _uiState.value = HomeUiState.Success()
     } catch (e: Exception) {
       FirebaseCrashlytics.getInstance().recordException(e)
+      _uiState.value = HomeUiState.Error("We're having trouble updating the dashboard right now. Please check your connection.")
     } finally {
       _isLoading.value = false
     }
@@ -156,6 +213,7 @@ class HomeViewModel @Inject constructor(
 
   fun refresh() {
     _isLoading.value = true
+    _uiState.value = HomeUiState.Loading
     viewModelScope.launch {
       loadTodayStats(childId)
       loadTodayTimeline(childId)

@@ -39,4 +39,7 @@ object DatabaseModule {
 
     @Provides
     fun provideReportDao(db: SafeNestDatabase): CachedReportDao = db.cachedReportDao()
+
+    @Provides
+    fun provideChildStatusDao(db: SafeNestDatabase): com.safenest.parent.data.local.dao.CachedChildStatusDao = db.cachedChildStatusDao()
 }

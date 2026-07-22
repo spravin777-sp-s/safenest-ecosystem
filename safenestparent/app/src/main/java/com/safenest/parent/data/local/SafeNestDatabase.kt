@@ -11,9 +11,10 @@ import com.safenest.parent.data.local.entities.*
         CachedLocationEntity::class,
         CachedAlertEntity::class,
         CachedAppSessionEntity::class,
-        CachedReportEntity::class
+        CachedReportEntity::class,
+        CachedChildStatusEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class SafeNestDatabase : RoomDatabase() {
@@ -22,4 +23,5 @@ abstract class SafeNestDatabase : RoomDatabase() {
     abstract fun cachedAlertDao(): CachedAlertDao
     abstract fun cachedAppSessionDao(): CachedAppSessionDao
     abstract fun cachedReportDao(): CachedReportDao
+    abstract fun cachedChildStatusDao(): CachedChildStatusDao
 }

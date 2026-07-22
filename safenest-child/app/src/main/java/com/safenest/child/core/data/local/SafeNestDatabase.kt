@@ -25,7 +25,8 @@ import com.safenest.child.vault.data.VaultDao
         GeofenceEventEntity::class,
         DailyReportEntity::class,
         VaultConfigEntity::class
-    ],
+    ,
+    com.safenest.child.core.data.local.entity.LiveKitMetadataEntity::class],
     version = 1,
     exportSchema = false
 )

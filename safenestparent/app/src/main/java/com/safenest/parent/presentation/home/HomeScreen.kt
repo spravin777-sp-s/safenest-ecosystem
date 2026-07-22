@@ -46,6 +46,7 @@ fun HomeScreen(
   val unreadAlerts by viewModel.unreadAlertCount.collectAsState()
   val pairingCode by viewModel.pairingCode.collectAsState()
   val liveKitToken by viewModel.liveKitToken.collectAsState()
+  val uiState by viewModel.uiState.collectAsState()
 
   fun formatTimestamp(timestamp: Long): String {
     if (timestamp == 0L) return ""
@@ -63,12 +64,20 @@ fun HomeScreen(
     }
   }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-      LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 24.dp, start = 16.dp, end = 16.dp, bottom = 120.dp), // Ergonomic bottom padding for reachability
-        verticalArrangement = Arrangement.spacedBy(20.dp) // Increased spacing for ergonomics
-      ) {
+  when (val state = uiState) {
+    is HomeUiState.Loading -> {
+        LoadingState(message = "Loading dashboard...")
+    }
+    is HomeUiState.Error -> {
+        ErrorState(message = state.message, onRetry = { viewModel.refresh() })
+    }
+    is HomeUiState.Success -> {
+        Box(modifier = Modifier.fillMaxSize()) {
+          LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(top = 24.dp, start = 16.dp, end = 16.dp, bottom = 120.dp), // Ergonomic bottom padding for reachability
+            verticalArrangement = Arrangement.spacedBy(20.dp) // Increased spacing for ergonomics
+          ) {
         
         item {
           Text(
@@ -330,5 +339,48 @@ fun HomeScreen(
           }
         }
       }
+    }
+  }
+}
+
+@Composable
+fun LoadingState(message: String) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            CircularProgressIndicator(color = BluePrimary)
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(message, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
+        }
+    }
+}
+
+@Composable
+fun ErrorState(message: String, onRetry: () -> Unit) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(32.dp)
+        ) {
+            Icon(
+                Icons.Default.ErrorOutline,
+                contentDescription = "Error",
+                tint = RedDanger,
+                modifier = Modifier.size(48.dp)
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+            Spacer(modifier = Modifier.height(24.dp))
+            Button(
+                onClick = onRetry,
+                colors = ButtonDefaults.buttonColors(containerColor = BluePrimary)
+            ) {
+                Text("Try Again")
+            }
+        }
     }
 }

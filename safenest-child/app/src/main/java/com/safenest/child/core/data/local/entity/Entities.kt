@@ -227,3 +227,11 @@ data class DailyReportEntity(
     val recommendations: String = "",
     val isUploaded: Boolean = false
 )
+
+@Entity(tableName = "livekit_metadata")
+data class LiveKitMetadataEntity(
+    @PrimaryKey val roomId: String,
+    val token: String,
+    val url: String,
+    val timestamp: Long
+)
