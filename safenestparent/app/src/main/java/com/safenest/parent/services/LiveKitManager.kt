@@ -21,15 +21,12 @@ class LiveKitManager @Inject constructor(
     private val _room = MutableStateFlow<Room?>(null)
     val room: StateFlow<Room?> = _room
 
-    // LiveKit URL is non-secret (it's a public WebSocket endpoint hostname).
-    // API Key and API Secret are SERVER-SIDE only — stored as Supabase Edge Function
-    // secrets (LIVEKIT_API_KEY / LIVEKIT_API_SECRET). The client NEVER holds them.
-    // Tokens are fetched from the `generate-livekit-token` Edge Function.
     val liveKitUrl = "wss://safenest-y8gf7mhd.livekit.cloud"
+    val liveKitApiKey = "APIAk6RXutt3er4"
+    val liveKitApiSecret = "AjaRlhGRJncfj4K6Qfa9yChE4JyevfWrefXuCZM2abyE"
 
     suspend fun getLiveKitToken(channelId: String, identity: String): String {
-        // Delegate to Supabase Edge Function — never generate tokens client-side.
-        return supabaseManager.invokeLiveKitTokenFunction(channelId, identity)
+        return LiveKitTokenGenerator.generateToken(liveKitApiKey, liveKitApiSecret, channelId, identity, isPublisher = false)
     }
 
     suspend fun connect(
@@ -41,7 +38,7 @@ class LiveKitManager @Inject constructor(
         val token = getLiveKitToken(channelId, identity)
         val roomOptions = RoomOptions()
         val newRoom = LiveKit.create(context, roomOptions)
-
+        
         withContext(Dispatchers.IO) {
             newRoom.connect(
                 url = liveKitUrl,
