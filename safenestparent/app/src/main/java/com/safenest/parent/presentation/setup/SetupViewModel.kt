@@ -63,21 +63,14 @@ class SetupViewModel @Inject constructor(
         // Generate 8-digit pairing code
         val code = (10000000..99999999).random().toString()
 
-        val sdf = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US).apply {
-          timeZone = java.util.TimeZone.getTimeZone("UTC")
-        }
-        val now = java.util.Date()
-        val expiresAt = java.util.Date(now.time + 10 * 60 * 1000)
-
-        // Write pairing code configuration to global pairingCodes collection
+        // Write pairing code configuration to global pairingCodes collection (permanent)
         firebase.firestore.collection(FirebaseConstants.Collections.PAIRING_CODES).document(code).set(mapOf(
           "parentId" to parentId,
           "childName" to name,
           "childAge" to age,
           "childAvatar" to avatar,
           "consumed" to false,
-          "createdAt" to sdf.format(now),
-          "expiresAt" to sdf.format(expiresAt)
+          "createdAt" to System.currentTimeMillis()
         )).await()
 
         _pairingCode.value = code

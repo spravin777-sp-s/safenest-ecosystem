@@ -26,21 +26,9 @@ class PairingManager @Inject constructor(
                 return Result.failure(Exception("Invalid pairing code. Please check and try again."))
             }
 
-            val consumed = doc.getBoolean("consumed") ?: false
-            if (consumed) {
-                return Result.failure(Exception("This pairing code has already been used."))
-            }
+            // Consumed check removed so code can be used permanently for multiple devices if needed
 
-            val expiresAt = doc.getString("expiresAt")
-            if (expiresAt != null) {
-                val sdf = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US).apply {
-                    timeZone = java.util.TimeZone.getTimeZone("UTC")
-                }
-                val expiry = sdf.parse(expiresAt)
-                if (expiry != null && expiry.before(java.util.Date())) {
-                    return Result.failure(Exception("Pairing code has expired. Please generate a new one from the Parent app."))
-                }
-            }
+            // Expiration check removed to make the pairing code permanent
 
             val parentId = doc.getString("parentId")
                 ?: return Result.failure(Exception("Pairing code is missing parent info. Please regenerate."))

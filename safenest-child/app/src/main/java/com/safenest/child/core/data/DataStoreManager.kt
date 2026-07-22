@@ -52,6 +52,7 @@ class DataStoreManager @Inject constructor(
         val CUSTOM_KEYWORDS = stringPreferencesKey("custom_keywords")
         val ZONES_CACHE = stringPreferencesKey("zones_cache")
         val CHILD_PIN = stringPreferencesKey("child_pin")
+        val PAIRING_CODE = stringPreferencesKey("pairing_code")
     }
 
     suspend fun getChildIdSync(): String? {
@@ -93,6 +94,14 @@ class DataStoreManager @Inject constructor(
 
     suspend fun saveChildName(name: String) {
         context.dataStore.edit { it[Keys.CHILD_NAME] = name }
+    }
+
+    suspend fun getPairingCode(): String {
+        return context.dataStore.data.map { it[Keys.PAIRING_CODE] ?: "" }.first()
+    }
+
+    suspend fun savePairingCode(code: String) {
+        context.dataStore.edit { it[Keys.PAIRING_CODE] = code }
     }
 
     suspend fun getParentId(): String {

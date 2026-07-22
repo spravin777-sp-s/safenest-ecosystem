@@ -135,6 +135,7 @@ class PairingActivity : ComponentActivity() {
                     onSuccess = { pairResult ->
                         dataStore.saveChildId(pairResult.childId)
                         dataStore.saveParentId(pairResult.parentId)
+                        dataStore.savePairingCode(code)
                         dataStore.setSetupComplete(false)
 
                         startActivity(

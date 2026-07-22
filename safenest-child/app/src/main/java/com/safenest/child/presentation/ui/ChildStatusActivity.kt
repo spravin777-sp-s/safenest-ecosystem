@@ -58,9 +58,11 @@ class ChildStatusActivity : ComponentActivity() {
         androidx.core.content.ContextCompat.startForegroundService(this, serviceIntent)
         
         var childName by mutableStateOf("")
+        var pairingCode by mutableStateOf("")
         
         lifecycleScope.launch {
             childName = dataStore.getChildName()
+            pairingCode = dataStore.getPairingCode()
         }
 
         setContent {
@@ -108,6 +110,22 @@ class ChildStatusActivity : ComponentActivity() {
                             style = MaterialTheme.typography.bodyLarge,
                             color = PrimaryText.copy(alpha = 0.8f)
                         )
+                        
+                        if (pairingCode.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(16.dp))
+                            androidx.compose.material3.Surface(
+                                color = PrimaryText.copy(alpha = 0.1f),
+                                shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+                            ) {
+                                Text(
+                                    text = "Paired with code: $pairingCode",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = PrimaryText,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                                )
+                            }
+                        }
                         
                         Spacer(modifier = Modifier.height(48.dp))
                         
