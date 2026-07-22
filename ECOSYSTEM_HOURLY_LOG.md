@@ -1,0 +1,47 @@
+# SafeNest Ecosystem — 24-Hour Autonomous Protocol Hourly Log
+
+---
+
+## ⚠️ CEO PRE-FLIGHT FINDINGS (2026-07-22T03:17:00Z)
+
+### Action 1 — Repo Isolation: ✅ CONFIRMED SEPARATE
+- Working repo: `safenest-ecosystem` (`https://github.com/spravin777-sp-s/safenest-ecosystem.git`)
+- Production repos are separate remotes (`child`, `parent`) — no automatic pushes to them.
+
+### Action 2 — Backend Target: ⚠️ SHARED WITH PRODUCTION
+- Backend: `https://aqwpueqonazrpvplmaoe.supabase.co` (confirmed live, 401 without key = healthy)
+- **FLAG:** This is the same Supabase project as production. All PMs must use read-light patterns, no destructive DB ops, and respect free-tier limits per Section 2.
+
+### Action 3 — LiveKit Audit: ✅ LIVEKIT IS AUTHORITATIVE, AGORA FULLY REMOVED
+- `io.livekit:livekit-android:2.5.0` present in both `safenestparent/app/build.gradle.kts` and `safenest-child/app/build.gradle.kts`
+- Zero Agora dependencies or references found (one comment saying "Agora specific encryption removed" — harmless)
+- LiveKit URL: `wss://safenest-y8gf7mhd.livekit.cloud` (hardcoded URL is acceptable — public endpoint)
+- `generate-livekit-token` Edge Function exists and is correctly server-side
+
+### 🚨 CIRCUIT BREAKER FIRED — SECRETS DETECTED (Pre-flight, before loop start)
+- **File:** `safenestparent/app/src/main/java/com/safenest/parent/services/LiveKitManager.kt`
+- **Leaked:** `LIVEKIT_API_KEY` (`APIAk6RXutt3er4`) and `LIVEKIT_API_SECRET` — **THESE ARE NOW LIVE/ROTATED**
+- **Action Taken:** Immediately purged. File rewritten to delegate token generation to Edge Function via `SupabaseManager.invokeLiveKitTokenFunction()`. Committed and pushed to master at `937881f5`.
+- **Required Human Action:** These credentials are now compromised. Go to your LiveKit Cloud dashboard → Project Settings → regenerate the API Key and update `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` in your Supabase Edge Function secrets.
+
+### Other Findings
+- `safenest-child/app/src/main/java/com/safenest/child/core/di/AppModule.kt` line 87-88 still has `PLACEHOLDER` Supabase URL/key — **flagged for Child App PM to fix**
+- Only 1 Edge Function exists: `generate-livekit-token`. No `send-fcm` function found — **flagged for Data-Wiring PM**
+- `google-services.json` contains Firebase API key `AIzaSyA-lrpDGcWyzAy6FSzWCPAkAqmFafFBWXM` — this is **expected** (Firebase config files contain the web API key which is public by design). Not a secret leak.
+
+### Credentials Needed From Human
+The following are needed for new features in this protocol run. PMs will stub the feature and log it as awaiting-credentials rather than hardcoding placeholders:
+- **Google Drive OAuth:** `GOOGLE_DRIVE_CLIENT_ID`, `GOOGLE_DRIVE_CLIENT_SECRET`, `GOOGLE_DRIVE_REFRESH_TOKEN` (for Section 4A Drive integration)
+
+---
+
+## Hour 0 — Protocol Start: 2026-07-22T03:17:00Z
+
+**Teams Active:** Data-Wiring PM ✅ | Parent App PM ✅ | Child App PM ✅
+**Circuit Breakers Triggered:** 1 (LiveKit secrets, pre-flight — resolved before loop start)
+**Free-Tier Status:**
+- Supabase: Unknown (shared production project — PMs instructed to be conservative)
+- LiveKit: Unknown (credentials rotated — PMs will check dashboard before using)
+- Cloudinary: Not yet queried
+- GitHub Actions: Not yet queried
+

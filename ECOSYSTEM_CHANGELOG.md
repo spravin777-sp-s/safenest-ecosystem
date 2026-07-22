@@ -1,0 +1,18 @@
+# SafeNest Ecosystem — Changelog
+> All entries are append-only. One line per committed change.
+
+| Timestamp | Team | Branch | Change | Verified |
+|-----------|------|--------|--------|----------|
+| 2026-07-22T01:31:46Z | Data-Wiring PM | master | Setup Agora token generation via Supabase Edge Function | PASS |
+| 2026-07-22T01:33:52Z | CEO Agent | master | KILLED ALL TEAMS — pivoting from Agora to LiveKit | N/A |
+| 2026-07-22T01:xx:xxZ | Child App PM | master | Optimized BatteryMonitor to report only >5% changes | PASS |
+| 2026-07-22T01:xx:xxZ | Child App PM | master | Batched SyncWorker Room→Supabase into chunks of 50 | PASS |
+| 2026-07-22T01:xx:xxZ | Child App PM | master | SyncWorker 7-day Room record cleanup | PASS |
+| 2026-07-22T01:xx:xxZ | Child App PM | master | Battery Optimization prompt fallback (try/catch) | PASS |
+| 2026-07-22T01:xx:xxZ | Child App PM | master | LiveKit WebRTC broadcaster logic implemented | PASS |
+| 2026-07-22T02:xx:xxZ | Child App PM | master | LiveKit metadata persistence in Room before connect | PASS |
+| 2026-07-22T02:xx:xxZ | Child App PM | master | AppUsageMonitor icon bitmap disk cache | PASS |
+| 2026-07-22T02:xx:xxZ | Child App PM | master | LiveKit connect exponential backoff (5 attempts) | PASS |
+| 2026-07-22T02:xx:xxZ | Child App PM | master | UncaughtExceptionHandler writes fatal crashes to Room | PASS |
+| 2026-07-22T02:xx:xxZ | Child App PM | master | WakeLock audit — zero violations found | PASS |
+| 2026-07-22T03:17:26Z | CEO Agent | fix/purge-hardcoded-livekit-secrets | 🚨 SECURITY: Purge LIVEKIT_API_KEY+SECRET from LiveKitManager.kt | PASS — secrets scan clean |
