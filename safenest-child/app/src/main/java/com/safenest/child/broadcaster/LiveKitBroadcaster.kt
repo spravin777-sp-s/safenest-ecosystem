@@ -9,14 +9,21 @@ import kotlinx.coroutines.Dispatchers
 
 class LiveKitBroadcaster(private val context: Context) {
     private val scope = CoroutineScope(Dispatchers.Main)
+    private var room: Room? = null
     
     suspend fun startBroadcasting(url: String, token: String) {
-        val room = LiveKit.create(context, RoomOptions())
+        if (room != null) stopBroadcasting()
         
-        room.connect(url, token)
+        room = LiveKit.create(context, RoomOptions())
+        room?.connect(url, token)
         
-        val localParticipant = room.localParticipant
-        localParticipant.setMicrophoneEnabled(true)
-        localParticipant.setCameraEnabled(true)
+        val localParticipant = room?.localParticipant
+        localParticipant?.setMicrophoneEnabled(true)
+        localParticipant?.setCameraEnabled(true)
+    }
+
+    fun stopBroadcasting() {
+        room?.disconnect()
+        room = null
     }
 }
