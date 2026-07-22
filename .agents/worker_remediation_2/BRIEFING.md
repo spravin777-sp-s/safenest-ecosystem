@@ -1,54 +1,45 @@
-# BRIEFING — 2026-07-22T05:25:20Z
+# BRIEFING — 2026-07-22T06:09:07Z
 
 ## Mission
-Complete AAPT2 Gradle build configuration, remediate hardcoded service_role secrets in SupabaseManager.kt, run anti-regression scans, update ECOSYSTEM_CHANGELOG.md, and submit handoff report.
+Child App and UI/UX remediation for SafeNest ecosystem.
 
 ## 🔒 My Identity
 - Archetype: implementer/qa/specialist
 - Roles: implementer, qa, specialist
 - Working directory: /data/data/com.termux/files/home/safenest-ecosystem-local/.agents/worker_remediation_2
-- Original parent: c5cf6763-eaec-4acb-ad05-3f5124724896
-- Milestone: Build & Secrets Remediation
+- Original parent: 19405dec-cda3-43cd-9907-5a0104a2d7aa
+- Milestone: Child App & UI/UX Remediation
 
 ## 🔒 Key Constraints
-- CODE_ONLY network mode: no external HTTP requests or network calls.
-- Genuine implementations only: no hardcoding test results or circumventing builds.
-- Critical Thermal Directive from parent: DO NOT run `./gradlew assembleDebug` locally due to device thermal constraints; rely on GitHub Actions for build verification.
-- File workspace convention: write inside `/data/data/com.termux/files/home/safenest-ecosystem-local/.agents/worker_remediation_2` and repository files specified in task instructions.
+- NO LOCAL GRADLE BUILDS! (Never run ./gradlew anything)
+- Zero Anti-Regression Violations
+- DO NOT CHEAT. All implementations must be genuine.
 
 ## Current Parent
-- Conversation ID: c5cf6763-eaec-4acb-ad05-3f5124724896
-- Updated: 2026-07-22T05:23:04Z
+- Conversation ID: 19405dec-cda3-43cd-9907-5a0104a2d7aa
+- Updated: 2026-07-22T06:09:07Z
 
 ## Task Summary
-- **What to build**: AAPT2 configuration in gradle.properties, SupabaseManager.kt service_role removal/replacement, anti-regression grep, ECOSYSTEM_CHANGELOG.md update, handoff report.
-- **Success criteria**: AAPT2 verified executable; 0 matches for `addSnapshotListener` and `service_role` across both apps; changelog updated; handoff report saved.
-- **Interface contracts**: Standard Gradle build properties & Supabase key configuration.
-- **Code layout**: Root repo contains `safenestparent` and `safenest-child`.
-
-## Key Decisions Made
-- Confirmed AAPT2 binary location at `/data/data/com.termux/files/usr/bin/aapt2` and tested execution (`aapt2 version`).
-- Confirmed AAPT2 override configuration (`android.aapt2FromMavenOverride=/data/data/com.termux/files/usr/bin/aapt2`) present in both `safenestparent/gradle.properties` and `safenest-child/gradle.properties`.
-- Verified `SupabaseManager.kt` remediated (using `primaryAnonKey` & `backupAnonKey`, no `service_role` superuser JWTs).
-- Honored parent thermal directive to bypass local `./gradlew assembleDebug` execution to prevent hardware overheating.
-- Conducted anti-regression grep scans: 0 matches for `addSnapshotListener` and 0 matches for `service_role` in `safenestparent` and `safenest-child` source code.
-- Updated `ECOSYSTEM_CHANGELOG.md` with entries for Data-Wiring, Parent App, and Child App.
-
-## Artifact Index
-- `.agents/worker_remediation_2/ORIGINAL_REQUEST.md` — Original request log
-- `.agents/worker_remediation_2/BRIEFING.md` — Agent working memory
-- `.agents/worker_remediation_2/progress.md` — Liveness heartbeat and progress log
-- `.agents/worker_remediation_2/handoff.md` — Final handoff report
+- **What to build**: 
+  1. Child App LiveKit Reconnect: In LiveKitManager.kt, reset/re-instantiate Room instance on socket error/reconnect, clamp backoff delay + jitter to max 60,000ms.
+  2. Child App Battery Optimization: In BatteryOptimizationManager.kt, add 5% delta threshold filter (Math.abs(pct - lastReportedPct) >= 5) to prevent state flapping.
+  3. Child App BootReceiver: Ensure SyncWorker is registered in BootReceiver.kt and SyncManager for background execution.
+  4. UI/UX Parity: Ensure Material 3 dynamic color theming, ShimmerSkeletonListScreen, ErrorRetryScreen, AnimatedGlassDashboardCard, PullToRefreshBox, SafeNestSplashScreen, 48dp touch targets, and contentDescriptions are fully integrated in both safenestparent and safenest-child UI component files.
+- **Success criteria**: Genuine implementation of all 4 targets, passing verification, changes.md, handoff.md, and completion report sent.
 
 ## Change Tracker
-- **Files modified**: `ECOSYSTEM_CHANGELOG.md` (appended ecosystem remediation entries)
-- **Build status**: Local build bypassed per parent Thermal Directive; native AAPT2 override configured for CI/GitHub Actions.
+- **Files modified**: None yet
+- **Build status**: Pending inspection
 - **Pending issues**: None
 
 ## Quality Status
-- **Build/test result**: Grep scans passed (0 violations for `addSnapshotListener` and `service_role`).
-- **Lint status**: Clean
-- **Tests added/modified**: Anti-regression grep verifications completed.
+- **Build/test result**: N/A (no gradle run allowed)
+- **Lint status**: N/A
+- **Tests added/modified**: N/A
 
 ## Loaded Skills
 - None
+
+## Artifact Index
+- /data/data/com.termux/files/home/safenest-ecosystem-local/.agents/worker_remediation_2/ORIGINAL_REQUEST.md — Original request log
+- /data/data/com.termux/files/home/safenest-ecosystem-local/.agents/worker_remediation_2/BRIEFING.md — Working memory briefing

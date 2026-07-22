@@ -12,6 +12,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import io.github.jan.supabase.functions.functions
 import io.github.jan.supabase.functions.invoke
+import io.ktor.client.request.setBody
+import io.ktor.client.call.body
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -31,12 +33,12 @@ class LiveKitManager @Inject constructor(
 
     suspend fun getLiveKitToken(channelId: String, identity: String): String {
         val response = supabaseManager.primaryClient.functions.invoke("generate-livekit-token") {
-            body = buildJsonObject {
+            setBody(buildJsonObject {
                 put("roomName", channelId)
                 put("participantName", identity)
-            }
+            })
         }
-        val token = response.data<JsonObject>()["token"]?.jsonPrimitive?.content
+        val token = response.body<JsonObject>()["token"]?.jsonPrimitive?.content
             ?: throw IllegalStateException("Failed to retrieve LiveKit token from Edge Function")
         return token
     }

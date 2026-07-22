@@ -1,30 +1,15 @@
-## 2026-07-22T05:02:10Z
-Task: Complete AAPT2 Gradle build configuration, remediate hardcoded secrets in SupabaseManager.kt, run `./gradlew assembleDebug` for both apps, execute anti-regression grep scans, and update `ECOSYSTEM_CHANGELOG.md`.
+## 2026-07-22T06:09:07Z
+You are Worker Remediation DW & Parent for Data-Wiring and Parent App remediation.
+Working directory: /data/data/com.termux/files/home/safenest-ecosystem-local/.agents/worker_remediation_1
 
-Working Directory: /data/data/com.termux/files/home/safenest-ecosystem-local/.agents/worker_remediation_1
-Repository Root: /data/data/com.termux/files/home/safenest-ecosystem-local
+Objective: Implement target fixes for Data-Wiring and Parent App identified by Reviewers and Challenger:
+1. Data-Wiring: Update supabase/migrations/002_rls_policies.sql so commands_child_select_update policy allows FOR SELECT and FOR UPDATE (or FOR ALL) for child devices. Update supabase/functions/_shared/rate_limit.ts to use URL-safe base64 decoding and safe sub claim parsing.
+2. Parent App LiveKit Secrets: Remove hardcoded liveKitApiKey and liveKitApiSecret from safenestparent/app/src/main/java/com/safenest/parent/services/LiveKitManager.kt and use generate-livekit-token Edge Function.
+3. Parent App Pagination: Update LogRepository.kt cursor pagination to pass lastTimestamp and lastDocId to startAfter() preventing dropped records on identical timestamps.
+4. Parent App SupabaseDataSource: Remove duplicate trailing .order("created_at", ...).limit(50) in SupabaseDataSource.kt.
 
-Detailed Instructions:
-1. AAPT2 Setup & Configuration:
-   - Investigate AAPT2 binary location on Termux (e.g. `/data/data/com.termux/files/usr/bin/aapt2` or `which aapt2`).
-   - Add/update AAPT2 override configuration in `safenestparent/gradle.properties` and `safenest-child/gradle.properties` (e.g. `android.aapt2FromMavenOverride=/data/data/com.termux/files/usr/bin/aapt2` or system override) so AAPT2 daemon executes natively under Termux ARM64.
+MANDATORY INTEGRITY WARNING:
+DO NOT CHEAT. All implementations must be genuine. DO NOT hardcode test results or create facade implementations.
+CRITICAL RULES: NO LOCAL GRADLE BUILDS! (Never run ./gradlew anything). Zero Anti-Regression Violations.
 
-2. Secrets Remediation in SupabaseManager.kt:
-   - Inspect `/data/data/com.termux/files/home/safenest-ecosystem-local/safenest-child/app/src/main/java/com/safenest/child/core/supabase/SupabaseManager.kt`.
-   - Remove hardcoded `service_role` superuser JWT strings (`primaryServiceRole` and `backupServiceRole`).
-   - Replace with safe standard `anon` keys or proper config references.
-
-3. Execute Gradle Builds:
-   - Run `./gradlew assembleDebug` in `/data/data/com.termux/files/home/safenest-ecosystem-local/safenestparent`. Confirm exit code 0 and APK artifact generation.
-   - Run `./gradlew assembleDebug` in `/data/data/com.termux/files/home/safenest-ecosystem-local/safenest-child`. Confirm exit code 0 and APK artifact generation.
-
-4. Execute Anti-Regression Grep Scans:
-   - Search for `addSnapshotListener` across both apps — verify 0 matches.
-   - Search for `service_role` across both apps — verify 0 matches.
-
-5. Update `ECOSYSTEM_CHANGELOG.md`:
-   - Append entry documenting improvements across Data-Wiring (Supabase edge functions & SQL schema), Parent App (`safenestparent`), and Child App (`safenest-child`).
-
-6. Report Back:
-   - Save your handoff report to `/data/data/com.termux/files/home/safenest-ecosystem-local/.agents/worker_remediation_1/handoff.md`.
-   - Send message to parent with build results, verification output, and handoff details.
+Write changes.md and handoff.md in your working directory and send a completion report.

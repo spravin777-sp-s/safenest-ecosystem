@@ -50,7 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.safenest.parent.ui.theme.ElectricCyan
+import com.safenest.parent.ui.theme.AccentTeal
 import com.safenest.parent.ui.theme.NeonPurple
 import com.safenest.parent.ui.theme.TextMuted
 import com.safenest.parent.ui.theme.TextPrimary
@@ -65,7 +65,7 @@ fun EmptyStateComponent(
     title: String,
     guidanceText: String,
     modifier: Modifier = Modifier,
-    accentColor: Color = ElectricCyan,
+    accentColor: Color = AccentTeal,
     primaryActionLabel: String? = null,
     onPrimaryAction: (() -> Unit)? = null,
     secondaryActionLabel: String? = null,
@@ -212,7 +212,7 @@ fun EmptyLogsState(
         icon = Icons.Default.ListAlt,
         title = "No Activity Logs Found",
         guidanceText = "There are no recorded activity logs for this device yet. Logs will automatically populate as monitoring events occur.",
-        accentColor = ElectricCyan,
+        accentColor = AccentTeal,
         primaryActionLabel = if (onRefresh != null) "Refresh Logs" else null,
         onPrimaryAction = onRefresh,
         modifier = modifier
@@ -244,7 +244,7 @@ fun EmptyAlertsState(
         icon = Icons.Default.NotificationsNone,
         title = "All Clear — No Active Alerts",
         guidanceText = "Everything looks safe! No security, keyword, or geofence violation alerts have been triggered.",
-        accentColor = ElectricCyan,
+        accentColor = AccentTeal,
         primaryActionLabel = if (onConfigureAlerts != null) "Alert Settings" else null,
         onPrimaryAction = onConfigureAlerts,
         modifier = modifier
@@ -260,7 +260,7 @@ fun EmptyGeofencesState(
         icon = Icons.Default.LocationOn,
         title = "No Geofence Zones Defined",
         guidanceText = "Geofence safe zones let you receive instant alerts when your child enters or leaves specific locations like home or school.",
-        accentColor = ElectricCyan,
+        accentColor = AccentTeal,
         primaryActionLabel = if (onAddGeofence != null) "Create Safe Zone" else null,
         onPrimaryAction = onAddGeofence,
         modifier = modifier
@@ -292,7 +292,7 @@ fun EmptyMediaState(
         icon = Icons.Default.PermMedia,
         title = "Media Vault Empty",
         guidanceText = "Captured photos and recorded media items will appear here securely once synchronized.",
-        accentColor = ElectricCyan,
+        accentColor = AccentTeal,
         primaryActionLabel = if (onSyncMedia != null) "Refresh Media" else null,
         onPrimaryAction = onSyncMedia,
         modifier = modifier

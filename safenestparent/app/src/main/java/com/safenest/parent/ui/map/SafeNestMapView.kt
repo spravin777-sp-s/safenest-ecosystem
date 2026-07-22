@@ -30,17 +30,9 @@ import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polygon
 import org.osmdroid.views.overlay.Polyline
 
-// STUBS for missing types
-data class LocationPoint(
-    val latitude: Double, val longitude: Double, 
-    val address: String = "", val formattedTime: String = "", 
-    val geofenceEvent: GeofenceEvent? = null
-)
-data class GeofenceEvent(val type: String, val zoneName: String)
-data class GeofenceZone(
-    val name: String, val type: String, val latitude: Double, 
-    val longitude: Double, val radiusMeters: Double, val isActive: Boolean = true
-)
+import com.safenest.parent.data.models.LocationPoint
+import com.safenest.parent.data.models.GeofenceEvent
+import com.safenest.parent.data.models.GeofenceZone
 
 @Composable
 fun SafeNestMapView(

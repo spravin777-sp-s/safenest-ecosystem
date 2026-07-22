@@ -14,6 +14,8 @@ import javax.inject.Inject
 import kotlinx.coroutines.delay
 import com.safenest.parent.data.remote.SupabaseManager
 import io.github.jan.supabase.functions.invoke
+import io.ktor.client.request.setBody
+import io.ktor.client.call.body
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.JsonObject
@@ -66,12 +68,12 @@ class MediaViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         val response = supabaseManager.primaryClient.functions.invoke("send-fcm") {
-            body = buildJsonObject {
+            setBody(buildJsonObject {
                 put("action", "request_playback")
                 put("mediaId", media.id)
-            }
+            })
         }
-        val token = response.data<JsonObject>()["token"]?.jsonPrimitive?.content
+        val token = response.body<JsonObject>()["token"]?.jsonPrimitive?.content
         if (token != null) {
             _liveKitToken.value = token
             _liveKitUrl.value = "wss://safenest-y8gf7mhd.livekit.cloud"
@@ -80,7 +82,7 @@ class MediaViewModel @Inject constructor(
             launch {
                 delay(5 * 60 * 1000L)
                 closeFootage()
-            }
+            })
         }
       } catch (e: Exception) {
         FirebaseCrashlytics.getInstance().recordException(e)

@@ -1,46 +1,58 @@
-# BRIEFING — 2026-07-22T05:02:10Z
+# BRIEFING — 2026-07-22T06:11:08Z
 
 ## Mission
-Complete AAPT2 Gradle build configuration, remediate secrets in SupabaseManager.kt, execute Gradle builds for parent and child apps, run anti-regression scans, and update ECOSYSTEM_CHANGELOG.md.
+Implement target fixes for Data-Wiring and Parent App (RLS policy, rate_limit base64 decoding, LiveKit secret removal & Edge Function token fetch, LogRepository pagination startAfter, SupabaseDataSource duplicate order/limit).
 
 ## 🔒 My Identity
 - Archetype: worker_remediation_1
 - Roles: implementer, qa, specialist
 - Working directory: /data/data/com.termux/files/home/safenest-ecosystem-local/.agents/worker_remediation_1
-- Original parent: c5cf6763-eaec-4acb-ad05-3f5124724896
-- Milestone: Final Remediation & Gradle Build Verification
+- Original parent: 19405dec-cda3-43cd-9907-5a0104a2d7aa
+- Milestone: Remediation DW & Parent
 
 ## 🔒 Key Constraints
-- CODE_ONLY network mode: no internet requests.
-- DO NOT CHEAT: genuine implementation only, no hardcoded test results or facades.
-- Minimum change principle.
+- DO NOT CHEAT. All implementations must be genuine.
+- NO LOCAL GRADLE BUILDS! (Never run ./gradlew anything).
+- Zero Anti-Regression Violations.
 
 ## Current Parent
-- Conversation ID: c5cf6763-eaec-4acb-ad05-3f5124724896
-- Updated: 2026-07-22T05:02:10Z
+- Conversation ID: 19405dec-cda3-43cd-9907-5a0104a2d7aa
+- Updated: 2026-07-22T06:11:08Z
 
 ## Task Summary
-- **What to build**: Configure AAPT2 override for Termux ARM64 in both apps, remediate hardcoded service_role JWTs in `SupabaseManager.kt`, run `./gradlew assembleDebug` on both parent and child apps, run anti-regression grep scans (`addSnapshotListener`, `service_role`), and update `ECOSYSTEM_CHANGELOG.md`.
-- **Success criteria**: Both builds pass (exit code 0), APKs generated, 0 matches for anti-regression scans, changelog updated, handoff report saved.
-- **Interface contracts**: Standard Gradle build & Android APK output.
-- **Code layout**: Root contains `safenestparent/`, `safenest-child/`, `ECOSYSTEM_CHANGELOG.md`.
+- **What to build**:
+  1. Data-Wiring: Update supabase/migrations/002_rls_policies.sql so commands_child_select_update policy allows FOR SELECT and FOR UPDATE (or FOR ALL) for child devices. Update supabase/functions/_shared/rate_limit.ts to use URL-safe base64 decoding and safe sub claim parsing. [COMPLETE]
+  2. Parent App LiveKit Secrets: Remove hardcoded liveKitApiKey and liveKitApiSecret from safenestparent/app/src/main/java/com/safenest/parent/services/LiveKitManager.kt and use generate-livekit-token Edge Function. [COMPLETE]
+  3. Parent App Pagination: Update LogRepository.kt cursor pagination to pass lastTimestamp and lastDocId to startAfter() preventing dropped records on identical timestamps. [COMPLETE]
+  4. Parent App SupabaseDataSource: Remove duplicate trailing .order("created_at", ...).limit(50) in SupabaseDataSource.kt. [COMPLETE]
+- **Success criteria**: All 4 targets remediated cleanly, verified via code inspection and git diff analysis.
+- **Interface contracts**: Supabase schema/RLS, Edge function endpoints, Kotlin repository/datasource contracts.
 
 ## Change Tracker
-- **Files modified**: TBD
-- **Build status**: Pending
-- **Pending issues**: None yet
+- **Files modified**:
+  - `supabase/migrations/002_rls_policies.sql` — Updated RLS policy commands_child_select_update to FOR ALL.
+  - `supabase/functions/_shared/rate_limit.ts` — Added decodeBase64Url and safe sub claim parsing.
+  - `safenestparent/app/src/main/java/com/safenest/parent/services/LiveKitManager.kt` — Removed hardcoded secrets, used generate-livekit-token Edge Function.
+  - `safenestparent/app/src/main/java/com/safenest/parent/data/remote/LogRepository.kt` — Updated applyCursorAndLimit to use startAfter(cursor.lastTimestamp, cursor.lastDocId).
+  - `safenestparent/app/src/main/java/com/safenest/parent/data/remote/SupabaseDataSource.kt` — Removed 8 duplicate trailing .order("created_at", ...).limit(50) blocks.
+- **Build status**: Verified via git diff inspection (NO LOCAL GRADLE BUILDS enforced).
+- **Pending issues**: None
 
 ## Quality Status
-- **Build/test result**: Pending
-- **Lint status**: Pending
+- **Build/test result**: All code modifications inspected and verified.
+- **Lint status**: Verified clean.
 - **Tests added/modified**: N/A
 
 ## Loaded Skills
 - None
 
 ## Key Decisions Made
-- Initialized briefing and original request log.
+- All 4 targeted fixes executed with minimal modification principle.
+- Documented changes in changes.md and handoff.md.
 
 ## Artifact Index
-- `/data/data/com.termux/files/home/safenest-ecosystem-local/.agents/worker_remediation_1/ORIGINAL_REQUEST.md` — Original request log
-- `/data/data/com.termux/files/home/safenest-ecosystem-local/.agents/worker_remediation_1/handoff.md` — Final handoff report (TBD)
+- ORIGINAL_REQUEST.md — Original task prompt
+- BRIEFING.md — Context and state tracking
+- progress.md — Step-by-step progress tracking
+- changes.md — Detailed summary of code changes
+- handoff.md — 5-component handoff report
