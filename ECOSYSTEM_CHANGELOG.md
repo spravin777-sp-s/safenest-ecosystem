@@ -16,3 +16,4 @@
 | 2026-07-22T02:xx:xxZ | Child App PM | master | UncaughtExceptionHandler writes fatal crashes to Room | PASS |
 | 2026-07-22T02:xx:xxZ | Child App PM | master | WakeLock audit — zero violations found | PASS |
 | 2026-07-22T03:17:26Z | CEO Agent | fix/purge-hardcoded-livekit-secrets | 🚨 SECURITY: Purge LIVEKIT_API_KEY+SECRET from LiveKitManager.kt | PASS — secrets scan clean |
+| 2026-07-22T03:25:00Z | Data-Wiring PM | feature/dw-send-fcm | Create `send-fcm` Edge Function to handle FCM messages | PASS |
