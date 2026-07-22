@@ -19,3 +19,4 @@
 | 2026-07-22T03:25:00Z | Data-Wiring PM | feature/dw-send-fcm | Create `send-fcm` Edge Function to handle FCM messages | PASS |
 | 2026-07-22T03:30:00Z | Data-Wiring PM | feature/dw-harden-livekit-token | Harden `generate-livekit-token` with Supabase JWT auth and validation | PASS |
 | 2026-07-22T03:35:00Z | Data-Wiring PM | feature/dw-appmodule-placeholder | Fix `AppModule.kt` PLACEHOLDER in child app to use Supabase URL from BuildConfig | PASS |
+| 2026-07-22T04:01:12Z | Data-Wiring PM | feature/dw-001 | Supabase limit audit and drive-upload-token stub | PASS |

@@ -46,7 +46,20 @@ class CloudinaryManager @Inject constructor(
     // UPLOAD SCREENSHOT
     suspend fun uploadScreenshot(bitmap: Bitmap): UploadResult {
         val childId = getChildId()
-        val tempFile = bitmapToTempFile(bitmap, "screenshot")
+        
+        // Downscale to max 720px on the longest side
+        val maxSide = 720
+        var scaledBitmap = bitmap
+        val width = bitmap.width
+        val height = bitmap.height
+        if (width > maxSide || height > maxSide) {
+            val ratio = Math.min(maxSide.toFloat() / width, maxSide.toFloat() / height)
+            val newWidth = (width * ratio).toInt()
+            val newHeight = (height * ratio).toInt()
+            scaledBitmap = Bitmap.createScaledBitmap(bitmap, newWidth, newHeight, true)
+        }
+        
+        val tempFile = bitmapToTempFile(scaledBitmap, "screenshot")
         try {
             return uploadFileWithQueue(
                 file = tempFile,
