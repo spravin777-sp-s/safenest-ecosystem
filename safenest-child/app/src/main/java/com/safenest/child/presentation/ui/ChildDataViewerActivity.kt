@@ -190,7 +190,7 @@ fun DataViewerScreen(db: SafeNestDatabase) {
 
 @Composable
 fun AppUsageFragment(db: SafeNestDatabase) {
-    val sessions by db.sessionDao().getAllFlow().collectAsState(initial = emptyList())
+    val sessions by db.sessionDao().getAllFlow().collectAsState(initial = emptyList<SessionEntity>())
     
     val usageMap = sessions.groupBy { it.appName.ifBlank { it.packageName } }
         .mapValues { entry -> entry.value.sumOf { it.durationSeconds } / 60 }
@@ -219,7 +219,7 @@ fun AppUsageFragment(db: SafeNestDatabase) {
 
 @Composable
 fun SmsLogFragment(db: SafeNestDatabase) {
-    val messages by db.messageDao().getAllFlow().collectAsState(initial = emptyList())
+    val messages by db.messageDao().getAllFlow().collectAsState(initial = emptyList<MessageEntity>())
     
     val format = SimpleDateFormat("MMM dd, HH:mm", Locale.getDefault())
     
@@ -249,7 +249,7 @@ fun SmsLogFragment(db: SafeNestDatabase) {
 
 @Composable
 fun BatteryHistoryFragment(db: SafeNestDatabase) {
-    val events by db.deviceEventDao().getAllFlow().collectAsState(initial = emptyList())
+    val events by db.eventDao().getAllFlow().collectAsState(initial = emptyList<DeviceEventEntity>())
     
     val batteryEvents = events.filter { it.type == "battery" || it.type == "low_battery" }
         .mapNotNull { event ->

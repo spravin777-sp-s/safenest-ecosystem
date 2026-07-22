@@ -47,5 +47,6 @@ abstract class SafeNestDatabase : RoomDatabase() {
     abstract fun geofenceEventDao(): GeofenceEventDao
     abstract fun dailyReportDao(): DailyReportDao
     abstract fun vaultDao(): VaultDao
+    abstract fun liveKitMetadataDao(): LiveKitMetadataDao
 }
 
