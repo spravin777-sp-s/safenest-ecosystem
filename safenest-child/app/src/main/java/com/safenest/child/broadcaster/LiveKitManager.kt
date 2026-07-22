@@ -154,7 +154,7 @@ class LiveKitManager @Inject constructor(
                 "timestamp" to System.currentTimeMillis().toString(),
                 "batteryTier" to batteryOptimizationManager.getCurrentPolicy().tier.name
             )
-            val jsonBytes = Json.encodeToString(pingPayload).toByteArray(Charsets.UTF8)
+            val jsonBytes = Json.encodeToString(pingPayload).toByteArray(Charsets.UTF_8)
             r.localParticipant.publishData(jsonBytes)
             Log.d("LiveKitManager", "Heartbeat ping sent successfully")
         } catch (e: Exception) {
