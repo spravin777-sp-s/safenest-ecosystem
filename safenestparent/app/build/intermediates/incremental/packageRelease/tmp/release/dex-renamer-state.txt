@@ -1,7 +1,0 @@
-#Wed Jun 24 03:37:35 IST 2026
-base.1=C\:\\Users\\HP\\safenest-androidv2\\SafeNestParent\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes2.dex
-path.1=classes2.dex
-base.0=C\:\\Users\\HP\\safenest-androidv2\\SafeNestParent\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes.dex
-renamed.1=classes2.dex
-renamed.0=classes.dex
-path.0=classes.dex

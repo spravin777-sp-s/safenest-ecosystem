@@ -1,1 +1,0 @@
--keep,allowobfuscation,allowshrinking class com.safenest.parent.presentation.auth.AuthViewModel

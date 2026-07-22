@@ -41,11 +41,18 @@ android {
         val geminiApiKey = (project.findProperty("GEMINI_API_KEY") as? String)
             ?: localProperties.getProperty("GEMINI_API_KEY") ?: ""
 
+        val supabaseUrl = (project.findProperty("SUPABASE_URL") as? String)
+            ?: localProperties.getProperty("SUPABASE_URL") ?: "https://aqwpueqonazrpvplmaoe.supabase.co"
+        val supabaseAnonKey = (project.findProperty("SUPABASE_ANON_KEY") as? String)
+            ?: localProperties.getProperty("SUPABASE_ANON_KEY") ?: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFxd3B1ZXFvbmF6cnB2cGxtYW9lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMwODU2NzksImV4cCI6MjA5ODY2MTY3OX0.6i2jKyhsofRi8KNiUWkL9hxzVbwkgXJKMd1vy9wwQb4"
+
         buildConfigField("String", "FCM_SERVER_KEY", "\"$fcmServerKey\"")
         buildConfigField("String", "CLOUDINARY_CLOUD_NAME", "\"$cloudName\"")
         buildConfigField("String", "CLOUDINARY_API_KEY", "\"$apiKey\"")
         buildConfigField("String", "CLOUDINARY_API_SECRET", "\"$apiSecret\"")
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
+        buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseAnonKey\"")
     }
 
     buildTypes {

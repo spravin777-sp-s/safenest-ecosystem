@@ -84,8 +84,8 @@ object AppModule {
     @Singleton
     fun provideSupabaseClient(): SupabaseClient {
         return createSupabaseClient(
-            supabaseUrl = "https://PLACEHOLDER.supabase.co",
-            supabaseKey = "PLACEHOLDER_ANON_KEY"
+            supabaseUrl = com.safenest.child.BuildConfig.SUPABASE_URL,
+            supabaseKey = com.safenest.child.BuildConfig.SUPABASE_ANON_KEY
         ) {
             install(Auth)
             install(Postgrest)
