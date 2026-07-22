@@ -18,6 +18,7 @@ import javax.inject.Inject
 class BatteryReceiver : BroadcastReceiver() {
 
     @Inject lateinit var supabaseRepo: SupabaseRepository
+    @Inject lateinit var batteryMonitor: BatteryMonitor
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_BATTERY_CHANGED) return
@@ -29,6 +30,11 @@ class BatteryReceiver : BroadcastReceiver() {
         val pct = (level * 100 / scale.toFloat()).toInt()
         val charging = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ==
             BatteryManager.BATTERY_STATUS_CHARGING
+
+        if (!batteryMonitor.shouldReport(pct)) {
+            return
+        }
+
 
         val pendingResult = goAsync()
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
