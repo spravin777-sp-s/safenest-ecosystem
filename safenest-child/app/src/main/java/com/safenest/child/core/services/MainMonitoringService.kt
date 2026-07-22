@@ -14,12 +14,24 @@ class MainMonitoringService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        startForeground(1001, createNotification())
+        startForegroundSafe()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        startForeground(1001, createNotification())
+        startForegroundSafe()
         return START_STICKY
+    }
+
+    private fun startForegroundSafe() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(
+                1001, 
+                createNotification(), 
+                android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            )
+        } else {
+            startForeground(1001, createNotification())
+        }
     }
 
     private fun createNotification(): Notification {
