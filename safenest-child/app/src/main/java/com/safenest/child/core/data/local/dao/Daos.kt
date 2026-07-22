@@ -334,7 +334,7 @@ interface DailyReportDao {
     @Query("UPDATE daily_reports SET isUploaded = 1 WHERE id IN (:ids)")
     suspend fun markUploaded(ids: List<Long>)
 
-    @Query("DELETE FROM daily_reports WHERE isUploaded = 1")
+    @Query("DELETE FROM daily_reports WHERE isUploaded = 1 AND :threshold >= 0")
     suspend fun deleteOldRecords(threshold: Long)
 }
 
