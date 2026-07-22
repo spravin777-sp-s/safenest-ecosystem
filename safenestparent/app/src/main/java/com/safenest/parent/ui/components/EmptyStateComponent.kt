@@ -51,7 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.safenest.parent.ui.theme.AccentTeal
-import com.safenest.parent.ui.theme.NeonPurple
+import com.safenest.parent.ui.theme.PurpleAI
 import com.safenest.parent.ui.theme.TextMuted
 import com.safenest.parent.ui.theme.TextPrimary
 
@@ -228,7 +228,7 @@ fun EmptyDevicesState(
         icon = Icons.Default.Devices,
         title = "No Connected Devices",
         guidanceText = "No child devices are currently linked to your parent account. Pair a device to start monitoring family protection rules.",
-        accentColor = NeonPurple,
+        accentColor = PurpleAI,
         primaryActionLabel = if (onAddDevice != null) "Pair New Device" else null,
         onPrimaryAction = onAddDevice,
         modifier = modifier
@@ -276,7 +276,7 @@ fun EmptyMessagesState(
         icon = Icons.Default.Message,
         title = "No Message History",
         guidanceText = "No text messages or chat conversations have been synchronized for this profile.",
-        accentColor = NeonPurple,
+        accentColor = PurpleAI,
         primaryActionLabel = if (onRefresh != null) "Sync Messages" else null,
         onPrimaryAction = onRefresh,
         modifier = modifier

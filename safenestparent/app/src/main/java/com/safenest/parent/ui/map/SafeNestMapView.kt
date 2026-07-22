@@ -31,8 +31,7 @@ import org.osmdroid.views.overlay.Polygon
 import org.osmdroid.views.overlay.Polyline
 
 import com.safenest.parent.data.models.LocationPoint
-import com.safenest.parent.data.models.GeofenceEvent
-import com.safenest.parent.data.models.GeofenceZone
+import com.safenest.parent.data.models.GeofenceData
 
 @Composable
 fun SafeNestMapView(
@@ -41,12 +40,12 @@ fun SafeNestMapView(
   childLng: Double = 0.0,
   childName: String = "Child",
   locationHistory: List<LocationPoint> = emptyList(),
-  geofences: List<GeofenceZone> = emptyList(),
+  geofences: List<GeofenceData> = emptyList(),
   initialMapMode: MapTileManager.MapMode = MapTileManager.MapMode.HYBRID,
   showModeToggle: Boolean = true,
   showRouteArrows: Boolean = true,
   onLocationTap: ((LocationPoint) -> Unit)? = null,
-  onGeofenceTap: ((GeofenceZone) -> Unit)? = null
+  onGeofenceTap: ((GeofenceData) -> Unit)? = null
 ) {
   val context = LocalContext.current
   var currentMode by remember { mutableStateOf(initialMapMode) }
@@ -105,7 +104,7 @@ fun SafeNestMapView(
                     when (item) {
                         is MapMarkerItem.SinglePoint -> {
                             title = item.point.address.ifEmpty { "Location" }
-                            snippet = item.point.formattedTime
+                            snippet = java.text.SimpleDateFormat("MMM dd, HH:mm", java.util.Locale.getDefault()).format(java.util.Date(item.point.timestamp))
                         }
                         is MapMarkerItem.Cluster -> {
                             title = "Cluster (${item.count} locations)"

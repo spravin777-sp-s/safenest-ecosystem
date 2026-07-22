@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlinx.coroutines.delay
 import com.safenest.parent.data.remote.SupabaseManager
+import io.github.jan.supabase.functions.functions
 import io.github.jan.supabase.functions.invoke
 import io.ktor.client.request.setBody
 import io.ktor.client.call.body

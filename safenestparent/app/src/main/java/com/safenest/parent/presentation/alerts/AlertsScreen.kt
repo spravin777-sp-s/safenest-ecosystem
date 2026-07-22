@@ -13,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.safenest.parent.ui.components.scalePressEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -91,7 +92,7 @@ fun AlertCard(
     val cardColor = when (alert.severity) {
         "critical" -> RedDanger.copy(alpha = 0.15f)
         "warning" -> OrangeWarning.copy(alpha = 0.15f)
-        else -> ElectricCyan.copy(alpha = 0.15f)
+        else -> AccentTeal.copy(alpha = 0.15f)
     }
 
     GlassCard(

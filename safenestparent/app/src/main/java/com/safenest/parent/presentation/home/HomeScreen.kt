@@ -78,6 +78,7 @@ fun HomeScreen(
   }
 
   when (val state = uiState) {
+    is HomeUiState.Empty -> {}
     is HomeUiState.Loading -> {
         LoadingState(message = "Loading dashboard...")
     }
