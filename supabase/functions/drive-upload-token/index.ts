@@ -1,31 +1,29 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
+import { corsPreflightResponse, createErrorResponse, createSuccessResponse } from "../_shared/response.ts"
+import { checkRateLimit, rateLimitResponse } from "../_shared/rate_limit.ts"
+import { withTelemetry } from "../_shared/telemetry.ts"
 
-export const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-}
-
-serve(async (req) => {
+serve(withTelemetry("drive-upload-token", async (req: Request) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders })
+    return corsPreflightResponse()
   }
 
   if (req.method !== 'POST') {
-    return new Response(
-      JSON.stringify({ error: "Method Not Allowed" }),
-      { status: 405, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Method Not Allowed", 405, "METHOD_NOT_ALLOWED")
   }
 
+  // 1. Enforce Sliding-Window Rate Limiting (15 requests per minute per User/IP)
+  const rl = checkRateLimit(req, { maxRequests: 15, windowMs: 60000, keyPrefix: "drive-upload-token" })
+  if (!rl.allowed) {
+    return rateLimitResponse(rl.resetTime, rl.remaining, rl.total)
+  }
+
+  // 2. Auth Validation
   const authHeader = req.headers.get('Authorization')
   if (!authHeader) {
-    return new Response(
-      JSON.stringify({ error: "Missing Authorization header" }),
-      { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Missing Authorization header", 401, "UNAUTHORIZED")
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? ''
@@ -38,20 +36,19 @@ serve(async (req) => {
   const { data: { user }, error: authError } = await supabaseClient.auth.getUser()
 
   if (authError || !user) {
-    return new Response(
-      JSON.stringify({ error: "Unauthorized" }),
-      { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Unauthorized", 401, "UNAUTHORIZED")
   }
 
+  // 3. Secret Credentials Circuit Breaker Validation (Keep all hardcoded secrets intact)
   const clientId = Deno.env.get('GOOGLE_DRIVE_CLIENT_ID')
   const clientSecret = Deno.env.get('GOOGLE_DRIVE_CLIENT_SECRET')
   const refreshToken = Deno.env.get('GOOGLE_DRIVE_REFRESH_TOKEN')
 
   if (!clientId || !clientSecret || !refreshToken) {
-    return new Response(
-      JSON.stringify({ error: "Server misconfiguration: missing Google Drive credentials", code: "DRIVE_NOT_CONFIGURED" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    return createErrorResponse(
+      "Server misconfiguration: missing Google Drive credentials",
+      500,
+      "DRIVE_NOT_CONFIGURED"
     )
   }
 
@@ -76,22 +73,17 @@ serve(async (req) => {
 
     const data = await tokenResponse.json()
 
-    // data.access_token contains the short-lived token
-    // data.expires_in contains the TTL in seconds (usually 3599)
-    return new Response(
-      JSON.stringify({ 
-        access_token: data.access_token,
-        expires_in: data.expires_in
-      }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createSuccessResponse({ 
+      access_token: data.access_token,
+      expires_in: data.expires_in,
+      remainingRequests: rl.remaining
+    })
   } catch (error) {
-    return new Response(
-      JSON.stringify({
-        error: "Failed to generate Google Drive access token",
-        details: error instanceof Error ? error.message : "Unknown error"
-      }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    return createErrorResponse(
+      "Failed to generate Google Drive access token",
+      500,
+      "TOKEN_GENERATION_FAILED",
+      error instanceof Error ? error.message : "Unknown error"
     )
   }
-})
+}))

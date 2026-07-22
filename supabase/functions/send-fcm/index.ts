@@ -1,23 +1,23 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import admin from "npm:firebase-admin"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
-import { corsHeaders } from "../_shared/cors.ts"
+import { corsPreflightResponse, createErrorResponse, createSuccessResponse, validatePayload } from "../_shared/response.ts"
 import { checkRateLimit, rateLimitResponse } from "../_shared/rate_limit.ts"
+import { withTelemetry } from "../_shared/telemetry.ts"
 
-serve(async (req) => {
+const ALLOWED_NOTIFICATION_TYPES = ["live_view", "request_playback", "alert", "pair_request"] as const
+
+serve(withTelemetry("send-fcm", async (req: Request) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders })
+    return corsPreflightResponse()
   }
 
   if (req.method !== 'POST') {
-    return new Response(
-      JSON.stringify({ error: "Method Not Allowed" }),
-      { status: 405, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Method Not Allowed", 405, "METHOD_NOT_ALLOWED")
   }
 
-  // 1. Enforce Rate Limiting (15 requests per minute)
+  // 1. Enforce Sliding-Window Rate Limiting (15 requests per minute)
   const rl = checkRateLimit(req, { maxRequests: 15, windowMs: 60000, keyPrefix: "send-fcm" })
   if (!rl.allowed) {
     return rateLimitResponse(rl.resetTime, rl.remaining, rl.total)
@@ -26,10 +26,7 @@ serve(async (req) => {
   // 2. Authenticate Request via Supabase Auth JWT
   const authHeader = req.headers.get('Authorization')
   if (!authHeader) {
-    return new Response(
-      JSON.stringify({ error: "Missing Authorization header" }),
-      { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Missing Authorization header", 401, "UNAUTHORIZED")
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? ''
@@ -41,45 +38,43 @@ serve(async (req) => {
 
   const { data: { user }, error: authError } = await supabaseClient.auth.getUser()
   if (authError || !user) {
-    return new Response(
-      JSON.stringify({ error: "Unauthorized" }),
-      { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Unauthorized", 401, "UNAUTHORIZED")
   }
 
   // 3. Parse JSON body & Schema Validation
-  let body
+  let body: unknown
   try {
     body = await req.json()
   } catch (e) {
-    return new Response(
-      JSON.stringify({ error: "Invalid JSON body" }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Invalid JSON body", 400, "INVALID_JSON")
   }
 
-  const { to, data } = body
-  if (!to || typeof to !== 'string' || to.trim() === '') {
-    return new Response(
-      JSON.stringify({ error: "Missing or invalid 'to' field" }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+  const validation = validatePayload(body, [
+    {
+      field: "to",
+      required: true,
+      type: "string",
+    },
+    {
+      field: "data",
+      required: true,
+      type: "object",
+      custom: (val) => {
+        if (!val || typeof val !== "object" || Array.isArray(val)) return "Field 'data' must be an object"
+        const type = (val as Record<string, unknown>).type
+        if (!type || typeof type !== "string" || !ALLOWED_NOTIFICATION_TYPES.includes(type as any)) {
+          return `Invalid 'data.type'. Must be one of: ${ALLOWED_NOTIFICATION_TYPES.join(", ")}`
+        }
+        return true
+      },
+    },
+  ])
+
+  if (!validation.valid) {
+    return createErrorResponse("Invalid notification payload", 400, "VALIDATION_FAILED", validation.errors)
   }
 
-  if (!data || typeof data !== 'object' || Array.isArray(data)) {
-    return new Response(
-      JSON.stringify({ error: "Missing or invalid 'data' field" }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
-  }
-
-  const allowedTypes = ["live_view", "request_playback", "alert", "pair_request"]
-  if (!allowedTypes.includes(data.type)) {
-    return new Response(
-      JSON.stringify({ error: `Invalid 'data.type' field. Must be one of: ${allowedTypes.join(', ')}` }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
-  }
+  const { to, data } = body as { to: string; data: Record<string, unknown> }
 
   // 4. Target Token Authorization Check (Bounded Read: orderBy + limit)
   const { data: tokenRecord, error: tokenErr } = await supabaseClient
@@ -91,10 +86,7 @@ serve(async (req) => {
     .maybeSingle()
 
   if (tokenErr || !tokenRecord) {
-    return new Response(
-      JSON.stringify({ error: "Target FCM device token not registered" }),
-      { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Target FCM device token not registered", 404, "FCM_TOKEN_NOT_FOUND")
   }
 
   // Token ownership check: recipient user_id is either user.id or a child owned by user.id
@@ -109,9 +101,10 @@ serve(async (req) => {
       .maybeSingle()
 
     if (childErr || !child) {
-      return new Response(
-        JSON.stringify({ error: "Access denied: recipient token does not belong to user or authorized child" }),
-        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      return createErrorResponse(
+        "Access denied: recipient token does not belong to user or authorized child",
+        403,
+        "FCM_TOKEN_ACCESS_DENIED"
       )
     }
   }
@@ -128,20 +121,14 @@ serve(async (req) => {
   if (admin.apps.length === 0) {
     const serviceAccountJson = Deno.env.get('FIREBASE_SERVICE_ACCOUNT_JSON')
     if (!serviceAccountJson) {
-      return new Response(
-        JSON.stringify({ error: "Server misconfiguration: missing service account" }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      )
+      return createErrorResponse("Server misconfiguration: missing service account", 500, "FCM_NOT_CONFIGURED")
     }
 
     let serviceAccount
     try {
       serviceAccount = JSON.parse(serviceAccountJson)
     } catch (e) {
-      return new Response(
-        JSON.stringify({ error: "Server misconfiguration: invalid service account format" }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      )
+      return createErrorResponse("Server misconfiguration: invalid service account format", 500, "FCM_INVALID_CONFIG")
     }
 
     admin.initializeApp({
@@ -157,17 +144,13 @@ serve(async (req) => {
     }
 
     const response = await admin.messaging().send(message)
-    return new Response(
-      JSON.stringify({ success: true, messageId: response, remainingRequests: rl.remaining }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createSuccessResponse({ messageId: response, remainingRequests: rl.remaining })
   } catch (error) {
-    return new Response(
-      JSON.stringify({
-        error: "Failed to send message",
-        details: error instanceof Error ? error.message : "Unknown error"
-      }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    return createErrorResponse(
+      "Failed to send message",
+      500,
+      "FCM_SEND_FAILED",
+      error instanceof Error ? error.message : "Unknown error"
     )
   }
-})
+}))

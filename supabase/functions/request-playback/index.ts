@@ -1,22 +1,23 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import admin from "npm:firebase-admin"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
-import { corsHeaders } from "../_shared/cors.ts"
+import { corsPreflightResponse, createErrorResponse, createSuccessResponse, validatePayload, validateUUID } from "../_shared/response.ts"
 import { checkRateLimit, rateLimitResponse } from "../_shared/rate_limit.ts"
+import { withTelemetry } from "../_shared/telemetry.ts"
 
-serve(async (req) => {
+const VALID_MEDIA_TYPES = ["audio", "video", "front_camera", "back_camera", "screen"] as const
+
+serve(withTelemetry("request-playback", async (req: Request) => {
+  // Handle CORS preflight
   if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders })
+    return corsPreflightResponse()
   }
 
   if (req.method !== 'POST') {
-    return new Response(
-      JSON.stringify({ error: "Method Not Allowed" }),
-      { status: 405, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Method Not Allowed", 405, "METHOD_NOT_ALLOWED")
   }
 
-  // 1. Enforce Rate Limiting (10 requests per minute per user)
+  // 1. Enforce Sliding-Window Rate Limiting (10 requests per minute per user)
   const rl = checkRateLimit(req, { maxRequests: 10, windowMs: 60000, keyPrefix: "request-playback" })
   if (!rl.allowed) {
     return rateLimitResponse(rl.resetTime, rl.remaining, rl.total)
@@ -25,10 +26,7 @@ serve(async (req) => {
   // 2. Auth Validation
   const authHeader = req.headers.get('Authorization')
   if (!authHeader) {
-    return new Response(
-      JSON.stringify({ error: "Missing Authorization header" }),
-      { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Missing Authorization header", 401, "UNAUTHORIZED")
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? ''
@@ -40,38 +38,45 @@ serve(async (req) => {
 
   const { data: { user }, error: authError } = await supabaseClient.auth.getUser()
   if (authError || !user) {
-    return new Response(
-      JSON.stringify({ error: "Unauthorized" }),
-      { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Unauthorized", 401, "UNAUTHORIZED")
   }
 
-  // 3. Body Parsing & Validation
-  let body
+  // 3. Body Parsing & Payload Validation
+  let body: unknown
   try {
     body = await req.json()
   } catch (e) {
-    return new Response(
-      JSON.stringify({ error: "Invalid JSON body" }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Invalid JSON body", 400, "INVALID_JSON")
   }
 
-  const { childId, mediaType, durationSeconds = 30 } = body
+  const validation = validatePayload(body, [
+    {
+      field: "childId",
+      required: true,
+      type: "string",
+      custom: (val) => validateUUID(val) || "childId must be a valid UUID format",
+    },
+    {
+      field: "mediaType",
+      required: true,
+      type: "string",
+      allowedValues: VALID_MEDIA_TYPES as unknown as string[],
+    },
+    {
+      field: "durationSeconds",
+      required: false,
+      type: "number",
+    },
+  ])
 
-  if (!childId || typeof childId !== 'string') {
-    return new Response(
-      JSON.stringify({ error: "Missing or invalid 'childId'" }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+  if (!validation.valid) {
+    return createErrorResponse("Invalid payload parameters", 400, "VALIDATION_FAILED", validation.errors)
   }
 
-  const validMediaTypes = ["audio", "video", "front_camera", "back_camera", "screen"]
-  if (!mediaType || !validMediaTypes.includes(mediaType)) {
-    return new Response(
-      JSON.stringify({ error: `Invalid 'mediaType'. Must be one of: ${validMediaTypes.join(', ')}` }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+  const { childId, mediaType, durationSeconds = 30 } = body as {
+    childId: string
+    mediaType: typeof VALID_MEDIA_TYPES[number]
+    durationSeconds?: number
   }
 
   // 4. Authorization Check & Bounded Read (Anti-Regression: orderBy + limit)
@@ -85,10 +90,7 @@ serve(async (req) => {
     .maybeSingle()
 
   if (childErr || !child) {
-    return new Response(
-      JSON.stringify({ error: "Child not found or access denied" }),
-      { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Child not found or access denied", 403, "CHILD_ACCESS_DENIED")
   }
 
   // Fetch Child FCM Device Token (Bounded Read: orderBy + limit)
@@ -101,30 +103,21 @@ serve(async (req) => {
     .maybeSingle()
 
   if (tokenErr || !tokenRecord?.fcm_token) {
-    return new Response(
-      JSON.stringify({ error: "Child device FCM token not registered" }),
-      { status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Child device FCM token not registered", 404, "FCM_TOKEN_NOT_FOUND")
   }
 
   // 5. Firebase Admin Initialization (Circuit breaker safe: preserve env secrets)
   if (admin.apps.length === 0) {
     const serviceAccountJson = Deno.env.get('FIREBASE_SERVICE_ACCOUNT_JSON')
     if (!serviceAccountJson) {
-      return new Response(
-        JSON.stringify({ error: "Server misconfiguration: missing service account" }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      )
+      return createErrorResponse("Server misconfiguration: missing service account", 500, "FCM_NOT_CONFIGURED")
     }
 
     let serviceAccount
     try {
       serviceAccount = JSON.parse(serviceAccountJson)
     } catch (e) {
-      return new Response(
-        JSON.stringify({ error: "Server misconfiguration: invalid service account format" }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      )
+      return createErrorResponse("Server misconfiguration: invalid service account format", 500, "FCM_INVALID_CONFIG")
     }
 
     admin.initializeApp({
@@ -151,22 +144,17 @@ serve(async (req) => {
 
     const response = await admin.messaging().send(message)
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        playbackId,
-        messageId: response,
-        remainingRequests: rl.remaining
-      }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createSuccessResponse({
+      playbackId,
+      messageId: response,
+      remainingRequests: rl.remaining
+    })
   } catch (error) {
-    return new Response(
-      JSON.stringify({
-        error: "Failed to dispatch request playback message",
-        details: error instanceof Error ? error.message : "Unknown error"
-      }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    return createErrorResponse(
+      "Failed to dispatch request playback message",
+      500,
+      "FCM_DISPATCH_FAILED",
+      error instanceof Error ? error.message : "Unknown error"
     )
   }
-})
+}))

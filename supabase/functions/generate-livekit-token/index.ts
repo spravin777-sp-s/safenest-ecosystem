@@ -1,23 +1,21 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { AccessToken } from "npm:livekit-server-sdk"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
-import { corsHeaders } from "../_shared/cors.ts"
+import { corsPreflightResponse, createErrorResponse, createSuccessResponse, validatePayload } from "../_shared/response.ts"
 import { checkRateLimit, rateLimitResponse } from "../_shared/rate_limit.ts"
+import { withTelemetry } from "../_shared/telemetry.ts"
 
-serve(async (req) => {
+serve(withTelemetry("generate-livekit-token", async (req: Request) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders })
+    return corsPreflightResponse()
   }
 
   if (req.method !== 'POST') {
-    return new Response(
-      JSON.stringify({ error: "Method Not Allowed" }),
-      { status: 405, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Method Not Allowed", 405, "METHOD_NOT_ALLOWED")
   }
 
-  // 1. Enforce Rate Limiting (20 requests per minute)
+  // 1. Enforce Sliding-Window Rate Limiting (20 requests per minute)
   const rl = checkRateLimit(req, { maxRequests: 20, windowMs: 60000, keyPrefix: "generate-livekit-token" })
   if (!rl.allowed) {
     return rateLimitResponse(rl.resetTime, rl.remaining, rl.total)
@@ -26,10 +24,7 @@ serve(async (req) => {
   // 2. Auth Validation
   const authHeader = req.headers.get('Authorization')
   if (!authHeader) {
-    return new Response(
-      JSON.stringify({ error: "Missing Authorization header" }),
-      { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Missing Authorization header", 401, "UNAUTHORIZED")
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? ''
@@ -42,44 +37,44 @@ serve(async (req) => {
   const { data: { user }, error: authError } = await supabaseClient.auth.getUser()
 
   if (authError || !user) {
-    return new Response(
-      JSON.stringify({ error: "Unauthorized" }),
-      { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Unauthorized", 401, "UNAUTHORIZED")
   }
 
-  // 3. Body Parsing & Format Validation
-  let body
+  // 3. Body Parsing & Standard Input Validation
+  let body: unknown
   try {
     body = await req.json()
   } catch (e) {
-    return new Response(
-      JSON.stringify({ error: "Invalid JSON body" }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Invalid JSON body", 400, "INVALID_JSON")
   }
 
-  const { roomName, participantName } = body
+  const validation = validatePayload(body, [
+    {
+      field: "roomName",
+      required: true,
+      type: "string",
+      pattern: /^[a-zA-Z0-9_-]{3,64}$/,
+    },
+    {
+      field: "participantName",
+      required: true,
+      type: "string",
+      pattern: /^[a-zA-Z0-9_-]{1,64}$/,
+    },
+  ])
 
-  if (!roomName || typeof roomName !== 'string' || !/^[a-zA-Z0-9_-]{3,64}$/.test(roomName)) {
-    return new Response(
-      JSON.stringify({ error: "Invalid roomName format (must be 3-64 alphanumeric/underscore/hyphen chars)" }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+  if (!validation.valid) {
+    return createErrorResponse("Invalid input parameters", 400, "VALIDATION_FAILED", validation.errors)
   }
 
-  if (!participantName || typeof participantName !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(participantName)) {
-    return new Response(
-      JSON.stringify({ error: "Invalid participantName format (must be 1-64 alphanumeric/underscore/hyphen chars)" }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
-  }
+  const { roomName, participantName } = body as { roomName: string; participantName: string }
 
   // 4. Identity Hardening: Enforce participant identity binding to authenticated user
   if (participantName !== user.id) {
-    return new Response(
-      JSON.stringify({ error: "participantName must match authenticated user identity" }),
-      { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    return createErrorResponse(
+      "participantName must match authenticated user identity",
+      403,
+      "IDENTITY_MISMATCH"
     )
   }
 
@@ -104,10 +99,7 @@ serve(async (req) => {
       .maybeSingle()
 
     if (!child) {
-      return new Response(
-        JSON.stringify({ error: "Access denied to requested LiveKit room" }),
-        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      )
+      return createErrorResponse("Access denied to requested LiveKit room", 403, "ROOM_ACCESS_DENIED")
     }
   } else if (!session) {
     // Record new room session creation
@@ -121,10 +113,7 @@ serve(async (req) => {
   const apiSecret = Deno.env.get('LIVEKIT_API_SECRET')
 
   if (!apiKey || !apiSecret) {
-    return new Response(
-      JSON.stringify({ error: "Server misconfiguration: missing LiveKit credentials" }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createErrorResponse("Server misconfiguration: missing LiveKit credentials", 500, "LIVEKIT_NOT_CONFIGURED")
   }
 
   try {
@@ -135,17 +124,13 @@ serve(async (req) => {
     at.addGrant({ roomJoin: true, room: roomName })
     const token = await at.toJwt()
 
-    return new Response(
-      JSON.stringify({ token, remainingRequests: rl.remaining }),
-      { headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    )
+    return createSuccessResponse({ token, remainingRequests: rl.remaining })
   } catch (error) {
-    return new Response(
-      JSON.stringify({
-        error: "Failed to generate LiveKit token",
-        details: error instanceof Error ? error.message : "Unknown error"
-      }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    return createErrorResponse(
+      "Failed to generate LiveKit token",
+      500,
+      "TOKEN_GENERATION_FAILED",
+      error instanceof Error ? error.message : "Unknown error"
     )
   }
-})
+}))

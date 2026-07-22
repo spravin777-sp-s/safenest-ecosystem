@@ -185,8 +185,9 @@ DROP POLICY IF EXISTS "commands_child_select_update" ON public.commands;
 CREATE POLICY "commands_parent_all" ON public.commands FOR ALL
     USING (public.is_parent_of_child(child_id));
 
-CREATE POLICY "commands_child_select_update" ON public.commands FOR SELECT
-    USING (auth.role() = 'authenticated');
+CREATE POLICY "commands_child_select_update" ON public.commands FOR ALL
+    USING (auth.role() = 'authenticated')
+    WITH CHECK (auth.role() = 'authenticated');
 
 -- ============================================================================
 -- 7. PERFORMANCE INDEXES FOR BOUNDED QUERY OPTIMIZATION
