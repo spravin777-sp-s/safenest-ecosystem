@@ -36,7 +36,6 @@ class MessageRepository @Inject constructor(
         }
     }
 }
-}
 
 @Singleton
 class AlertRepository @Inject constructor(
