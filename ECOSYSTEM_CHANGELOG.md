@@ -21,3 +21,4 @@
 | 2026-07-22T03:35:00Z | Data-Wiring PM | feature/dw-appmodule-placeholder | Fix `AppModule.kt` PLACEHOLDER in child app to use Supabase URL from BuildConfig | PASS |
 | 2026-07-22T04:01:12Z | Data-Wiring PM | feature/dw-001 | Supabase limit audit and drive-upload-token stub | PASS |
 | 2026-07-22T04:02:00Z | Child App PM | master | Optimize CameraCaptureManager: Downscale images to max 720px before upload to save bandwidth | PASS |
+| 2026-07-22T04:59:00Z | Data-Wiring PM | master | Implement drive-upload-token edge function with Supabase JWT auth and Google OAuth token exchange | PASS |
