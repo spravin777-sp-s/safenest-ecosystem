@@ -243,10 +243,19 @@ class PermissionsWizardActivity : ComponentActivity() {
                 startActivityForResult(intent, permission.requestCode)
             }
             "Battery Optimization" -> {
-                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
-                    data = android.net.Uri.parse("package:$packageName")
+                try {
+                    val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                        data = android.net.Uri.parse("package:$packageName")
+                    }
+                    startActivityForResult(intent, permission.requestCode)
+                } catch (e: Exception) {
+                    try {
+                        val fallbackIntent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                        startActivityForResult(fallbackIntent, permission.requestCode)
+                    } catch (e2: Exception) {
+                        Toast.makeText(this, "Could not open battery settings", Toast.LENGTH_SHORT).show()
+                    }
                 }
-                startActivityForResult(intent, permission.requestCode)
             }
             "Autostart" -> {
                 val intents = arrayOf(
