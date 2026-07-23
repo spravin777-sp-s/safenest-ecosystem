@@ -11,6 +11,9 @@ import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.realtime.Realtime
 import javax.inject.Inject
 import javax.inject.Singleton
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.serialization.kotlinx.json.json
+import kotlinx.serialization.json.Json
 
 @Singleton
 class SupabaseManager @Inject constructor(
@@ -29,6 +32,14 @@ class SupabaseManager @Inject constructor(
         install(Postgrest)
         install(Realtime)
         install(Functions)
+        httpConfig {
+            install(ContentNegotiation) {
+                json(Json {
+                    ignoreUnknownKeys = true
+                    encodeDefaults = true
+                })
+            }
+        }
     }
 
     val backupClient: SupabaseClient = createSupabaseClient(
@@ -38,6 +49,14 @@ class SupabaseManager @Inject constructor(
         install(Postgrest)
         install(Realtime)
         install(Functions)
+        httpConfig {
+            install(ContentNegotiation) {
+                json(Json {
+                    ignoreUnknownKeys = true
+                    encodeDefaults = true
+                })
+            }
+        }
     }
 
     @PublishedApi internal val syncCache = LruCache<String, Int>(100)

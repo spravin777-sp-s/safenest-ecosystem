@@ -107,7 +107,11 @@ class HomeViewModel @Inject constructor(
       val id = dataStore.getActiveChildId()
       _childId.value = id
       
-      _liveKitToken.value = liveKitManager.getLiveKitToken(id, "parent_dashboard_${System.currentTimeMillis()}")
+      try {
+          _liveKitToken.value = liveKitManager.getLiveKitToken(id, "parent_dashboard_${System.currentTimeMillis()}")
+      } catch (e: Exception) {
+          _uiState.value = HomeUiState.Error("Couldn't connect — pull to retry")
+      }
       
       loadTodayStats(id)
       loadTodayTimeline(id)

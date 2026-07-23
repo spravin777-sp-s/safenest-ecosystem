@@ -17,8 +17,12 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
+import kotlinx.serialization.Serializable
 import javax.inject.Inject
 import javax.inject.Singleton
+
+@Serializable
+data class LiveKitTokenRequest(val roomName: String, val participantName: String)
 
 @Singleton
 class LiveKitManager @Inject constructor(
@@ -32,10 +36,7 @@ class LiveKitManager @Inject constructor(
 
     suspend fun getLiveKitToken(channelId: String, identity: String): String {
         val response = supabaseManager.primaryClient.functions.invoke("generate-livekit-token") {
-            setBody(buildJsonObject {
-                put("roomName", channelId)
-                put("participantName", identity)
-            })
+            setBody(LiveKitTokenRequest(roomName = channelId, participantName = identity))
         }
         val token = response.body<JsonObject>()["token"]?.jsonPrimitive?.content
             ?: throw IllegalStateException("Failed to retrieve LiveKit token from Edge Function")
