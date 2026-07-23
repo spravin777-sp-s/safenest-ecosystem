@@ -1,6 +1,8 @@
 package com.safenest.parent.data.repository
 
 import androidx.paging.PagingSource
+import androidx.paging.PagingSource.LoadResult
+import androidx.paging.PagingSource.LoadParams
 import androidx.paging.PagingState
 import com.safenest.parent.data.local.dao.CachedMasterLogDao
 import com.safenest.parent.data.local.entities.CachedMasterLogEntity

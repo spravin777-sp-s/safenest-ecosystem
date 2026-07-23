@@ -9,6 +9,7 @@ import com.safenest.parent.data.models.ChildStatus
 import com.safenest.parent.data.models.LocationPoint
 import com.safenest.parent.data.models.AppSession
 import com.safenest.parent.data.models.ScreenTimeRules
+import com.safenest.parent.data.models.getStartOfDay
 import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.data.remote.NominatimGeocoder
 import com.safenest.parent.presentation.models.TimelineItem

@@ -8,6 +8,7 @@ import com.safenest.parent.data.models.AppSession
 import com.safenest.parent.data.models.WebHistory
 import com.safenest.parent.data.models.SearchEntry
 import com.safenest.parent.data.models.ScreenTimeRules
+import com.safenest.parent.data.models.UsageDaily
 import com.safenest.parent.data.models.WebFilterRules
 import com.safenest.parent.data.models.getStartOfDay
 import com.safenest.parent.data.remote.SupabaseDataSource
