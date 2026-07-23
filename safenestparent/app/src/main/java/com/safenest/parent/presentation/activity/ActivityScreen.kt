@@ -6,14 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-package com.safenest.parent.presentation.activity
-
-import androidx.compose.animation.*
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,7 +14,6 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
@@ -135,8 +126,7 @@ fun ActivityScreen(
                     apps = appUsageList, 
                     totalSeconds = totalSeconds,
                     rules = screenTimeRules,
-                    onSetLimit = viewModel::setAppLimit,
-                    onUpdateRules = viewModel::updateScreenTimeRules
+                    onSetLimit = viewModel::setAppLimit
                  )
             2 -> WebHistoryTab(
                     websites = websites,
@@ -310,8 +300,7 @@ fun AppUsageTab(
     apps: List<UsageDaily>, 
     totalSeconds: Int, 
     rules: com.safenest.parent.data.models.ScreenTimeRules,
-    onSetLimit: (String, Long) -> Unit,
-    onUpdateRules: (com.safenest.parent.data.models.ScreenTimeRules) -> Unit
+    onSetLimit: (String, Long) -> Unit
 ) {
   if (apps.isEmpty()) {
     EmptyState(
@@ -324,95 +313,78 @@ fun AppUsageTab(
 
   val isDark = androidx.compose.foundation.isSystemInDarkTheme()
   var selectedApp by remember { mutableStateOf<UsageDaily?>(null) }
-  var showScheduleSheet by remember { mutableStateOf(false) }
   val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-  Box(modifier = Modifier.fillMaxSize()) {
-    LazyColumn(
-      contentPadding = PaddingValues(top = 16.dp, start = 16.dp, end = 16.dp, bottom = 80.dp),
-      verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-      // Pie-chart style usage breakdown using MPAndroidChart
-      item {
-        com.safenest.parent.ui.components.GlassCard(
-          modifier = androidx.compose.ui.Modifier.fillMaxWidth(),
-          padding = 0.dp
-        ) {
-          AndroidView(
-            factory = { context ->
-              com.github.mikephil.charting.charts.PieChart(context).apply {
-                description.isEnabled = false
-                isDrawHoleEnabled = true
-                holeRadius = 52f
-                setHoleColor(android.graphics.Color.TRANSPARENT)
-                setTransparentCircleColor(android.graphics.Color.TRANSPARENT)
-                setUsePercentValues(true)
-                legend.isEnabled = false
-                animateY(800, Easing.EaseInOutQuad)
-              }
-            },
-            update = { chart ->
-              val top5 = apps.sortedByDescending { it.totalSeconds }.take(5)
-              val colors = listOf(0xFF4F46E5, 0xFF06B6D4, 0xFF8B5CF6, 0xFF10B981, 0xFFF59E0B)
-              val entries = top5.mapIndexed { i, app ->
-                com.github.mikephil.charting.data.PieEntry(
-                  app.totalSeconds.toFloat(),
-                  app.appName.take(10).ifEmpty { app.packageName.substringAfterLast(".") }
-                )
-              }
-              val labelColor = if (isDark) 0xFFE1E2E8.toInt() else 0xFF111827.toInt()
-              chart.setEntryLabelColor(labelColor)
-              chart.setEntryLabelTextSize(11f)
+  LazyColumn(
+    contentPadding = PaddingValues(16.dp),
+    verticalArrangement = Arrangement.spacedBy(10.dp)
+  ) {
+    // Pie-chart style usage breakdown using MPAndroidChart
+    item {
+      com.safenest.parent.ui.components.GlassCard(
+        modifier = androidx.compose.ui.Modifier.fillMaxWidth(),
+        padding = 0.dp
+      ) {
+        AndroidView(
+          factory = { context ->
+            com.github.mikephil.charting.charts.PieChart(context).apply {
+              description.isEnabled = false
+              isDrawHoleEnabled = true
+              holeRadius = 52f
+              setHoleColor(android.graphics.Color.TRANSPARENT)
+              setTransparentCircleColor(android.graphics.Color.TRANSPARENT)
+              setUsePercentValues(true)
+              legend.isEnabled = false
+              animateY(800, Easing.EaseInOutQuad)
+            }
+          },
+          update = { chart ->
+            val top5 = apps.sortedByDescending { it.totalSeconds }.take(5)
+            val colors = listOf(0xFF4F46E5, 0xFF06B6D4, 0xFF8B5CF6, 0xFF10B981, 0xFFF59E0B)
+            val entries = top5.mapIndexed { i, app ->
+              com.github.mikephil.charting.data.PieEntry(
+                app.totalSeconds.toFloat(),
+                app.appName.take(10).ifEmpty { app.packageName.substringAfterLast(".") }
+              )
+            }
+            val labelColor = if (isDark) 0xFFE1E2E8.toInt() else 0xFF111827.toInt()
+            chart.setEntryLabelColor(labelColor)
+            chart.setEntryLabelTextSize(11f)
 
-              val ds = com.github.mikephil.charting.data.PieDataSet(entries, "Apps").apply {
-                this.colors = colors.map { it.toInt() }
-                sliceSpace = 3f
-                setDrawValues(true)
-                valueTextColor = labelColor
-                valueTextSize = 11f
-                valueFormatter = object : com.github.mikephil.charting.formatter.ValueFormatter() {
-                  override fun getFormattedValue(value: Float) = "${value.toInt()}%"
-                }
+            val ds = com.github.mikephil.charting.data.PieDataSet(entries, "Apps").apply {
+              this.colors = colors.map { it.toInt() }
+              sliceSpace = 3f
+              setDrawValues(true)
+              valueTextColor = labelColor
+              valueTextSize = 11f
+              valueFormatter = object : com.github.mikephil.charting.formatter.ValueFormatter() {
+                override fun getFormattedValue(value: Float) = "${value.toInt()}%"
               }
-              chart.data = com.github.mikephil.charting.data.PieData(ds)
-              if (chart.data != null && chart.data.entryCount > 0) {
-                  chart.animateY(800, Easing.EaseInOutQuad)
-              }
-              chart.notifyDataSetChanged()
-              chart.invalidate()
-            },
-            modifier = androidx.compose.ui.Modifier.fillMaxWidth().height(220.dp).padding(16.dp)
-          )
-        }
-      }
-
-      items(apps.sortedByDescending { it.totalSeconds }, key = { it.packageName }) { app ->
-        val limitSeconds = rules.appLimits[app.packageName]
-        AppUsageRow(
-          appName = app.appName,
-          packageName = app.packageName,
-          totalSeconds = app.totalSeconds,
-          sessionsCount = app.sessionsCount,
-          totalScreenSeconds = totalSeconds,
-          iconUrl = null,
-          limitSeconds = limitSeconds,
-          onClick = { selectedApp = app }
+            }
+            chart.data = com.github.mikephil.charting.data.PieData(ds)
+            if (chart.data != null && chart.data.entryCount > 0) {
+                chart.animateY(800, Easing.EaseInOutQuad)
+            }
+            chart.notifyDataSetChanged()
+            chart.invalidate()
+          },
+          modifier = androidx.compose.ui.Modifier.fillMaxWidth().height(220.dp).padding(16.dp)
         )
       }
     }
 
-    // Floating action button for Schedules
-    ExtendedFloatingActionButton(
-        onClick = { showScheduleSheet = true },
-        modifier = androidx.compose.ui.Modifier
-            .align(Alignment.BottomEnd)
-            .padding(24.dp),
-        containerColor = com.safenest.parent.ui.theme.BluePrimary,
-        contentColor = androidx.compose.ui.graphics.Color.White
-    ) {
-        Icon(Icons.Default.Schedule, contentDescription = null)
-        Spacer(Modifier.width(8.dp))
-        Text("Schedules", fontWeight = FontWeight.Bold)
+    items(apps.sortedByDescending { it.totalSeconds }, key = { it.packageName }) { app ->
+      val limitSeconds = rules.appLimits[app.packageName]
+      AppUsageRow(
+        appName = app.appName,
+        packageName = app.packageName,
+        totalSeconds = app.totalSeconds,
+        sessionsCount = app.sessionsCount,
+        totalScreenSeconds = totalSeconds,
+        iconUrl = null,
+        limitSeconds = limitSeconds,
+        onClick = { selectedApp = app }
+      )
     }
   }
 
@@ -429,21 +401,6 @@ fun AppUsageTab(
                   selectedApp = null
               },
               onCancel = { selectedApp = null }
-          )
-      }
-  }
-
-  if (showScheduleSheet) {
-      ModalBottomSheet(
-          onDismissRequest = { showScheduleSheet = false },
-          sheetState = bottomSheetState
-      ) {
-          SchedulesBottomSheet(
-              rules = rules,
-              onSave = { updatedRules ->
-                  onUpdateRules(updatedRules)
-                  showScheduleSheet = false
-              }
           )
       }
   }
@@ -857,114 +814,6 @@ fun WebFilterBottomSheet(
             colors = ButtonDefaults.buttonColors(containerColor = com.safenest.parent.ui.theme.BluePrimary)
         ) {
             Text("Save Filters", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        }
-    }
-}
-
-@Composable
-fun SchedulesBottomSheet(
-    rules: com.safenest.parent.data.models.ScreenTimeRules,
-    onSave: (com.safenest.parent.data.models.ScreenTimeRules) -> Unit
-) {
-    var bedtimeEnabled by remember { mutableStateOf(rules.bedtimeEnabled) }
-    var schoolModeEnabled by remember { mutableStateOf(rules.schoolModeEnabled) }
-    var homeworkModeEnabled by remember { mutableStateOf(rules.homeworkModeEnabled) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(24.dp)
-            .padding(bottom = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        // Header
-        Box(
-            modifier = Modifier
-                .size(64.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(com.safenest.parent.ui.theme.BluePrimary.copy(alpha = 0.12f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(Icons.Default.Schedule, contentDescription = null, tint = com.safenest.parent.ui.theme.BluePrimary, modifier = Modifier.size(32.dp))
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            text = "Automated Schedules",
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        Text(
-            text = "Automatically manage device access",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Bedtime Toggle
-        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Bedtime Routine", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Locks device from 9:00 PM to 7:00 AM", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Switch(checked = bedtimeEnabled, onCheckedChange = { bedtimeEnabled = it }, modifier = Modifier.padding(start = 16.dp))
-            }
-        }
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // School Mode Toggle
-        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("School Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Only educational apps allowed during school", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Switch(checked = schoolModeEnabled, onCheckedChange = { schoolModeEnabled = it }, modifier = Modifier.padding(start = 16.dp))
-            }
-        }
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Homework Mode Toggle
-        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Homework Time", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Blocks games and social media for 2 hours", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Switch(checked = homeworkModeEnabled, onCheckedChange = { homeworkModeEnabled = it }, modifier = Modifier.padding(start = 16.dp))
-            }
-        }
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Button(
-            onClick = {
-                onSave(
-                    rules.copy(
-                        bedtimeEnabled = bedtimeEnabled,
-                        schoolModeEnabled = schoolModeEnabled,
-                        homeworkModeEnabled = homeworkModeEnabled
-                    )
-                )
-            },
-            modifier = Modifier.fillMaxWidth().height(56.dp),
-            shape = RoundedCornerShape(16.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = com.safenest.parent.ui.theme.BluePrimary)
-        ) {
-            Text("Save Schedules", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         }
     }
 }
