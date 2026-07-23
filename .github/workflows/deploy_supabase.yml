@@ -1,0 +1,34 @@
+name: Deploy Supabase Edge Functions & DB
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/deploy_supabase.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_ID: aqwpueqonazrpvplmaoe
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Link project
+        run: supabase link --project-ref $PROJECT_ID --password $SUPABASE_DB_PASSWORD
+
+      - name: Push DB Migrations
+        run: supabase db push
+
+      - name: Deploy Edge Functions
+        run: ./supabase/deploy_functions.sh
