@@ -218,4 +218,15 @@ class ActivityViewModel @Inject constructor(
           }
       }
   }
+
+  fun updateScreenTimeRules(rules: ScreenTimeRules) {
+      viewModelScope.launch {
+          try {
+              firestoreDataSource.updateScreenTimeRules(childId, rules)
+              _screenTimeRules.value = rules
+          } catch (e: Exception) {
+              FirebaseCrashlytics.getInstance().recordException(e)
+          }
+      }
+  }
 }

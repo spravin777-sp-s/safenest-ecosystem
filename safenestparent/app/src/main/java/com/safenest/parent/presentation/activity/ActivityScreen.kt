@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
@@ -126,7 +127,8 @@ fun ActivityScreen(
                     apps = appUsageList, 
                     totalSeconds = totalSeconds,
                     rules = screenTimeRules,
-                    onSetLimit = viewModel::setAppLimit
+                    onSetLimit = viewModel::setAppLimit,
+                    onUpdateRules = viewModel::updateScreenTimeRules
                  )
             2 -> WebHistoryTab(
                     websites = websites,
@@ -300,7 +302,8 @@ fun AppUsageTab(
     apps: List<UsageDaily>, 
     totalSeconds: Int, 
     rules: com.safenest.parent.data.models.ScreenTimeRules,
-    onSetLimit: (String, Long) -> Unit
+    onSetLimit: (String, Long) -> Unit,
+    onUpdateRules: (com.safenest.parent.data.models.ScreenTimeRules) -> Unit
 ) {
   if (apps.isEmpty()) {
     EmptyState(
@@ -313,12 +316,14 @@ fun AppUsageTab(
 
   val isDark = androidx.compose.foundation.isSystemInDarkTheme()
   var selectedApp by remember { mutableStateOf<UsageDaily?>(null) }
+  var showScheduleSheet by remember { mutableStateOf(false) }
   val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-  LazyColumn(
-    contentPadding = PaddingValues(16.dp),
-    verticalArrangement = Arrangement.spacedBy(10.dp)
-  ) {
+  Box(modifier = Modifier.fillMaxSize()) {
+    LazyColumn(
+      contentPadding = PaddingValues(top = 16.dp, start = 16.dp, end = 16.dp, bottom = 80.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
     // Pie-chart style usage breakdown using MPAndroidChart
     item {
       com.safenest.parent.ui.components.GlassCard(
@@ -387,6 +392,21 @@ fun AppUsageTab(
       )
     }
   }
+    
+    // Floating action button for Schedules
+    ExtendedFloatingActionButton(
+        onClick = { showScheduleSheet = true },
+        modifier = androidx.compose.ui.Modifier
+            .align(Alignment.BottomEnd)
+            .padding(24.dp),
+        containerColor = BluePrimary,
+        contentColor = Color.White
+    ) {
+        Icon(Icons.Default.Schedule, contentDescription = null)
+        Spacer(Modifier.width(8.dp))
+        Text("Schedules", fontWeight = FontWeight.Bold)
+    }
+  }
 
   if (selectedApp != null) {
       ModalBottomSheet(
@@ -401,6 +421,21 @@ fun AppUsageTab(
                   selectedApp = null
               },
               onCancel = { selectedApp = null }
+          )
+      }
+  }
+
+  if (showScheduleSheet) {
+      ModalBottomSheet(
+          onDismissRequest = { showScheduleSheet = false },
+          sheetState = bottomSheetState
+      ) {
+          SchedulesBottomSheet(
+              rules = rules,
+              onSave = { updatedRules ->
+                  onUpdateRules(updatedRules)
+                  showScheduleSheet = false
+              }
           )
       }
   }
@@ -808,12 +843,315 @@ fun WebFilterBottomSheet(
                         whitelistOnly = whitelistOnly
                     )
                 )
+                .clip(RoundedCornerShape(16.dp))
+                .background(BluePrimary.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Default.Apps, contentDescription = null, tint = BluePrimary, modifier = Modifier.size(32.dp))
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = app.appName.ifEmpty { app.packageName.substringAfterLast(".") },
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Text(
+            text = "App Usage Rules",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // Block Completely Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text("Block App Completely", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Child will not be able to open this app", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = isBlocked, onCheckedChange = { isBlocked = it })
+            }
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Time Limit Slider
+        if (!isBlocked) {
+            com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("Daily Time Limit", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            FormatUtils.formatDuration((limitMinutes * 60).toInt()),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = BluePrimary
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Slider(
+                        value = limitMinutes,
+                        onValueChange = { limitMinutes = it },
+                        valueRange = 5f..360f,
+                        steps = 70, // 5 min increments
+                        colors = SliderDefaults.colors(
+                            thumbColor = BluePrimary,
+                            activeTrackColor = BluePrimary
+                        )
+                    )
+                }
+            }
+        }
+        
+        Spacer(modifier = Modifier.height(32.dp))
+        
+        // Buttons
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            OutlinedButton(
+                onClick = { onSave(app.packageName, -1L) }, // -1 means remove limit
+                modifier = Modifier.weight(1f).height(56.dp),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Text("Remove Limit")
+            }
+            Button(
+                onClick = { 
+                    val finalLimit = if (isBlocked) 0L else (limitMinutes * 60).toLong()
+                    onSave(app.packageName, finalLimit)
+                },
+                modifier = Modifier.weight(1f).height(56.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = BluePrimary)
+            ) {
+                Text("Save Rules")
+            }
+        }
+    }
+}
+
+@Composable
+fun WebFilterBottomSheet(
+    rules: com.safenest.parent.data.models.WebFilterRules,
+    onSave: (com.safenest.parent.data.models.WebFilterRules) -> Unit
+) {
+    var safesearchEnabled by remember { mutableStateOf(rules.safesearchEnabled) }
+    var youtubeRestricted by remember { mutableStateOf(rules.youtubeRestricted) }
+    var whitelistOnly by remember { mutableStateOf(rules.whitelistOnly) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(24.dp)
+            .padding(bottom = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // Header
+        Box(
+            modifier = Modifier
+                .size(64.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(com.safenest.parent.ui.theme.BluePrimary.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Default.Language, contentDescription = null, tint = com.safenest.parent.ui.theme.BluePrimary, modifier = Modifier.size(32.dp))
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = "Web Filtering",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Text(
+            text = "Protect your child from harmful content",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // SafeSearch Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Enforce SafeSearch", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Filters explicit results on Google, Bing, and DuckDuckGo", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = safesearchEnabled, onCheckedChange = { safesearchEnabled = it }, modifier = Modifier.padding(start = 16.dp))
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // YouTube Restricted Mode Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("YouTube Restricted Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Hides potentially mature videos on YouTube", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = youtubeRestricted, onCheckedChange = { youtubeRestricted = it }, modifier = Modifier.padding(start = 16.dp))
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Whitelist Only Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Strict Whitelist Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Blocks ALL websites except manually approved ones", style = MaterialTheme.typography.bodySmall, color = com.safenest.parent.ui.theme.RedDanger)
+                }
+                Switch(checked = whitelistOnly, onCheckedChange = { whitelistOnly = it }, modifier = Modifier.padding(start = 16.dp))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        Button(
+            onClick = {
+                onSave(
+                    rules.copy(
+                        safesearchEnabled = safesearchEnabled,
+                        youtubeRestricted = youtubeRestricted,
+                        whitelistOnly = whitelistOnly
+                    )
+                )
             },
             modifier = Modifier.fillMaxWidth().height(56.dp),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(containerColor = com.safenest.parent.ui.theme.BluePrimary)
         ) {
             Text("Save Filters", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+fun SchedulesBottomSheet(
+    rules: com.safenest.parent.data.models.ScreenTimeRules,
+    onSave: (com.safenest.parent.data.models.ScreenTimeRules) -> Unit
+) {
+    var bedtimeEnabled by remember { mutableStateOf(rules.bedtimeEnabled) }
+    var schoolModeEnabled by remember { mutableStateOf(rules.schoolModeEnabled) }
+    var homeworkModeEnabled by remember { mutableStateOf(rules.homeworkModeEnabled) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(24.dp)
+            .padding(bottom = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // Header
+        Box(
+            modifier = Modifier
+                .size(64.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(com.safenest.parent.ui.theme.BluePrimary.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Default.Schedule, contentDescription = null, tint = com.safenest.parent.ui.theme.BluePrimary, modifier = Modifier.size(32.dp))
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = "Automated Schedules",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Text(
+            text = "Automatically manage device access",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // Bedtime Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Bedtime Routine", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Locks device from 9:00 PM to 7:00 AM", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = bedtimeEnabled, onCheckedChange = { bedtimeEnabled = it }, modifier = Modifier.padding(start = 16.dp))
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // School Mode Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("School Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Only educational apps allowed during school", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = schoolModeEnabled, onCheckedChange = { schoolModeEnabled = it }, modifier = Modifier.padding(start = 16.dp))
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Homework Mode Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Homework Time", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Blocks games and social media for 2 hours", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = homeworkModeEnabled, onCheckedChange = { homeworkModeEnabled = it }, modifier = Modifier.padding(start = 16.dp))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        Button(
+            onClick = {
+                onSave(
+                    rules.copy(
+                        bedtimeEnabled = bedtimeEnabled,
+                        schoolModeEnabled = schoolModeEnabled,
+                        homeworkModeEnabled = homeworkModeEnabled
+                    )
+                )
+            },
+            modifier = Modifier.fillMaxWidth().height(56.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = com.safenest.parent.ui.theme.BluePrimary)
+        ) {
+            Text("Save Schedules", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         }
     }
 }
