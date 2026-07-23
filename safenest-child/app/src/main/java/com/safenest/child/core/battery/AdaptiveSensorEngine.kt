@@ -249,12 +249,12 @@ class AdaptiveSensorEngine @Inject constructor(
 
         // Calculate thermal scaling multiplier
         val thermalMultiplier = when (thermal) {
-            ThermalStatus.NORMAL -> 1.0L
-            ThermalStatus.LIGHT -> 1.25L
-            ThermalStatus.MODERATE -> 2.0L
-            ThermalStatus.SEVERE -> 4.0L
-            ThermalStatus.CRITICAL -> 8.0L
-            ThermalStatus.EMERGENCY -> 15.0L
+            ThermalStatus.NORMAL -> 1.0
+            ThermalStatus.LIGHT -> 1.25
+            ThermalStatus.MODERATE -> 2.0
+            ThermalStatus.SEVERE -> 4.0
+            ThermalStatus.CRITICAL -> 8.0
+            ThermalStatus.EMERGENCY -> 15.0
         }
 
         val dutyCycleRatio = when (thermal) {
