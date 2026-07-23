@@ -10,8 +10,11 @@ import com.safenest.parent.ui.components.scalePressEffect
 import com.safenest.parent.ui.components.automatedSemantics
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
+import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -85,8 +88,11 @@ fun LocationScreen(
         LocationBottomSheetContent(
           status = liveStatus,
           stops = stops,
+          geofences = geofences,
           totalDistanceKm = totalDistance,
-          onAddGeofence = { showGeofenceDialog = true }
+          onAddGeofence = { showGeofenceDialog = true },
+          onToggleGeofence = { id, active -> scope.launch { viewModel.toggleGeofence(id, active) } },
+          onDeleteGeofence = { id -> scope.launch { viewModel.deleteGeofence(id) } }
         )
       }
     }
@@ -142,48 +148,105 @@ fun LastUpdateBadge(updatedAt: Long, accuracy: Double, modifier: Modifier = Modi
 fun LocationBottomSheetContent(
     status: ChildStatus,
     stops: List<LocationStop>,
+    geofences: List<GeofenceData>,
     totalDistanceKm: Double,
-    onAddGeofence: () -> Unit
+    onAddGeofence: () -> Unit,
+    onToggleGeofence: (String, Boolean) -> Unit,
+    onDeleteGeofence: (String) -> Unit
 ) {
-    Column(modifier = Modifier.padding(16.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+    var selectedTab by remember { mutableStateOf(0) }
+
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        TabRow(
+            selectedTabIndex = selectedTab,
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.primary,
+            indicator = { tabPositions ->
+                TabRowDefaults.Indicator(
+                    modifier = Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
+                    color = MaterialTheme.colorScheme.primary
+                )
+            },
+            divider = {}
         ) {
-            Text("Location History", style = MaterialTheme.typography.titleLarge)
-            IconButton(
-                onClick = onAddGeofence,
-                modifier = Modifier
-                    .minimumTouchTarget()
-                    .scalePressEffect(onClick = onAddGeofence)
-                    .automatedSemantics(label = "Add new geofence zone", role = androidx.compose.ui.semantics.Role.Button, onClick = onAddGeofence)
-            ) {
-                Icon(Icons.Default.Add, "Add Geofence")
-            }
-        }
-        
-        Text("Total distance today: ${String.format("%.1f km", totalDistanceKm)}", style = MaterialTheme.typography.bodyMedium)
-        Spacer(modifier = Modifier.height(16.dp))
-        
-        if (stops.isEmpty()) {
-            com.safenest.parent.ui.components.EmptyGeofencesState(
-                onAddGeofence = onAddGeofence
+            Tab(
+                selected = selectedTab == 0,
+                onClick = { selectedTab = 0 },
+                text = { Text("Location History") }
             )
+            Tab(
+                selected = selectedTab == 1,
+                onClick = { selectedTab = 1 },
+                text = { Text("Safe Zones") }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        if (selectedTab == 0) {
+            Text("Total distance today: ${String.format("%.1f km", totalDistanceKm)}", style = MaterialTheme.typography.bodyMedium)
+            Spacer(modifier = Modifier.height(16.dp))
+            
+            if (stops.isEmpty()) {
+                Box(modifier = Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
+                    Text("No stops detected today.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            } else {
+                LazyColumn {
+                    itemsIndexed(stops, key = { index, _ -> index }) { index, stop ->
+                        com.safenest.parent.ui.components.AnimatedListItem(index = index) {
+                            com.safenest.parent.ui.components.GlassCard(
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).scalePressEffect(),
+                                padding = 12.dp
+                            ) {
+                                Column {
+                                    Text(stop.address.ifEmpty { "Unknown Location" }, style = MaterialTheme.typography.titleMedium, color = com.safenest.parent.ui.theme.PrimaryText)
+                                    Text("Stopped for ${stop.durationMinutes} mins", style = MaterialTheme.typography.bodySmall, color = com.safenest.parent.ui.theme.SecondaryText)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         } else {
-            LazyColumn {
-                itemsIndexed(stops, key = { index, _ -> index }) { index, stop ->
-                    com.safenest.parent.ui.components.AnimatedListItem(index = index) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Active Safe Zones", style = MaterialTheme.typography.titleLarge)
+                IconButton(onClick = onAddGeofence) {
+                    Icon(Icons.Default.Add, "Add Safe Zone")
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+            
+            if (geofences.isEmpty()) {
+                com.safenest.parent.ui.components.EmptyGeofencesState(onAddGeofence = onAddGeofence)
+            } else {
+                LazyColumn {
+                    items(geofences, key = { it.id }) { zone ->
                         com.safenest.parent.ui.components.GlassCard(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp)
-                                .scalePressEffect(),
-                            padding = 12.dp
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                            padding = 16.dp
                         ) {
-                            Column {
-                                Text(stop.address.ifEmpty { "Unknown Location" }, style = MaterialTheme.typography.titleMedium, color = com.safenest.parent.ui.theme.PrimaryText)
-                                Text("Stopped for ${stop.durationMinutes} mins", style = MaterialTheme.typography.bodySmall, color = com.safenest.parent.ui.theme.SecondaryText)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(zone.name, style = MaterialTheme.typography.titleMedium, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+                                    Text("Radius: ${zone.radiusMeters.toInt()}m", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                                Switch(
+                                    checked = zone.isActive,
+                                    onCheckedChange = { onToggleGeofence(zone.id, it) },
+                                    modifier = Modifier.padding(horizontal = 8.dp)
+                                )
+                                IconButton(onClick = { onDeleteGeofence(zone.id) }) {
+                                    Icon(Icons.Default.Delete, contentDescription = "Delete", tint = com.safenest.parent.ui.theme.RedDanger)
+                                }
                             }
                         }
                     }
