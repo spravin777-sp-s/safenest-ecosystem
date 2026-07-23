@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.util.Log
+import com.safenest.child.core.battery.AdaptiveSensorEngine
+import com.safenest.child.core.battery.PowerGuardian
 import com.safenest.child.schedule.MonitoringForegroundService
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -12,14 +14,18 @@ import javax.inject.Singleton
 @Singleton
 class ChildServiceManager @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val watchdog: ForegroundServiceWatchdog
+    private val watchdog: ForegroundServiceWatchdog,
+    private val powerGuardian: PowerGuardian,
+    private val adaptiveSensorEngine: AdaptiveSensorEngine
 ) {
     private var isManagerInitialized = false
 
     fun initialize() {
         if (isManagerInitialized) return
         isManagerInitialized = true
-        Log.i(TAG, "Initializing ChildServiceManager & starting core monitoring services...")
+        Log.i(TAG, "Initializing ChildServiceManager, PowerGuardian & AdaptiveSensorEngine...")
+        powerGuardian.startGuardian()
+        adaptiveSensorEngine.startEngine()
         startAllCoreServices()
         watchdog.startWatchdog()
     }
