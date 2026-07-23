@@ -141,4 +141,8 @@ dependencies {
   implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
   implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
   implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+  
+  // Paging
+  implementation("androidx.paging:paging-runtime-ktx:3.2.1")
+  implementation("androidx.paging:paging-compose:3.2.1")
 }

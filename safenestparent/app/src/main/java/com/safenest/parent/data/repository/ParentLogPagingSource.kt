@@ -18,10 +18,7 @@ class ParentLogPagingSource(
 ) : PagingSource<LogCursor, MasterLogEntry>() {
 
     override fun getRefreshKey(state: PagingState<LogCursor, MasterLogEntry>): LogCursor? {
-        return state.anchorPosition?.let { anchor ->
-            val page = state.closestPageToPosition(anchor)
-            page?.nextKey ?: page?.prevKey
-        }
+        return null
     }
 
     override suspend fun load(params: LoadParams<LogCursor>): LoadResult<LogCursor, MasterLogEntry> {
