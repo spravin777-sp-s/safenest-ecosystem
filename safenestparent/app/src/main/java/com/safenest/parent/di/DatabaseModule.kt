@@ -50,4 +50,7 @@ object DatabaseModule {
 
     @Provides
     fun provideQueuedMutationDao(db: SafeNestDatabase): QueuedMutationDao = db.queuedMutationDao()
+
+    @Provides
+    fun provideCachedMasterLogDao(db: SafeNestDatabase): CachedMasterLogDao = db.cachedMasterLogDao()
 }

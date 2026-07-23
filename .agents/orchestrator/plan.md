@@ -1,29 +1,25 @@
-# SafeNest Ecosystem Phase 2 Orchestration Plan
+# Orchestration Plan — SafeNest Ecosystem 24-Hour Autonomous Protocol
 
-## Objectives
-Execute Phase 2 of SafeNest Ecosystem Continuous Improvement Protocol at MAXIMUM POTENTIAL across 4 parallel tracks:
-1. **Data-Wiring PM**: Edge function optimizations, DB indexing, real-time channels, RLS policies, rate limiting. (>=4 new improvements)
-2. **Parent App PM**: UI state management, advanced caching, map optimizations, offline resilience. (>=4 new improvements)
-3. **Child App PM**: Background service hardening, camera capture optimizations, memory footprint reduction, battery optimization. (>=4 new improvements)
-4. **UI/UX PM**: Micro-animations, transition polishing, accessibility, empty states, shimmer loading, dark mode across BOTH apps. (>=4 new improvements)
+## Phase 1: Ideation & Codebase Exploration
+- [ ] Dispatch 4 parallel Specialist Explorer agents across the 4 core areas:
+  - Track 1: Data-Wiring (Supabase Edge Functions, SQL migrations, Deno rate-limiter, Realtime filters)
+  - Track 2: Parent App (UI State management, Caching engine, Map markers, Offline sync queue)
+  - Track 3: Child App (Background service watchdog, Camera optimizations, Memory footprint, Battery monitor)
+  - Track 4: UI/UX Optimization (Material 3 dynamic theming, Shimmer loading, Dark mode, Micro-animations, Accessibility)
 
-## Execution Strategy
-- Decompose scope into 4 parallel track milestones.
-- Dispatch sub-orchestrators (`self`) or specialized worker/explorer/reviewer/auditor agents to implement and verify improvements for each track.
-- Verify zero anti-regression violations via static grep scans and code reviews.
-- Enforce strict rule: **NO LOCAL GRADLE BUILDS**. Push to master / rely on GitHub Actions for compilation checks.
-- Append all completed and verified improvements to `ECOSYSTEM_CHANGELOG.md`.
+## Phase 2: Implementation & Refinement
+- [ ] Dispatch 4 parallel Specialist Worker subagents armed with track-specific scope and instructions:
+  - Data-Wiring Worker: Implement and git commit Edge Function & DB schema enhancements.
+  - Parent App Worker: Implement and git commit Parent app architecture & offline improvements.
+  - Child App Worker: Implement and git commit Child app foreground service & media optimizations.
+  - UI/UX Worker: Implement and git commit Material 3, shimmer, animation, and accessibility enhancements across BOTH apps.
 
-## Milestone Breakdown
-| # | Track Name | Target Scope | Target Improvements | Status |
-|---|------------|--------------|---------------------|--------|
-| 1 | Data-Wiring PM | Edge Functions, DB Indexes, Realtime channels | >= 4 improvements | IN_PROGRESS |
-| 2 | Parent App PM | Parent UI State, Caching, Maps, Offline | >= 4 improvements | IN_PROGRESS |
-| 3 | Child App PM | Child Background Services, Camera, Memory | >= 4 improvements | IN_PROGRESS |
-| 4 | UI/UX PM | BOTH Apps Micro-animations, Accessibility, Empty states | >= 4 improvements | IN_PROGRESS |
+## Phase 3: Anti-Regression Scans & Verification
+- [ ] Run static anti-regression grep scans (verify 0 violations of `addSnapshotListener`, unapproved media uploads, custom encryption, unbounded DB queries, server recording).
+- [ ] Ensure all changes are committed and pushed to git remote (`origin/master`) for GitHub Actions CI verification.
+- [ ] Ensure all completed improvements are correctly logged to `ECOSYSTEM_CHANGELOG.md`.
 
-## Gate Criteria
-1. At least 4 NEW improvements per track (16 total).
-2. Zero anti-regression violations (no live Firestore listeners, no unapproved media uploads, no custom LiveKit encryption, no non-backend cert pinning, no unbounded DB reads, no LiveKit server recording).
-3. All changes logged to `ECOSYSTEM_CHANGELOG.md` with clear descriptions.
-4. Hardcoded credentials preserved intact.
+## Phase 4: Final Verification & Victory Reporting
+- [ ] Verify 100% completion across all 4 core areas.
+- [ ] Generate final `handoff.md` report.
+- [ ] Notify Sentinel / parent agent via `send_message` with comprehensive victory report.

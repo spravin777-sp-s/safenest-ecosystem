@@ -14,9 +14,10 @@ import com.safenest.parent.data.local.entities.*
         CachedReportEntity::class,
         CachedChildStatusEntity::class,
         CachedGeofenceEntity::class,
-        QueuedMutationEntity::class
+        QueuedMutationEntity::class,
+        CachedMasterLogEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 abstract class SafeNestDatabase : RoomDatabase() {
@@ -28,4 +29,5 @@ abstract class SafeNestDatabase : RoomDatabase() {
     abstract fun cachedChildStatusDao(): CachedChildStatusDao
     abstract fun cachedGeofenceDao(): CachedGeofenceDao
     abstract fun queuedMutationDao(): QueuedMutationDao
+    abstract fun cachedMasterLogDao(): CachedMasterLogDao
 }

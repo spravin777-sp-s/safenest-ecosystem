@@ -74,8 +74,9 @@ class ForegroundServiceWatchdog @Inject constructor(
 
     fun startWatchdog(checkIntervalMs: Long = DEFAULT_CHECK_INTERVAL_MS) {
         synchronized(this) {
-            if (isWatchdogActive) return
+            if (isWatchdogActive && currentCheckIntervalMs == checkIntervalMs) return
             isWatchdogActive = true
+            currentCheckIntervalMs = checkIntervalMs
         }
 
         watchdogJob?.cancel()
@@ -91,6 +92,13 @@ class ForegroundServiceWatchdog @Inject constructor(
             }
         }
     }
+
+    fun updateCheckInterval(newIntervalMs: Long) {
+        Log.i(TAG, "Updating watchdog check interval to ${newIntervalMs}ms")
+        startWatchdog(newIntervalMs)
+    }
+
+    private var currentCheckIntervalMs: Long = DEFAULT_CHECK_INTERVAL_MS
 
     fun stopWatchdog() {
         synchronized(this) {
