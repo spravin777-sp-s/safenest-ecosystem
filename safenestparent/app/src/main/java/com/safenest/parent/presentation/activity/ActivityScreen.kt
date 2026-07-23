@@ -6,6 +6,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+package com.safenest.parent.presentation.activity
+
+import androidx.compose.animation.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -324,83 +332,83 @@ fun AppUsageTab(
       contentPadding = PaddingValues(top = 16.dp, start = 16.dp, end = 16.dp, bottom = 80.dp),
       verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-    // Pie-chart style usage breakdown using MPAndroidChart
-    item {
-      com.safenest.parent.ui.components.GlassCard(
-        modifier = androidx.compose.ui.Modifier.fillMaxWidth(),
-        padding = 0.dp
-      ) {
-        AndroidView(
-          factory = { context ->
-            com.github.mikephil.charting.charts.PieChart(context).apply {
-              description.isEnabled = false
-              isDrawHoleEnabled = true
-              holeRadius = 52f
-              setHoleColor(android.graphics.Color.TRANSPARENT)
-              setTransparentCircleColor(android.graphics.Color.TRANSPARENT)
-              setUsePercentValues(true)
-              legend.isEnabled = false
-              animateY(800, Easing.EaseInOutQuad)
-            }
-          },
-          update = { chart ->
-            val top5 = apps.sortedByDescending { it.totalSeconds }.take(5)
-            val colors = listOf(0xFF4F46E5, 0xFF06B6D4, 0xFF8B5CF6, 0xFF10B981, 0xFFF59E0B)
-            val entries = top5.mapIndexed { i, app ->
-              com.github.mikephil.charting.data.PieEntry(
-                app.totalSeconds.toFloat(),
-                app.appName.take(10).ifEmpty { app.packageName.substringAfterLast(".") }
-              )
-            }
-            val labelColor = if (isDark) 0xFFE1E2E8.toInt() else 0xFF111827.toInt()
-            chart.setEntryLabelColor(labelColor)
-            chart.setEntryLabelTextSize(11f)
-
-            val ds = com.github.mikephil.charting.data.PieDataSet(entries, "Apps").apply {
-              this.colors = colors.map { it.toInt() }
-              sliceSpace = 3f
-              setDrawValues(true)
-              valueTextColor = labelColor
-              valueTextSize = 11f
-              valueFormatter = object : com.github.mikephil.charting.formatter.ValueFormatter() {
-                override fun getFormattedValue(value: Float) = "${value.toInt()}%"
+      // Pie-chart style usage breakdown using MPAndroidChart
+      item {
+        com.safenest.parent.ui.components.GlassCard(
+          modifier = androidx.compose.ui.Modifier.fillMaxWidth(),
+          padding = 0.dp
+        ) {
+          AndroidView(
+            factory = { context ->
+              com.github.mikephil.charting.charts.PieChart(context).apply {
+                description.isEnabled = false
+                isDrawHoleEnabled = true
+                holeRadius = 52f
+                setHoleColor(android.graphics.Color.TRANSPARENT)
+                setTransparentCircleColor(android.graphics.Color.TRANSPARENT)
+                setUsePercentValues(true)
+                legend.isEnabled = false
+                animateY(800, Easing.EaseInOutQuad)
               }
-            }
-            chart.data = com.github.mikephil.charting.data.PieData(ds)
-            if (chart.data != null && chart.data.entryCount > 0) {
-                chart.animateY(800, Easing.EaseInOutQuad)
-            }
-            chart.notifyDataSetChanged()
-            chart.invalidate()
-          },
-          modifier = androidx.compose.ui.Modifier.fillMaxWidth().height(220.dp).padding(16.dp)
+            },
+            update = { chart ->
+              val top5 = apps.sortedByDescending { it.totalSeconds }.take(5)
+              val colors = listOf(0xFF4F46E5, 0xFF06B6D4, 0xFF8B5CF6, 0xFF10B981, 0xFFF59E0B)
+              val entries = top5.mapIndexed { i, app ->
+                com.github.mikephil.charting.data.PieEntry(
+                  app.totalSeconds.toFloat(),
+                  app.appName.take(10).ifEmpty { app.packageName.substringAfterLast(".") }
+                )
+              }
+              val labelColor = if (isDark) 0xFFE1E2E8.toInt() else 0xFF111827.toInt()
+              chart.setEntryLabelColor(labelColor)
+              chart.setEntryLabelTextSize(11f)
+
+              val ds = com.github.mikephil.charting.data.PieDataSet(entries, "Apps").apply {
+                this.colors = colors.map { it.toInt() }
+                sliceSpace = 3f
+                setDrawValues(true)
+                valueTextColor = labelColor
+                valueTextSize = 11f
+                valueFormatter = object : com.github.mikephil.charting.formatter.ValueFormatter() {
+                  override fun getFormattedValue(value: Float) = "${value.toInt()}%"
+                }
+              }
+              chart.data = com.github.mikephil.charting.data.PieData(ds)
+              if (chart.data != null && chart.data.entryCount > 0) {
+                  chart.animateY(800, Easing.EaseInOutQuad)
+              }
+              chart.notifyDataSetChanged()
+              chart.invalidate()
+            },
+            modifier = androidx.compose.ui.Modifier.fillMaxWidth().height(220.dp).padding(16.dp)
+          )
+        }
+      }
+
+      items(apps.sortedByDescending { it.totalSeconds }, key = { it.packageName }) { app ->
+        val limitSeconds = rules.appLimits[app.packageName]
+        AppUsageRow(
+          appName = app.appName,
+          packageName = app.packageName,
+          totalSeconds = app.totalSeconds,
+          sessionsCount = app.sessionsCount,
+          totalScreenSeconds = totalSeconds,
+          iconUrl = null,
+          limitSeconds = limitSeconds,
+          onClick = { selectedApp = app }
         )
       }
     }
 
-    items(apps.sortedByDescending { it.totalSeconds }, key = { it.packageName }) { app ->
-      val limitSeconds = rules.appLimits[app.packageName]
-      AppUsageRow(
-        appName = app.appName,
-        packageName = app.packageName,
-        totalSeconds = app.totalSeconds,
-        sessionsCount = app.sessionsCount,
-        totalScreenSeconds = totalSeconds,
-        iconUrl = null,
-        limitSeconds = limitSeconds,
-        onClick = { selectedApp = app }
-      )
-    }
-  }
-    
     // Floating action button for Schedules
     ExtendedFloatingActionButton(
         onClick = { showScheduleSheet = true },
         modifier = androidx.compose.ui.Modifier
             .align(Alignment.BottomEnd)
             .padding(24.dp),
-        containerColor = BluePrimary,
-        contentColor = Color.White
+        containerColor = com.safenest.parent.ui.theme.BluePrimary,
+        contentColor = androidx.compose.ui.graphics.Color.White
     ) {
         Icon(Icons.Default.Schedule, contentDescription = null)
         Spacer(Modifier.width(8.dp))
@@ -648,201 +656,6 @@ fun AppLimitBottomSheet(
         Box(
             modifier = Modifier
                 .size(64.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(BluePrimary.copy(alpha = 0.12f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(Icons.Default.Apps, contentDescription = null, tint = BluePrimary, modifier = Modifier.size(32.dp))
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            text = app.appName.ifEmpty { app.packageName.substringAfterLast(".") },
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        Text(
-            text = "App Usage Rules",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Block Completely Toggle
-        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text("Block App Completely", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Child will not be able to open this app", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Switch(checked = isBlocked, onCheckedChange = { isBlocked = it })
-            }
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Time Limit Slider
-        if (!isBlocked) {
-            com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("Daily Time Limit", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        Text(
-                            FormatUtils.formatDuration((limitMinutes * 60).toInt()),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = BluePrimary
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Slider(
-                        value = limitMinutes,
-                        onValueChange = { limitMinutes = it },
-                        valueRange = 5f..360f,
-                        steps = 70, // 5 min increments
-                        colors = SliderDefaults.colors(
-                            thumbColor = BluePrimary,
-                            activeTrackColor = BluePrimary
-                        )
-                    )
-                }
-            }
-        }
-        
-        Spacer(modifier = Modifier.height(32.dp))
-        
-        // Buttons
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            OutlinedButton(
-                onClick = { onSave(app.packageName, -1L) }, // -1 means remove limit
-                modifier = Modifier.weight(1f).height(56.dp),
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Text("Remove Limit")
-            }
-            Button(
-                onClick = { 
-                    val finalLimit = if (isBlocked) 0L else (limitMinutes * 60).toLong()
-                    onSave(app.packageName, finalLimit)
-                },
-                modifier = Modifier.weight(1f).height(56.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = BluePrimary)
-            ) {
-                Text("Save Rules")
-            }
-        }
-    }
-}
-
-@Composable
-fun WebFilterBottomSheet(
-    rules: com.safenest.parent.data.models.WebFilterRules,
-    onSave: (com.safenest.parent.data.models.WebFilterRules) -> Unit
-) {
-    var safesearchEnabled by remember { mutableStateOf(rules.safesearchEnabled) }
-    var youtubeRestricted by remember { mutableStateOf(rules.youtubeRestricted) }
-    var whitelistOnly by remember { mutableStateOf(rules.whitelistOnly) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(24.dp)
-            .padding(bottom = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        // Header
-        Box(
-            modifier = Modifier
-                .size(64.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(com.safenest.parent.ui.theme.BluePrimary.copy(alpha = 0.12f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(Icons.Default.Language, contentDescription = null, tint = com.safenest.parent.ui.theme.BluePrimary, modifier = Modifier.size(32.dp))
-        }
-        Spacer(modifier = Modifier.height(16.dp))
-        Text(
-            text = "Web Filtering",
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        Text(
-            text = "Protect your child from harmful content",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // SafeSearch Toggle
-        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Enforce SafeSearch", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Filters explicit results on Google, Bing, and DuckDuckGo", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Switch(checked = safesearchEnabled, onCheckedChange = { safesearchEnabled = it }, modifier = Modifier.padding(start = 16.dp))
-            }
-        }
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // YouTube Restricted Mode Toggle
-        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("YouTube Restricted Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Hides potentially mature videos on YouTube", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Switch(checked = youtubeRestricted, onCheckedChange = { youtubeRestricted = it }, modifier = Modifier.padding(start = 16.dp))
-            }
-        }
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Whitelist Only Toggle
-        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text("Strict Whitelist Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text("Blocks ALL websites except manually approved ones", style = MaterialTheme.typography.bodySmall, color = com.safenest.parent.ui.theme.RedDanger)
-                }
-                Switch(checked = whitelistOnly, onCheckedChange = { whitelistOnly = it }, modifier = Modifier.padding(start = 16.dp))
-            }
-        }
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Button(
-            onClick = {
-                onSave(
-                    rules.copy(
-                        safesearchEnabled = safesearchEnabled,
-                        youtubeRestricted = youtubeRestricted,
-                        whitelistOnly = whitelistOnly
-                    )
-                )
                 .clip(RoundedCornerShape(16.dp))
                 .background(BluePrimary.copy(alpha = 0.12f)),
             contentAlignment = Alignment.Center
