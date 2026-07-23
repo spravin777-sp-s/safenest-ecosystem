@@ -5,6 +5,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.Refresh
@@ -47,6 +51,7 @@ fun HomeScreen(
   val todayStats by viewModel.todayStats.collectAsState()
   val masterLogs by viewModel.masterLogs.collectAsState()
   val currentAddress by viewModel.currentAddress.collectAsState()
+  val screenTimeRules by viewModel.screenTimeRules.collectAsState()
   val unreadAlerts by viewModel.unreadAlertCount.collectAsState()
   val pairingCode by viewModel.pairingCode.collectAsState()
   val liveKitToken by viewModel.liveKitToken.collectAsState()
@@ -231,6 +236,51 @@ fun HomeScreen(
                     letterSpacing = 2.sp
                   ),
                   color = BluePrimary
+                )
+              }
+            }
+          }
+        }
+
+        // Instant Device Lock action card
+        item {
+          val isLocked = screenTimeRules.deviceLocked
+          GlassCard(
+            modifier = Modifier.fillMaxWidth(),
+            padding = 16.dp,
+            onClick = { viewModel.toggleDeviceLock(!isLocked) }
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically
+            ) {
+              Box(
+                modifier = Modifier
+                  .size(48.dp)
+                  .clip(RoundedCornerShape(16.dp))
+                  .background(if (isLocked) com.safenest.parent.ui.theme.RedDanger.copy(alpha = 0.15f) else com.safenest.parent.ui.theme.TealInfo.copy(alpha = 0.15f)),
+                contentAlignment = Alignment.Center
+              ) {
+                Icon(
+                  imageVector = if (isLocked) Icons.Default.Lock else Icons.Default.LockOpen,
+                  contentDescription = if (isLocked) "Device Locked" else "Device Unlocked",
+                  tint = if (isLocked) com.safenest.parent.ui.theme.RedDanger else com.safenest.parent.ui.theme.TealInfo,
+                  modifier = Modifier.size(24.dp)
+                )
+              }
+              Spacer(modifier = Modifier.width(16.dp))
+              Column(modifier = Modifier.weight(1f)) {
+                Text(
+                  text = if (isLocked) "Device is Locked" else "Instant Lock",
+                  style = MaterialTheme.typography.titleMedium,
+                  fontWeight = FontWeight.Bold,
+                  color = if (isLocked) com.safenest.parent.ui.theme.RedDanger else MaterialTheme.colorScheme.onBackground
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                  text = if (isLocked) "Tap to unlock child's device" else "Tap to instantly pause child's device",
+                  style = MaterialTheme.typography.bodyMedium,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
               }
             }

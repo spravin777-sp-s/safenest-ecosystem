@@ -7,8 +7,8 @@ import com.safenest.parent.data.local.ParentDataStore
 import com.safenest.parent.data.models.Child
 import com.safenest.parent.data.models.ChildStatus
 import com.safenest.parent.data.models.LocationPoint
-import com.safenest.parent.data.models.getStartOfDay
 import com.safenest.parent.data.models.AppSession
+import com.safenest.parent.data.models.ScreenTimeRules
 import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.data.remote.NominatimGeocoder
 import com.safenest.parent.presentation.models.TimelineItem
@@ -97,6 +97,10 @@ class HomeViewModel @Inject constructor(
   val pairingCode: StateFlow<String> = dataStore.pairingCodeFlow
     .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
 
+  // Screen Time Rules (used for Instant Lock)
+  private val _screenTimeRules = MutableStateFlow(ScreenTimeRules())
+  val screenTimeRules: StateFlow<ScreenTimeRules> = _screenTimeRules.asStateFlow()
+
   private val _liveKitToken = MutableStateFlow<String?>(null)
   val liveKitToken: StateFlow<String?> = _liveKitToken.asStateFlow()
 
@@ -169,6 +173,13 @@ class HomeViewModel @Inject constructor(
             _currentAddress.value = address
           }
         }
+    }
+
+    viewModelScope.launch {
+      val id = dataStore.getActiveChildId()
+      firestoreDataSource.observeScreenTimeRules(id).collect { rules ->
+        if (rules != null) _screenTimeRules.value = rules
+      }
     }
 
     viewModelScope.launch {
@@ -305,5 +316,17 @@ class HomeViewModel @Inject constructor(
       }
     }
     return items
+  }
+
+  fun toggleDeviceLock(lock: Boolean) {
+      viewModelScope.launch {
+          try {
+              val currentRules = _screenTimeRules.value
+              val updatedRules = currentRules.copy(deviceLocked = lock)
+              firestoreDataSource.updateScreenTimeRules(childId, updatedRules)
+          } catch (e: Exception) {
+              FirebaseCrashlytics.getInstance().recordException(e)
+          }
+      }
   }
 }

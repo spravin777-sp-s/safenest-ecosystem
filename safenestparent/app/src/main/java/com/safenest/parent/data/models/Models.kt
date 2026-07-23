@@ -220,7 +220,8 @@ data class ScreenTimeRules(
     val schoolEnd: String = "",
     val schoolDays: List<Int> = emptyList(),
     val allowedDuringSchool: List<String> = emptyList(),
-    val homeworkModeEnabled: Boolean = false
+    val homeworkModeEnabled: Boolean = false,
+    val deviceLocked: Boolean = false
 ) {
     fun toMap(): Map<String, Any> {
         return mapOf(
@@ -235,7 +236,8 @@ data class ScreenTimeRules(
             "schoolEnd" to schoolEnd,
             "schoolDays" to schoolDays,
             "allowedDuringSchool" to allowedDuringSchool,
-            "homeworkModeEnabled" to homeworkModeEnabled
+            "homeworkModeEnabled" to homeworkModeEnabled,
+            "deviceLocked" to deviceLocked
         )
     }
 }
