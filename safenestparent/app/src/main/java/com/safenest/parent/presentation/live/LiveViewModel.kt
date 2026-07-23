@@ -20,6 +20,9 @@ class LiveViewModel @Inject constructor(
     private val _streamFrame = MutableStateFlow(LiveStreamFrame())
     val streamFrame = _streamFrame.asStateFlow()
 
+    private val _error = MutableStateFlow<String?>(null)
+    val error = _error.asStateFlow()
+
     private var currentCommandId: String? = null
 
     fun startObserving(commandId: String) {
@@ -27,12 +30,16 @@ class LiveViewModel @Inject constructor(
         currentCommandId = commandId
         
         viewModelScope.launch {
-            liveKitManager.connect(
-                channelId = commandId,
-                identity = "parent_viewer_${System.currentTimeMillis()}",
-                onConnected = { },
-                onDisconnected = { }
-            )
+            try {
+                liveKitManager.connect(
+                    channelId = commandId,
+                    identity = "parent_viewer_${System.currentTimeMillis()}",
+                    onConnected = { },
+                    onDisconnected = { }
+                )
+            } catch (e: Exception) {
+                _error.value = e.message ?: "Failed to connect to LiveKit stream"
+            }
         }
 
         viewModelScope.launch {

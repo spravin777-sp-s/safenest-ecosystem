@@ -20,6 +20,10 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class FcmPlaybackRequest(val action: String, val mediaId: String)
 
 @HiltViewModel
 class MediaViewModel @Inject constructor(
@@ -68,10 +72,7 @@ class MediaViewModel @Inject constructor(
     viewModelScope.launch {
       try {
         val response = supabaseManager.primaryClient.functions.invoke("send-fcm") {
-            setBody(buildJsonObject {
-                put("action", "request_playback")
-                put("mediaId", media.id)
-            })
+            setBody(FcmPlaybackRequest(action = "request_playback", mediaId = media.id))
         }
         val token = response.body<JsonObject>()["token"]?.jsonPrimitive?.content
         if (token != null) {
