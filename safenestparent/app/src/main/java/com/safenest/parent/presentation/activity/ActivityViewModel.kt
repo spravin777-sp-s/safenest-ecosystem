@@ -5,10 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.safenest.parent.data.local.ParentDataStore
 import com.safenest.parent.data.models.AppSession
-import com.safenest.parent.data.models.UsageDaily
 import com.safenest.parent.data.models.WebHistory
 import com.safenest.parent.data.models.SearchEntry
 import com.safenest.parent.data.models.ScreenTimeRules
+import com.safenest.parent.data.models.WebFilterRules
 import com.safenest.parent.data.models.getStartOfDay
 import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.presentation.models.HourlyUsage
@@ -71,6 +71,10 @@ class ActivityViewModel @Inject constructor(
   private val _screenTimeRules = MutableStateFlow(ScreenTimeRules())
   val screenTimeRules = _screenTimeRules.asStateFlow()
 
+  // Web Filter Rules
+  private val _webFilterRules = MutableStateFlow(WebFilterRules())
+  val webFilterRules = _webFilterRules.asStateFlow()
+
   init {
     viewModelScope.launch {
       val id = dataStore.getActiveChildId()
@@ -79,6 +83,12 @@ class ActivityViewModel @Inject constructor(
       launch {
         firestoreDataSource.observeScreenTimeRules(id).collect { rules ->
           if (rules != null) _screenTimeRules.value = rules
+        }
+      }
+
+      launch {
+        firestoreDataSource.observeWebFilterRules(id).collect { rules ->
+          if (rules != null) _webFilterRules.value = rules
         }
       }
       
@@ -191,6 +201,18 @@ class ActivityViewModel @Inject constructor(
       viewModelScope.launch {
           try {
               firestoreDataSource.updateScreenTimeRules(childId, newRules)
+          } catch (e: Exception) {
+              FirebaseCrashlytics.getInstance().recordException(e)
+          }
+      }
+  }
+
+  fun updateWebFilterRules(rules: WebFilterRules) {
+      viewModelScope.launch {
+          try {
+              firestoreDataSource.updateWebFilterRules(childId, rules)
+              // Update local state optimistic
+              _webFilterRules.value = rules
           } catch (e: Exception) {
               FirebaseCrashlytics.getInstance().recordException(e)
           }

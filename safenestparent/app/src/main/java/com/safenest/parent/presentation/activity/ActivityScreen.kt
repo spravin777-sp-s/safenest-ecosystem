@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -58,6 +59,7 @@ fun ActivityScreen(
   val isLoading by viewModel.isLoading.collectAsState()
   val error by viewModel.error.collectAsState()
   val screenTimeRules by viewModel.screenTimeRules.collectAsState()
+  val webFilterRules by viewModel.webFilterRules.collectAsState()
 
   var selectedTab by remember { mutableStateOf(0) }
   val tabs = listOf("Overview", "Apps", "Websites", "Searches")
@@ -126,7 +128,11 @@ fun ActivityScreen(
                     rules = screenTimeRules,
                     onSetLimit = viewModel::setAppLimit
                  )
-            2 -> WebHistoryTab(websites = websites)
+            2 -> WebHistoryTab(
+                    websites = websites,
+                    rules = webFilterRules,
+                    onUpdateRules = viewModel::updateWebFilterRules
+                 )
             3 -> SearchesTab(searches = searches)
           }
         }
@@ -492,28 +498,70 @@ fun AppUsageRow(
         }
     }
 }
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WebHistoryTab(websites: List<com.safenest.parent.data.models.WebHistory>) {
-    if (websites.isEmpty()) {
-        EmptyState(
-            icon = Icons.Default.Language,
-            title = "No web history",
-            subtitle = "No websites visited on this day"
-        )
-        return
-    }
-    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(websites, key = { it.url }) { site ->
-            com.safenest.parent.ui.components.GlassCard(padding = 16.dp) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.Language, contentDescription = null, tint = com.safenest.parent.ui.theme.TealInfo)
-                    Spacer(Modifier.width(16.dp))
-                    Column {
-                        Text(site.domain, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
-                        Text(site.title.ifEmpty { site.url }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+fun WebHistoryTab(
+    websites: List<com.safenest.parent.data.models.WebHistory>,
+    rules: com.safenest.parent.data.models.WebFilterRules,
+    onUpdateRules: (com.safenest.parent.data.models.WebFilterRules) -> Unit
+) {
+    var showFilterSheet by remember { mutableStateOf(false) }
+    val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        if (websites.isEmpty()) {
+            EmptyState(
+                icon = Icons.Default.Language,
+                title = "No web history",
+                subtitle = "No websites visited on this day"
+            )
+        } else {
+            LazyColumn(
+                contentPadding = PaddingValues(top = 16.dp, start = 16.dp, end = 16.dp, bottom = 80.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(websites, key = { it.url }) { site ->
+                    com.safenest.parent.ui.components.GlassCard(padding = 16.dp) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Language, contentDescription = null, tint = com.safenest.parent.ui.theme.TealInfo)
+                            Spacer(Modifier.width(16.dp))
+                            Column {
+                                Text(site.domain, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+                                Text(site.title.ifEmpty { site.url }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                            }
+                        }
                     }
                 }
             }
+        }
+        
+        // Floating action button for Filters
+        ExtendedFloatingActionButton(
+            onClick = { showFilterSheet = true },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(24.dp),
+            containerColor = com.safenest.parent.ui.theme.BluePrimary,
+            contentColor = Color.White
+        ) {
+            Icon(Icons.Default.Settings, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text("Web Filters", fontWeight = FontWeight.Bold)
+        }
+    }
+
+    if (showFilterSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showFilterSheet = false },
+            sheetState = bottomSheetState
+        ) {
+            WebFilterBottomSheet(
+                rules = rules,
+                onSave = { updatedRules ->
+                    onUpdateRules(updatedRules)
+                    showFilterSheet = false
+                }
+            )
         }
     }
 }
@@ -662,3 +710,110 @@ fun AppLimitBottomSheet(
     }
 }
 
+@Composable
+fun WebFilterBottomSheet(
+    rules: com.safenest.parent.data.models.WebFilterRules,
+    onSave: (com.safenest.parent.data.models.WebFilterRules) -> Unit
+) {
+    var safesearchEnabled by remember { mutableStateOf(rules.safesearchEnabled) }
+    var youtubeRestricted by remember { mutableStateOf(rules.youtubeRestricted) }
+    var whitelistOnly by remember { mutableStateOf(rules.whitelistOnly) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(24.dp)
+            .padding(bottom = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // Header
+        Box(
+            modifier = Modifier
+                .size(64.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(com.safenest.parent.ui.theme.BluePrimary.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Default.Language, contentDescription = null, tint = com.safenest.parent.ui.theme.BluePrimary, modifier = Modifier.size(32.dp))
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = "Web Filtering",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Text(
+            text = "Protect your child from harmful content",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // SafeSearch Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Enforce SafeSearch", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Filters explicit results on Google, Bing, and DuckDuckGo", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = safesearchEnabled, onCheckedChange = { safesearchEnabled = it }, modifier = Modifier.padding(start = 16.dp))
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // YouTube Restricted Mode Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("YouTube Restricted Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Hides potentially mature videos on YouTube", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = youtubeRestricted, onCheckedChange = { youtubeRestricted = it }, modifier = Modifier.padding(start = 16.dp))
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Whitelist Only Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Strict Whitelist Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Blocks ALL websites except manually approved ones", style = MaterialTheme.typography.bodySmall, color = com.safenest.parent.ui.theme.RedDanger)
+                }
+                Switch(checked = whitelistOnly, onCheckedChange = { whitelistOnly = it }, modifier = Modifier.padding(start = 16.dp))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        Button(
+            onClick = {
+                onSave(
+                    rules.copy(
+                        safesearchEnabled = safesearchEnabled,
+                        youtubeRestricted = youtubeRestricted,
+                        whitelistOnly = whitelistOnly
+                    )
+                )
+            },
+            modifier = Modifier.fillMaxWidth().height(56.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = com.safenest.parent.ui.theme.BluePrimary)
+        ) {
+            Text("Save Filters", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        }
+    }
+}
