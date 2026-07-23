@@ -8,6 +8,7 @@ import com.safenest.parent.data.models.AppSession
 import com.safenest.parent.data.models.UsageDaily
 import com.safenest.parent.data.models.WebHistory
 import com.safenest.parent.data.models.SearchEntry
+import com.safenest.parent.data.models.ScreenTimeRules
 import com.safenest.parent.data.models.getStartOfDay
 import com.safenest.parent.data.remote.SupabaseDataSource
 import com.safenest.parent.presentation.models.HourlyUsage
@@ -66,9 +67,21 @@ class ActivityViewModel @Inject constructor(
   private val _error = MutableStateFlow<String?>(null)
   val error = _error.asStateFlow()
 
+  // Screen Time Rules
+  private val _screenTimeRules = MutableStateFlow(ScreenTimeRules())
+  val screenTimeRules = _screenTimeRules.asStateFlow()
+
   init {
     viewModelScope.launch {
-      _childId.value = dataStore.getActiveChildId()
+      val id = dataStore.getActiveChildId()
+      _childId.value = id
+      
+      launch {
+        firestoreDataSource.observeScreenTimeRules(id).collect { rules ->
+          if (rules != null) _screenTimeRules.value = rules
+        }
+      }
+      
       loadDataForDate(System.currentTimeMillis())
     }
   }
@@ -163,5 +176,24 @@ class ActivityViewModel @Inject constructor(
       heatmap[day][hour] += session.durationSeconds
     }
     return heatmap
+  }
+
+  fun setAppLimit(packageName: String, limitSeconds: Long) {
+      val currentRules = _screenTimeRules.value
+      val updatedLimits = currentRules.appLimits.toMutableMap()
+      if (limitSeconds < 0) {
+          updatedLimits.remove(packageName)
+      } else {
+          updatedLimits[packageName] = limitSeconds
+      }
+      
+      val newRules = currentRules.copy(appLimits = updatedLimits)
+      viewModelScope.launch {
+          try {
+              firestoreDataSource.updateScreenTimeRules(childId, newRules)
+          } catch (e: Exception) {
+              FirebaseCrashlytics.getInstance().recordException(e)
+          }
+      }
   }
 }

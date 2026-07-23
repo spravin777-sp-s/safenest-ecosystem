@@ -57,6 +57,7 @@ fun ActivityScreen(
   val searches by viewModel.searches.collectAsState()
   val isLoading by viewModel.isLoading.collectAsState()
   val error by viewModel.error.collectAsState()
+  val screenTimeRules by viewModel.screenTimeRules.collectAsState()
 
   var selectedTab by remember { mutableStateOf(0) }
   val tabs = listOf("Overview", "Apps", "Websites", "Searches")
@@ -119,7 +120,12 @@ fun ActivityScreen(
         ) { targetTab ->
           when (targetTab) {
             0 -> OverviewTab(hourlyData = hourlyData, weeklyData = weeklyHeatmapData)
-            1 -> AppUsageTab(apps = appUsageList, totalSeconds = totalSeconds)
+            1 -> AppUsageTab(
+                    apps = appUsageList, 
+                    totalSeconds = totalSeconds,
+                    rules = screenTimeRules,
+                    onSetLimit = viewModel::setAppLimit
+                 )
             2 -> WebHistoryTab(websites = websites)
             3 -> SearchesTab(searches = searches)
           }
@@ -282,8 +288,14 @@ fun HourlyUsageRow(usage: HourlyUsage) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppUsageTab(apps: List<UsageDaily>, totalSeconds: Int) {
+fun AppUsageTab(
+    apps: List<UsageDaily>, 
+    totalSeconds: Int, 
+    rules: com.safenest.parent.data.models.ScreenTimeRules,
+    onSetLimit: (String, Long) -> Unit
+) {
   if (apps.isEmpty()) {
     EmptyState(
       icon = Icons.Default.Apps,
@@ -294,6 +306,8 @@ fun AppUsageTab(apps: List<UsageDaily>, totalSeconds: Int) {
   }
 
   val isDark = androidx.compose.foundation.isSystemInDarkTheme()
+  var selectedApp by remember { mutableStateOf<UsageDaily?>(null) }
+  val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
   LazyColumn(
     contentPadding = PaddingValues(16.dp),
@@ -354,6 +368,7 @@ fun AppUsageTab(apps: List<UsageDaily>, totalSeconds: Int) {
     }
 
     items(apps.sortedByDescending { it.totalSeconds }, key = { it.packageName }) { app ->
+      val limitSeconds = rules.appLimits[app.packageName]
       AppUsageRow(
         appName = app.appName,
         packageName = app.packageName,
@@ -361,9 +376,27 @@ fun AppUsageTab(apps: List<UsageDaily>, totalSeconds: Int) {
         sessionsCount = app.sessionsCount,
         totalScreenSeconds = totalSeconds,
         iconUrl = null,
-        onClick = { /* Navigate to app detail */ }
+        limitSeconds = limitSeconds,
+        onClick = { selectedApp = app }
       )
     }
+  }
+
+  if (selectedApp != null) {
+      ModalBottomSheet(
+          onDismissRequest = { selectedApp = null },
+          sheetState = bottomSheetState
+      ) {
+          AppLimitBottomSheet(
+              app = selectedApp!!,
+              currentLimit = rules.appLimits[selectedApp!!.packageName],
+              onSave = { packageName, limit -> 
+                  onSetLimit(packageName, limit)
+                  selectedApp = null
+              },
+              onCancel = { selectedApp = null }
+          )
+      }
   }
 }
 
@@ -375,6 +408,7 @@ fun AppUsageRow(
     sessionsCount: Int,
     totalScreenSeconds: Int,
     iconUrl: String?,
+    limitSeconds: Long?,
     onClick: () -> Unit
 ) {
     val percent = if (totalScreenSeconds > 0) (totalSeconds.toFloat() / totalScreenSeconds) else 0f
@@ -420,12 +454,24 @@ fun AppUsageRow(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                androidx.compose.material3.Text(
-                    FormatUtils.formatDuration(totalSeconds),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
-                    color = com.safenest.parent.ui.theme.BluePrimary
-                )
+                Column(horizontalAlignment = Alignment.End) {
+                    androidx.compose.material3.Text(
+                        FormatUtils.formatDuration(totalSeconds),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                        color = com.safenest.parent.ui.theme.BluePrimary
+                    )
+                    if (limitSeconds != null) {
+                        val limitText = if (limitSeconds == 0L) "Blocked" else "Limit: ${FormatUtils.formatDuration(limitSeconds.toInt())}"
+                        val limitColor = if (limitSeconds == 0L) com.safenest.parent.ui.theme.RedDanger else com.safenest.parent.ui.theme.TealInfo
+                        androidx.compose.material3.Text(
+                            limitText,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                            color = limitColor
+                        )
+                    }
+                }
             }
             // Usage percentage bar
             if (totalScreenSeconds > 0) {
@@ -493,6 +539,124 @@ fun SearchesTab(searches: List<com.safenest.parent.data.models.SearchEntry>) {
                         Text("${search.platform} • ${FormatUtils.formatTimeOnly(search.timestamp)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun AppLimitBottomSheet(
+    app: UsageDaily,
+    currentLimit: Long?,
+    onSave: (String, Long) -> Unit,
+    onCancel: () -> Unit
+) {
+    var isBlocked by remember { mutableStateOf(currentLimit == 0L) }
+    var limitMinutes by remember { mutableStateOf(if (currentLimit != null && currentLimit > 0) (currentLimit / 60).toFloat() else 60f) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(24.dp)
+            .padding(bottom = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        // Header
+        Box(
+            modifier = Modifier
+                .size(64.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(BluePrimary.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Default.Apps, contentDescription = null, tint = BluePrimary, modifier = Modifier.size(32.dp))
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = app.appName.ifEmpty { app.packageName.substringAfterLast(".") },
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Text(
+            text = "App Usage Rules",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // Block Completely Toggle
+        com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text("Block App Completely", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text("Child will not be able to open this app", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(checked = isBlocked, onCheckedChange = { isBlocked = it })
+            }
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Time Limit Slider
+        if (!isBlocked) {
+            com.safenest.parent.ui.components.GlassCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("Daily Time Limit", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            FormatUtils.formatDuration((limitMinutes * 60).toInt()),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = BluePrimary
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Slider(
+                        value = limitMinutes,
+                        onValueChange = { limitMinutes = it },
+                        valueRange = 5f..360f,
+                        steps = 70, // 5 min increments
+                        colors = SliderDefaults.colors(
+                            thumbColor = BluePrimary,
+                            activeTrackColor = BluePrimary
+                        )
+                    )
+                }
+            }
+        }
+        
+        Spacer(modifier = Modifier.height(32.dp))
+        
+        // Buttons
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            OutlinedButton(
+                onClick = { onSave(app.packageName, -1L) }, // -1 means remove limit
+                modifier = Modifier.weight(1f).height(56.dp),
+                shape = RoundedCornerShape(16.dp)
+            ) {
+                Text("Remove Limit")
+            }
+            Button(
+                onClick = { 
+                    val finalLimit = if (isBlocked) 0L else (limitMinutes * 60).toLong()
+                    onSave(app.packageName, finalLimit)
+                },
+                modifier = Modifier.weight(1f).height(56.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = BluePrimary)
+            ) {
+                Text("Save Rules")
             }
         }
     }
