@@ -265,10 +265,10 @@ class AdaptiveSensorEngine @Inject constructor(
             ThermalStatus.EMERGENCY -> 0.10f
         }
 
-        val locationInterval = (basePolicy.locationIntervalMs * thermalMultiplier).coerceAtLeast(30_000L)
-        val healthSyncInterval = (basePolicy.healthSyncIntervalMs * thermalMultiplier).coerceAtLeast(60_000L)
-        val dataSyncInterval = (basePolicy.dataSyncIntervalMs * thermalMultiplier).coerceAtLeast(5 * 60_000L)
-        val sensorInterval = (basePolicy.sensorPollingIntervalMs * thermalMultiplier).coerceAtLeast(10_000L)
+        val locationInterval = (basePolicy.locationIntervalMs * thermalMultiplier).toLong().coerceAtLeast(30_000L)
+        val healthSyncInterval = (basePolicy.healthSyncIntervalMs * thermalMultiplier).toLong().coerceAtLeast(60_000L)
+        val dataSyncInterval = (basePolicy.dataSyncIntervalMs * thermalMultiplier).toLong().coerceAtLeast(5 * 60_000L)
+        val sensorInterval = (basePolicy.sensorPollingIntervalMs * thermalMultiplier).toLong().coerceAtLeast(10_000L)
 
         return AdaptiveSamplingConfig(
             thermalStatus = thermal,
