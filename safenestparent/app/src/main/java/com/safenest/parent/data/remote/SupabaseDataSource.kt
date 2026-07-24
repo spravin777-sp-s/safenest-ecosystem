@@ -6,6 +6,8 @@ import io.github.jan.supabase.postgrest.query.Order
 import kotlinx.coroutines.flow.*
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.tasks.await
 
 @Singleton
 class SupabaseDataSource @Inject constructor(
@@ -234,21 +236,61 @@ class SupabaseDataSource @Inject constructor(
     }
 
     fun observeScreenTimeRules(childId: String): Flow<ScreenTimeRules?> = flow {
-        val res = client.postgrest["screenTimeRules"].select { filter { eq("childId", childId) } }.decodeSingleOrNull<ScreenTimeRules>()
-        emit(res)
+        try {
+            val snapshot = FirebaseFirestore.getInstance()
+                .collection("children").document(childId)
+                .collection("rules").document("screenTime")
+                .get().await()
+            
+            if (snapshot.exists()) {
+                val rules = snapshot.toObject(ScreenTimeRules::class.java)
+                emit(rules)
+            } else {
+                emit(ScreenTimeRules())
+            }
+        } catch (e: Exception) {
+            emit(ScreenTimeRules())
+        }
     }
 
     suspend fun updateScreenTimeRules(childId: String, rules: ScreenTimeRules) {
-        client.postgrest["screenTimeRules"].upsert(rules)
+        try {
+            FirebaseFirestore.getInstance()
+                .collection("children").document(childId)
+                .collection("rules").document("screenTime")
+                .set(rules.toMap()).await()
+        } catch (e: Exception) {
+            // Ignore
+        }
     }
 
     suspend fun updateWebFilterRules(childId: String, rules: WebFilterRules) {
-        client.postgrest["webFilterRules"].upsert(rules)
+        try {
+            FirebaseFirestore.getInstance()
+                .collection("children").document(childId)
+                .collection("rules").document("webFilter")
+                .set(rules.toMap()).await()
+        } catch (e: Exception) {
+            // Ignore
+        }
     }
 
     fun observeWebFilterRules(childId: String): Flow<WebFilterRules?> = flow {
-        val res = client.postgrest["webFilterRules"].select { filter { eq("childId", childId) } }.decodeSingleOrNull<WebFilterRules>()
-        emit(res)
+        try {
+            val snapshot = FirebaseFirestore.getInstance()
+                .collection("children").document(childId)
+                .collection("rules").document("webFilter")
+                .get().await()
+            
+            if (snapshot.exists()) {
+                val rules = snapshot.toObject(WebFilterRules::class.java)
+                emit(rules)
+            } else {
+                emit(WebFilterRules())
+            }
+        } catch (e: Exception) {
+            emit(WebFilterRules())
+        }
     }
 
     suspend fun getContacts(childId: String): List<Contact> {
